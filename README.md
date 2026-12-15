@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/icon.png" width="96" height="96" alt=""></p>
+
 # Hearth & Comfort
 
 A Fabric mod for Minecraft that makes a cosy home worth building: decorate it to raise its comfort, then rest

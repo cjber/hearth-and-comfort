@@ -11,6 +11,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -35,7 +36,8 @@ public final class ComfortScanner {
   public static ComfortResult scan(ServerPlayer player, int radius) {
     ServerLevel level = player.level();
     BlockPos origin = player.blockPosition();
-    boolean sheltered = !level.canSeeSky(BlockPos.containing(player.getEyePosition()));
+    BlockPos head = BlockPos.containing(player.getEyePosition());
+    boolean sheltered = hasRoof(level, head, radius);
     List<TagKey<Block>> categories = comfortCategories;
     boolean[] found = new boolean[categories.size()];
     int remaining = categories.size();
@@ -45,6 +47,13 @@ public final class ComfortScanner {
     BlockPos max = origin.offset(radius, radius, radius);
     scan:
     for (BlockPos pos : BlockPos.betweenClosed(min, max)) {
+      if (!ComfortMath.withinRadius(
+          pos.getX() - origin.getX(),
+          pos.getY() - origin.getY(),
+          pos.getZ() - origin.getZ(),
+          radius)) {
+        continue;
+      }
       if (!level.isLoaded(pos)) {
         continue;
       }
@@ -69,6 +78,16 @@ public final class ComfortScanner {
     int distinct = categories.size() - remaining;
     int comfort = ComfortMath.comfortScore(distinct, sheltered);
     return new ComfortResult(comfort, sheltered && heatFound);
+  }
+
+  private static boolean hasRoof(ServerLevel level, BlockPos head, int radius) {
+    for (int dy = 1; dy <= radius; dy++) {
+      BlockPos pos = head.above(dy);
+      if (level.isLoaded(pos) && level.getBlockState(pos).is(BlockTags.BLOCKS_MOTION)) {
+        return true;
+      }
+    }
+    return false;
   }
 
   private static List<TagKey<Block>> categoriesFrom(RegistryAccess registryAccess) {

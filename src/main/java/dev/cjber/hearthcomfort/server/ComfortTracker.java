@@ -14,6 +14,7 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.Holder;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -43,10 +44,11 @@ public final class ComfortTracker {
     for (ServerPlayer player : server.getPlayerList().getPlayers()) {
       PlayerState state = STATES.get(player.getUUID());
       if (state == null) {
-        state = new PlayerState(now);
+        state = newState(player, now);
         STATES.put(player.getUUID(), state);
         refresh(player, state, now, true);
-      } else if (now - state.lastScanTick >= SCAN_INTERVAL_TICKS) {
+      } else if (now % SCAN_INTERVAL_TICKS == state.scanPhase
+          && now - state.lastScanTick >= SCAN_INTERVAL_TICKS) {
         refresh(player, state, now, false);
       }
       if (state.atHome) {
@@ -58,13 +60,35 @@ public final class ComfortTracker {
       } else {
         state.restTicks = 0;
       }
-      if (!player.isSleeping()) {
-        state.sleepAwarded = false;
-      } else if (!state.sleepAwarded && player.isSleepingLongEnough()) {
-        state.sleepAwarded = true;
-        grantRested(player, state.comfort);
-      }
+      trackSleep(player, state);
     }
+  }
+
+  private static void trackSleep(ServerPlayer player, PlayerState state) {
+    ServerLevel level = player.level();
+    if (player.isSleeping()) {
+      if (!state.wasSleeping) {
+        state.wasSleeping = true;
+        state.sleepStartGameTime = level.getGameTime();
+        state.sleepStartDayTime = level.getOverworldClockTime();
+      }
+      return;
+    }
+    if (!state.wasSleeping) {
+      return;
+    }
+    state.wasSleeping = false;
+    long gameTimeElapsed = level.getGameTime() - state.sleepStartGameTime;
+    long dayTimeElapsed = level.getOverworldClockTime() - state.sleepStartDayTime;
+    if (ComfortMath.nightSkipped(gameTimeElapsed, dayTimeElapsed)) {
+      grantRested(player, state.comfort);
+    }
+  }
+
+  private static PlayerState newState(ServerPlayer player, long tick) {
+    PlayerState state = new PlayerState(tick);
+    state.scanPhase = ComfortMath.scanPhase(player.getUUID().hashCode(), SCAN_INTERVAL_TICKS);
+    return state;
   }
 
   private static void refresh(
@@ -90,8 +114,11 @@ public final class ComfortTracker {
     int comfort;
     boolean atHome;
     int restTicks;
-    boolean sleepAwarded;
     long lastScanTick;
+    int scanPhase;
+    boolean wasSleeping;
+    long sleepStartGameTime;
+    long sleepStartDayTime;
 
     PlayerState(long tick) {
       this.lastScanTick = tick;

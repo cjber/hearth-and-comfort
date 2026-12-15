@@ -13,40 +13,45 @@ import net.fabricmc.loader.api.FabricLoader;
 
 public final class HearthComfortConfig {
   private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+  private static final double DEFAULT_SPEED_BONUS = 0.10;
 
   public int comfortRadius = 8;
   public int restSeconds = 20;
   public int baseDurationSeconds = 480;
   public int secondsPerComfort = 60;
   public int regenIntervalTicks = 50;
-  public double speedBonus = 0.10;
+  public double speedBonus = DEFAULT_SPEED_BONUS;
 
   public static HearthComfortConfig load() {
     Path path = FabricLoader.getInstance().getConfigDir().resolve("hearthcomfort.json");
-    HearthComfortConfig config = new HearthComfortConfig();
-    if (Files.isRegularFile(path)) {
-      try (Reader reader = Files.newBufferedReader(path)) {
-        HearthComfortConfig loaded = GSON.fromJson(reader, HearthComfortConfig.class);
-        if (loaded != null) {
-          config = loaded;
-        }
-      } catch (IOException | JsonParseException e) {
-        HearthComfort.LOGGER.warn("Could not read {}, using defaults", path, e);
-        config = new HearthComfortConfig();
-      }
+    if (!Files.exists(path)) {
+      HearthComfortConfig config = new HearthComfortConfig();
+      save(path, config);
+      return config;
     }
-    config.clamp();
-    save(path, config);
-    return config;
+    try (Reader reader = Files.newBufferedReader(path)) {
+      HearthComfortConfig loaded = GSON.fromJson(reader, HearthComfortConfig.class);
+      HearthComfortConfig config = loaded != null ? loaded : new HearthComfortConfig();
+      config.clamp();
+      save(path, config);
+      return config;
+    } catch (IOException | JsonParseException e) {
+      HearthComfort.LOGGER.warn("Could not read {}, using defaults without overwriting", path, e);
+      return new HearthComfortConfig();
+    }
   }
 
   private void clamp() {
-    comfortRadius = clamp(comfortRadius, 1, 16);
-    restSeconds = clamp(restSeconds, 1, Integer.MAX_VALUE);
-    baseDurationSeconds = clamp(baseDurationSeconds, 0, Integer.MAX_VALUE);
-    secondsPerComfort = clamp(secondsPerComfort, 0, Integer.MAX_VALUE);
-    regenIntervalTicks = clamp(regenIntervalTicks, 1, Integer.MAX_VALUE);
-    speedBonus = Math.max(0.0, Math.min(1.0, speedBonus));
+    comfortRadius = clamp(comfortRadius, 1, 12);
+    restSeconds = clamp(restSeconds, 1, 3600);
+    baseDurationSeconds = clamp(baseDurationSeconds, 0, 86400);
+    secondsPerComfort = clamp(secondsPerComfort, 0, 3600);
+    regenIntervalTicks = clamp(regenIntervalTicks, 1, 1200);
+    if (!Double.isFinite(speedBonus)) {
+      speedBonus = DEFAULT_SPEED_BONUS;
+    } else {
+      speedBonus = Math.max(0.0, Math.min(1.0, speedBonus));
+    }
   }
 
   private static int clamp(int value, int min, int max) {

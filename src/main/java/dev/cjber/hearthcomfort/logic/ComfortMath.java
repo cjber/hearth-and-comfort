@@ -16,4 +16,16 @@ public final class ComfortMath {
   public static int restTicks(int restSeconds) {
     return Math.max(0, restSeconds) * 20;
   }
+
+  public static boolean nightSkipped(long gameTimeElapsed, long dayTimeElapsed) {
+    return dayTimeElapsed > gameTimeElapsed;
+  }
+
+  public static boolean withinRadius(int dx, int dy, int dz, int radius) {
+    return dx * dx + dy * dy + dz * dz <= radius * radius;
+  }
+
+  public static int scanPhase(int uuidHash, int intervalTicks) {
+    return Math.floorMod(uuidHash, intervalTicks);
+  }
 }

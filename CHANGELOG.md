@@ -10,3 +10,4 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 - Rested: rest 20 seconds at home (sheltered, near a lit fire) or sleep through the night to gain regeneration and 10% speed for 8 minutes plus 1 minute per comfort point.
 - A "Comfort: N" readout beside the hotbar while you are at home.
 - `config/hearthcomfort.json` for radius, timings and buff strength.
+- A mod icon, a stone fireplace with a sleeping cat, in the mod list and the README.

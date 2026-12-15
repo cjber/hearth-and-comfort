@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "hearthcomfort-gametest",
+  "version": "1.0.0",
+  "name": "Hearth & Comfort game tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "dev.cjber.hearthcomfort.gametest.HearthComfortClientGameTest"
+    ]
+  }
+}

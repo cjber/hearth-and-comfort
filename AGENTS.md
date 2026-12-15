@@ -9,6 +9,7 @@ mechanics to Minecraft. It answers https://peon.gg/requests/20.
 ./gradlew spotlessApply   # format (google-java-format)
 ./gradlew spotlessCheck build   # the gate: format, compile with -Xlint:all -Werror, unit tests, jar in build/libs
 ./gradlew runClient       # the game with the mod loaded
+xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClientGameTest   # in-game test: builds a room, checks comfort and Rested, saves README screenshots to build/run/clientGameTest/screenshots
 ```
 
 ## Conventions

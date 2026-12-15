@@ -1,0 +1,32 @@
+{
+	"schemaVersion": 1,
+	"id": "hearthcomfort",
+	"version": "${version}",
+	"name": "Hearth & Comfort",
+	"description": "Decorate your home to raise its comfort, then rest by the fire or sleep to become Rested: regeneration and a little speed, for longer the cosier your home.",
+	"authors": [
+		"cjber"
+	],
+	"contact": {
+		"homepage": "https://peon.gg/requests/20",
+		"sources": "https://github.com/cjber/hearth-and-comfort",
+		"issues": "https://github.com/cjber/hearth-and-comfort/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/hearthcomfort/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"dev.cjber.hearthcomfort.HearthComfort"
+		],
+		"client": [
+			"dev.cjber.hearthcomfort.client.HearthComfortClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

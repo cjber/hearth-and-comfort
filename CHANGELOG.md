@@ -4,6 +4,8 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-15
+
 ### Added
 
 - Comfort: nearby decoration raises your home's comfort, one point per distinct kind (bed, fire, seating, table, carpet, banner, plants, books, lighting) plus one for a roof overhead. Data packs can add kinds as `hearthcomfort:comfort/*` block tags.

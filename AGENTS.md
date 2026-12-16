@@ -1,20 +1,26 @@
 # AGENTS.md
 
-Hearth & Comfort is a Fabric mod for Minecraft 26.4 (Java 25) that brings Valheim's comfort and Rested
-mechanics to Minecraft. It answers https://peon.gg/requests/20.
+Hearth & Comfort is a Fabric mod for Minecraft 26.4 (Java 25) that adds a comfort score for decorated,
+roofed homes and a Rested effect from resting at home or sleeping. It answers https://peon.gg/requests/20.
 
 ## Commands
 
 ```sh
-./gradlew spotlessApply   # format (google-java-format)
-./gradlew spotlessCheck build   # the gate: format, compile with -Xlint:all -Werror, unit tests, jar in build/libs
-./gradlew runClient       # the game with the mod loaded
-xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClientGameTest   # in-game test: builds a room, checks comfort and Rested, saves README screenshots to build/run/clientGameTest/screenshots
+./gradlew spotlessApply                 # format (google-java-format)
+./gradlew spotlessCheck build runGametest  # gate: format, compile with -Xlint:all -Werror, unit tests, server gametests, jar in build/libs
+xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew --no-daemon runClientGameTest  # client gametest
+scripts/capture.sh                      # rebuild the README and store captures on Xvfb
+./gradlew runClient                     # the game with the mod loaded
 ```
 
 ## Release
 
-Set `version` in `gradle.properties`, move the `## [Unreleased]` notes under a dated `## [x.y.z]` heading in CHANGELOG.md, merge, then push a signed tag: `git tag -s vx.y.z -m vx.y.z && git push origin vx.y.z`. `release.yml` builds the jar, publishes the GitHub release and uploads to CurseForge project 1877397 (secret `CF_API_KEY`). The CurseForge description is `docs/curseforge.md`, pasted by hand in Markdown mode after it changes.
+Set `version` in `gradle.properties`, move the `## [Unreleased]` notes under a dated `## [x.y.z]`
+heading in CHANGELOG.md, merge, then push a signed tag: `git tag -s vx.y.z -m vx.y.z && git push origin vx.y.z`.
+`release.yml` checks the version fields and that the tag is on main, builds the jar, publishes the
+GitHub release with the changelog section and attaches the jar. It uploads to CurseForge project 1877397
+when the `CURSEFORGE_TOKEN` or `CF_API_KEY` secret is set. The CurseForge description is
+`docs/curseforge.md`, pasted by hand in Markdown mode after it changes.
 
 ## Conventions
 
@@ -27,3 +33,9 @@ Set `version` in `gradle.properties`, move the `## [Unreleased]` notes under a d
 ## Standards
 
 - `repo-standards`: the RS-* requirements every cjber repo meets; its `audit.py` checks this repo.
+- `game-mod`: the MOD-* standards every cjber game mod meets.
+- `minecraft-mod`: Fabric commands, gametests, captures, CI and release for Minecraft mods.
+
+## Waivers
+
+None.

@@ -1,0 +1,14 @@
+{
+  "name": "Hearth & Comfort",
+  "summary": "Decorate your home to raise its comfort, then rest by the fire or sleep to become Rested with regeneration and a little speed.",
+  "categories": [
+    "Gameplay",
+    "Utility"
+  ],
+  "loaders": [
+    "Fabric"
+  ],
+  "gameVersions": [
+    "26.4"
+  ]
+}

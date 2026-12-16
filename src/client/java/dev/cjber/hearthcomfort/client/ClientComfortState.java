@@ -4,6 +4,7 @@ package dev.cjber.hearthcomfort.client;
 public final class ClientComfortState {
   private static int comfort;
   private static boolean atHome;
+  private static int restSecondsLeft;
 
   private ClientComfortState() {}
 
@@ -15,13 +16,19 @@ public final class ClientComfortState {
     return atHome;
   }
 
-  static void update(int comfort, boolean atHome) {
+  public static int restSecondsLeft() {
+    return restSecondsLeft;
+  }
+
+  static void update(int comfort, boolean atHome, int restSecondsLeft) {
     ClientComfortState.comfort = comfort;
     ClientComfortState.atHome = atHome;
+    ClientComfortState.restSecondsLeft = restSecondsLeft;
   }
 
   static void reset() {
     comfort = 0;
     atHome = false;
+    restSecondsLeft = 0;
   }
 }

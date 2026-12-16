@@ -1,0 +1,27 @@
+{
+  "criteria": {
+    "unlocked": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked"
+    ]
+  ],
+  "display": {
+    "announce_to_chat": false,
+    "background": "minecraft:gui/advancements/backgrounds/husbandry",
+    "description": {
+      "translate": "advancements.hearthcomfort.root.description"
+    },
+    "icon": {
+      "id": "minecraft:campfire"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.hearthcomfort.root.title"
+    }
+  },
+  "sends_telemetry_event": false
+}

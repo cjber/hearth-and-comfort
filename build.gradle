@@ -18,7 +18,7 @@ fabricApi {
 	configureTests {
 		createSourceSet = true
 		modId = "hearthcomfort-gametest"
-		enableGameTests = false
+		enableGameTests = true
 		enableClientGameTests = true
 		eula = true
 	}

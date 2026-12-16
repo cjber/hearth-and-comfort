@@ -1,5 +1,6 @@
 package dev.cjber.hearthcomfort.server;
 
+import dev.cjber.hearthcomfort.HearthComfort;
 import dev.cjber.hearthcomfort.comfort.ComfortResult;
 import dev.cjber.hearthcomfort.comfort.ComfortScanner;
 import dev.cjber.hearthcomfort.config.HearthComfortConfig;
@@ -12,15 +13,21 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.Holder;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 
 public final class ComfortTracker {
   private static final int SCAN_INTERVAL_TICKS = 20;
+  private static final String ADVANCEMENT_CRITERION = "unlocked";
   private static final Map<UUID, PlayerState> STATES = new HashMap<>();
   private static HearthComfortConfig config;
   private static Holder<MobEffect> restedEffect;
@@ -51,11 +58,12 @@ public final class ComfortTracker {
           && now - state.lastScanTick >= SCAN_INTERVAL_TICKS) {
         refresh(player, state, now, false);
       }
-      if (state.atHome) {
+      if (state.atHome && !player.isSleeping() && !player.hasEffect(restedEffect)) {
         state.restTicks++;
         if (state.restTicks >= restTicksNeeded) {
           state.restTicks = 0;
           grantRested(player, state.comfort);
+          send(player, state, 0);
         }
       } else {
         state.restTicks = 0;
@@ -71,6 +79,7 @@ public final class ComfortTracker {
         state.wasSleeping = true;
         state.sleepStartGameTime = level.getGameTime();
         state.sleepStartDayTime = level.getOverworldClockTime();
+        state.sleepComfort = ComfortScanner.scan(player, config.comfortRadius).comfort();
       }
       return;
     }
@@ -80,8 +89,8 @@ public final class ComfortTracker {
     state.wasSleeping = false;
     long gameTimeElapsed = level.getGameTime() - state.sleepStartGameTime;
     long dayTimeElapsed = level.getOverworldClockTime() - state.sleepStartDayTime;
-    if (ComfortMath.nightSkipped(gameTimeElapsed, dayTimeElapsed)) {
-      grantRested(player, state.comfort);
+    if (config.grantRestedOnSleep && ComfortMath.nightSkipped(gameTimeElapsed, dayTimeElapsed)) {
+      grantRested(player, state.sleepComfort);
     }
   }
 
@@ -94,29 +103,81 @@ public final class ComfortTracker {
   private static void refresh(
       ServerPlayer player, PlayerState state, long now, boolean sendAlways) {
     ComfortResult result = ComfortScanner.scan(player, config.comfortRadius);
-    boolean changed = result.comfort() != state.comfort || result.atHome() != state.atHome;
+    boolean resting = result.atHome() && !player.hasEffect(restedEffect) && !player.isSleeping();
+    int restSecondsLeft = resting ? currentRestSeconds(state) : 0;
+    boolean changed =
+        result.comfort() != state.comfort
+            || result.atHome() != state.atHome
+            || restSecondsLeft != state.sentRestSeconds;
     state.comfort = result.comfort();
     state.atHome = result.atHome();
     state.lastScanTick = now;
-    if (sendAlways || changed) {
-      ServerPlayNetworking.send(player, new ComfortPayload(state.comfort, state.atHome));
+    if (state.atHome) {
+      award(player, "at_home");
     }
+    if (state.comfort >= ComfortMath.COZY_COMFORT) {
+      award(player, "cozy");
+    }
+    if (state.comfort >= ComfortMath.FULL_COMFORT) {
+      award(player, "furnished");
+    }
+    if (sendAlways || changed) {
+      send(player, state, restSecondsLeft);
+    }
+  }
+
+  private static int currentRestSeconds(PlayerState state) {
+    return ComfortMath.restSecondsLeft(restTicksNeeded, state.restTicks);
+  }
+
+  private static void send(ServerPlayer player, PlayerState state, int restSecondsLeft) {
+    state.sentRestSeconds = restSecondsLeft;
+    ServerPlayNetworking.send(
+        player, new ComfortPayload(state.comfort, state.atHome, restSecondsLeft));
   }
 
   private static void grantRested(ServerPlayer player, int comfort) {
     int duration =
         ComfortMath.restedDurationTicks(
             config.baseDurationSeconds, config.secondsPerComfort, comfort);
+    if (duration <= 0) {
+      return;
+    }
     player.addEffect(new MobEffectInstance(restedEffect, duration, 0));
+    player.sendOverlayMessage(Component.translatable("message.hearthcomfort.rested"));
+    player
+        .level()
+        .playSound(
+            null,
+            player.blockPosition(),
+            SoundEvents.PLAYER_LEVELUP,
+            SoundSource.PLAYERS,
+            0.4F,
+            1.5F);
+    award(player, "rested");
+  }
+
+  private static void award(ServerPlayer player, String name) {
+    MinecraftServer server = player.level().getServer();
+    if (server == null) {
+      return;
+    }
+    AdvancementHolder holder =
+        server.getAdvancements().get(Identifier.fromNamespaceAndPath(HearthComfort.MOD_ID, name));
+    if (holder != null) {
+      player.getAdvancements().award(holder, ADVANCEMENT_CRITERION);
+    }
   }
 
   private static final class PlayerState {
     int comfort;
     boolean atHome;
     int restTicks;
+    int sentRestSeconds;
     long lastScanTick;
     int scanPhase;
     boolean wasSleeping;
+    int sleepComfort;
     long sleepStartGameTime;
     long sleepStartDayTime;
 

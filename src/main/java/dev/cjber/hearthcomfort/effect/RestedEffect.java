@@ -11,10 +11,12 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 
 final class RestedEffect extends MobEffect {
   private final int regenIntervalTicks;
+  private final double regenAmount;
 
-  RestedEffect(int regenIntervalTicks, double speedBonus) {
+  RestedEffect(int regenIntervalTicks, double speedBonus, double regenAmount) {
     super(MobEffectCategory.BENEFICIAL, 0xF2A65A);
     this.regenIntervalTicks = regenIntervalTicks;
+    this.regenAmount = regenAmount;
     addAttributeModifier(
         Attributes.MOVEMENT_SPEED,
         Identifier.fromNamespaceAndPath(HearthComfort.MOD_ID, "rested"),
@@ -24,13 +26,13 @@ final class RestedEffect extends MobEffect {
 
   @Override
   public boolean shouldApplyEffectTickThisTick(int tickCount, int amplification) {
-    return regenIntervalTicks > 0 && tickCount % regenIntervalTicks == 0;
+    return regenIntervalTicks > 0 && regenAmount > 0.0 && tickCount % regenIntervalTicks == 0;
   }
 
   @Override
   public boolean applyEffectTick(ServerLevel level, LivingEntity mob, int amplification) {
-    if (mob.getHealth() < mob.getMaxHealth()) {
-      mob.heal(1.0F);
+    if (regenAmount > 0.0 && mob.getHealth() < mob.getMaxHealth()) {
+      mob.heal((float) regenAmount);
     }
     return true;
   }

@@ -1,0 +1,26 @@
+{
+  "parent": "hearthcomfort:root",
+  "criteria": {
+    "unlocked": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked"
+    ]
+  ],
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.hearthcomfort.at_home.description"
+    },
+    "icon": {
+      "id": "minecraft:lantern"
+    },
+    "title": {
+      "translate": "advancements.hearthcomfort.at_home.title"
+    }
+  },
+  "sends_telemetry_event": false
+}

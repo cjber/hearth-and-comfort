@@ -9,10 +9,10 @@ little speed for longer the cosier it is. For players who want Valheim's comfort
 [![CI](https://github.com/cjber/hearth-and-comfort/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/hearth-and-comfort/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/cjber/hearth-and-comfort)](https://github.com/cjber/hearth-and-comfort/releases)
 
-![A cosy room with Comfort 12, the Rested timer, the message You feel rested and the Well Rested advancement](docs/screenshots/at-home-rested.png)
+![A cosy room with Comfort 12, the Rested timer and the message You feel rested](docs/screenshots/at-home-rested.png)
 
-Resting at home beside a lit campfire: comfort 12, the Rested timer, the message that you feel rested
-and the Well Rested advancement.
+Resting at home beside a lit campfire: comfort 12, the Rested timer
+and the message that you feel rested.
 
 ## How it works
 

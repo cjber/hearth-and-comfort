@@ -2,10 +2,10 @@ Makes a cosy home worth building. Decorate a roofed room to raise its comfort, t
 sleep through the night to become Rested: regeneration and a little speed, for longer the cosier it is.
 For players who want Valheim's comfort system in Minecraft.
 
-![A cosy room with Comfort 12, the Rested timer and the Well Rested advancement](https://raw.githubusercontent.com/cjber/hearth-and-comfort/main/docs/screenshots/at-home-rested.png)
+![A cosy room with Comfort 12 and the Rested timer](https://raw.githubusercontent.com/cjber/hearth-and-comfort/main/docs/screenshots/at-home-rested.png)
 
-Resting at home beside a lit campfire: comfort 12, the Rested timer, the message that you feel rested
-and the Well Rested advancement.
+Resting at home beside a lit campfire: comfort 12, the Rested timer
+and the message that you feel rested.
 
 ## What it does
 

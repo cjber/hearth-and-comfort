@@ -8,6 +8,8 @@ For players who want Valheim's comfort system in Minecraft.
 
 [![CI](https://github.com/cjber/hearth-and-comfort/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/hearth-and-comfort/actions/workflows/ci.yml)
 
+Download it from [Modrinth](https://modrinth.com/mod/hearth-and-comfort) or [GitHub Releases](https://github.com/cjber/hearth-and-comfort/releases).
+
 ![A decorated glass room with a campfire, the Comfort 10 readout beside the hotbar and the Rested icon](docs/screenshots/at-home-rested.png)
 
 ## How it works

@@ -30,10 +30,10 @@ jobs:
           distribution: 'microsoft'
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       - run: ./gradlew spotlessCheck
-      - name: Build every supported Minecraft version
+      - name: Build and test every supported Minecraft version
         run: |
           for props in versions/*.properties; do
-            ./gradlew -Pminecraft_version="$(basename "$props" .properties)" build
+            ./gradlew -Pminecraft_version="$(basename "$props" .properties)" build runGametest
           done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

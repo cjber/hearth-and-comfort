@@ -15,6 +15,6 @@ public final class ModEffects {
     return Registry.registerForHolder(
         BuiltInRegistries.MOB_EFFECT,
         Identifier.fromNamespaceAndPath(HearthComfort.MOD_ID, "rested"),
-        new RestedEffect(config.regenIntervalTicks, config.speedBonus));
+        new RestedEffect(config.regenIntervalTicks, config.speedBonus, config.regenAmount));
   }
 }

@@ -15,7 +15,9 @@ public final class HearthComfortClient implements ClientModInitializer {
   public void onInitializeClient() {
     ClientPlayNetworking.registerGlobalReceiver(
         ComfortPayload.TYPE,
-        (payload, context) -> ClientComfortState.update(payload.comfort(), payload.atHome()));
+        (payload, context) ->
+            ClientComfortState.update(
+                payload.comfort(), payload.atHome(), payload.restSecondsLeft()));
     ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> ClientComfortState.reset());
     HudElementRegistry.attachElementAfter(
         VanillaHudElements.HOTBAR,

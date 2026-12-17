@@ -1,0 +1,26 @@
+{
+  "parent": "hearthcomfort:at_home",
+  "criteria": {
+    "unlocked": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked"
+    ]
+  ],
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.hearthcomfort.cozy.description"
+    },
+    "icon": {
+      "id": "minecraft:bookshelf"
+    },
+    "title": {
+      "translate": "advancements.hearthcomfort.cozy.title"
+    }
+  },
+  "sends_telemetry_event": false
+}

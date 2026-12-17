@@ -2,6 +2,7 @@
   "values": [
     "minecraft:bookshelf",
     "minecraft:chiseled_bookshelf",
-    "minecraft:lectern"
+    "minecraft:lectern",
+    "#minecraft:wooden_shelves"
   ]
 }

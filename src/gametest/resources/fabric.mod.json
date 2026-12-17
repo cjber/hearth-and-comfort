@@ -5,6 +5,9 @@
   "name": "Hearth & Comfort game tests",
   "environment": "*",
   "entrypoints": {
+    "fabric-gametest": [
+      "dev.cjber.hearthcomfort.gametest.HearthComfortGameTest"
+    ],
     "fabric-client-gametest": [
       "dev.cjber.hearthcomfort.gametest.HearthComfortClientGameTest"
     ]

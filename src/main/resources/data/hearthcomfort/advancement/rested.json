@@ -1,0 +1,26 @@
+{
+  "parent": "hearthcomfort:at_home",
+  "criteria": {
+    "unlocked": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked"
+    ]
+  ],
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.hearthcomfort.rested.description"
+    },
+    "icon": {
+      "id": "minecraft:red_bed"
+    },
+    "title": {
+      "translate": "advancements.hearthcomfort.rested.title"
+    }
+  },
+  "sends_telemetry_event": false
+}

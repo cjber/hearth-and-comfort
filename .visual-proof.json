@@ -1,0 +1,142 @@
+{
+  "schema": "mod-visual-proof/1",
+  "standard": "mod-look/1",
+  "input_digest": "dd9d9ad92e683dcc715569482c42f2d84a5faa14e7ef26f48bae47ec9b072521",
+  "source_commit": "2c96ee211a6519f365110a656954e33a6b0f2372",
+  "capture": {
+    "script": "scripts/capture.sh",
+    "where": "local",
+    "finished_at": "2026-12-17T19:41:50Z"
+  },
+  "review": {
+    "reviewer": "model:claude-sonnet-5-5",
+    "reviewed_at": "2026-12-17T19:42:09Z",
+    "coverage": {
+      "verdict": "pass",
+      "note": "Gallery shows comfort scoring (/comfort bare and furnished), the resting countdown, the Rested toast, advancement and timer, the effect in the inventory, sleeping, and the hidden readout outside. Config and data-pack tags are text-only."
+    }
+  },
+  "images": [
+    {
+      "path": "docs/icon.png",
+      "kind": "icon",
+      "sha256": "44e3d20acdc6fa4221b9b4dedfd3ac251facd4051900a03a747f4b654ae0c402",
+      "checks": {
+        "LOOK-10": "pass"
+      },
+      "note": "Hand-drawn 16x16 pixel campfire on a plain brown background, scaled 25x with nearest neighbour, no text or gradient."
+    },
+    {
+      "path": "docs/screenshots/at-home-resting.png",
+      "kind": "capture",
+      "sha256": "98110fe047eafd36d1f662243f62c9dcbfcbb2f98e1a786cb504d1fd05919bc9",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Inside the furnished room: Resting 4s countdown and Comfort 12 beside the hotbar."
+    },
+    {
+      "path": "docs/screenshots/comfort-bare.png",
+      "kind": "capture",
+      "sha256": "4e57d9451182530c6a77228ce0552efa5d3c27ad076976dc5a82242d25db2550",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "A bare hut with /comfort chat output: 3 of 12, counting fire and bed, listing what is missing."
+    },
+    {
+      "path": "docs/screenshots/comfort-furnished.png",
+      "kind": "capture",
+      "sha256": "d3b812d9ccdb753eb7d47a59c357006e228683c327ecdc0e5504f966d865b1a9",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "The furnished room with /comfort chat output: 12 of 12 with all kinds counted."
+    },
+    {
+      "path": "docs/screenshots/outside.png",
+      "kind": "capture",
+      "sha256": "7d9e036e1b2ffb28e61bd72f6285bd77bbefc6404e92bca6ef74f97cd349ed69",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "The glass room from outside with no comfort readout beside the hotbar."
+    },
+    {
+      "path": "docs/screenshots/rested-effect.png",
+      "kind": "capture",
+      "sha256": "0cbc60604e6ff7181de4c70f95254948d8fe8ae5cbc540f1c27d25f0d367bad6",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Inventory open showing the Rested effect with 19:37 left."
+    },
+    {
+      "path": "docs/screenshots/sleeping.png",
+      "kind": "capture",
+      "sha256": "d7c2d2485406aafa8d4f1402d8a1cad8ebd667e33b269c0b62b7ca374e3f4f1e",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Night, in bed with Leave Bed and the Comfort 12 readout; dim but readable, as a night scene is."
+    },
+    {
+      "path": "docs/screenshots/well-rested-toast.png",
+      "kind": "capture",
+      "sha256": "149081e7915b22b43f68f5817df32c74d3b7a2b66920b881f529aeae58ba50cc",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Well Rested advancement toast, 'You feel rested.' message and the Rested 19:59 timer with Comfort 12."
+    }
+  ]
+}

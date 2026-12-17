@@ -6,7 +6,18 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 
 ### Added
 
+- Windows (glass, glass panes and stained glass) and storage (chests, barrels, copper chests and shulker boxes) now count as decoration kinds, raising the maximum comfort to 12. Torches, more work tables and wooden shelves count for their kinds.
+- The HUD shows a resting countdown beside the Comfort readout and a Rested timer while the effect is active.
+- Four advancements: Home, Warm Home (stand under a roof by a lit fire), Cosy (comfort 8), Fully Furnished (comfort 12) and Well Rested.
+- `regenAmount` and `grantRestedOnSleep` options in `config/hearthcomfort.json`.
+- A `/comfort` command that shows your comfort out of the maximum, whether the roof and a lit fire count, which kinds of decoration are counted and which are still missing.
 - A build for Minecraft 26.1.2, beside the 26.4 one.
+- A message and sound when Rested is granted, and a scripted capture pipeline that rebuilds the README and store screenshots on Xvfb, including the Well Rested toast and sleeping in bed.
+
+### Changed
+
+- New mod icon: a hand-drawn pixel-art campfire, replacing the generated fireplace image.
+- Resting now only counts down while you are not already Rested, and sleeping uses the comfort score at the bed.
 
 ## [0.1.0] - 2026-12-15
 

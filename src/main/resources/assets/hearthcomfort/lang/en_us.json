@@ -1,4 +1,17 @@
 {
   "effect.hearthcomfort.rested": "Rested",
-  "hud.hearthcomfort.comfort": "Comfort: %s"
+  "hud.hearthcomfort.comfort": "Comfort: %s",
+  "hud.hearthcomfort.resting": "Resting: %ss",
+  "hud.hearthcomfort.rested": "Rested: %s",
+  "message.hearthcomfort.rested": "You feel rested.",
+  "advancements.hearthcomfort.root.title": "Hearth & Comfort",
+  "advancements.hearthcomfort.root.description": "Build a cosy home and rest by the fire.",
+  "advancements.hearthcomfort.at_home.title": "Home, Warm Home",
+  "advancements.hearthcomfort.at_home.description": "Stand under a roof beside a lit fire.",
+  "advancements.hearthcomfort.cozy.title": "Cosy",
+  "advancements.hearthcomfort.cozy.description": "Reach comfort 8.",
+  "advancements.hearthcomfort.furnished.title": "Fully Furnished",
+  "advancements.hearthcomfort.furnished.description": "Reach comfort 12 with every kind of decoration.",
+  "advancements.hearthcomfort.rested.title": "Well Rested",
+  "advancements.hearthcomfort.rested.description": "Rest at home or sleep through the night."
 }

@@ -3,6 +3,9 @@
     "minecraft:crafting_table",
     "minecraft:cartography_table",
     "minecraft:fletching_table",
-    "minecraft:smithing_table"
+    "minecraft:smithing_table",
+    "minecraft:loom",
+    "minecraft:stonecutter",
+    "minecraft:grindstone"
   ]
 }

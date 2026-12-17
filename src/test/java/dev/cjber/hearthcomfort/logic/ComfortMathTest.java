@@ -29,6 +29,18 @@ class ComfortMathTest {
   }
 
   @Test
+  void restSecondsLeftRoundsUpAndStopsAtZero() {
+    assertEquals(20, ComfortMath.restSecondsLeft(400, 0));
+    assertEquals(20, ComfortMath.restSecondsLeft(400, 1));
+    assertEquals(19, ComfortMath.restSecondsLeft(400, 20));
+    assertEquals(1, ComfortMath.restSecondsLeft(400, 399));
+    assertEquals(0, ComfortMath.restSecondsLeft(400, 400));
+    assertEquals(0, ComfortMath.restSecondsLeft(400, 450));
+    assertEquals(0, ComfortMath.restSecondsLeft(0, 0));
+    assertEquals(20, ComfortMath.restSecondsLeft(400, -5));
+  }
+
+  @Test
   void nightWasSkippedOnlyWhenDayTimeAdvancedFaster() {
     assertTrue(ComfortMath.nightSkipped(20, 1000));
     assertFalse(ComfortMath.nightSkipped(100, 100));

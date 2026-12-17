@@ -1,0 +1,26 @@
+{
+  "parent": "hearthcomfort:cozy",
+  "criteria": {
+    "unlocked": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked"
+    ]
+  ],
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.hearthcomfort.furnished.description"
+    },
+    "icon": {
+      "id": "minecraft:red_bed"
+    },
+    "title": {
+      "translate": "advancements.hearthcomfort.furnished.title"
+    }
+  },
+  "sends_telemetry_event": false
+}

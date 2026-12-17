@@ -145,19 +145,7 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
       TestServerContext server,
       BlockPos roomCenter) {
     server.runCommand("effect clear @p hearthcomfort:rested");
-    server.runCommand(
-        "execute as @p at @s run tp @s "
-            + (roomCenter.getX() + 40)
-            + " "
-            + roomCenter.getY()
-            + " "
-            + roomCenter.getZ()
-            + " facing "
-            + (roomCenter.getX() + 40)
-            + " "
-            + (roomCenter.getY() + 0.5)
-            + " "
-            + (roomCenter.getZ() + 2));
+    teleport(server, roomCenter.getX() + 40, roomCenter.getY(), roomCenter.getZ(), 8, 0.5);
     Singleplayer.waitForChunksRender(world);
     String[] hut = {
       "fill ~-3 ~-1 ~-3 ~3 ~4 ~3 air",
@@ -167,39 +155,52 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
       "setblock ~-2 ~ ~2 red_bed[facing=south,part=head]",
     };
     for (String command : hut) {
-      server.runCommand("execute at @p run " + command);
+      server.runCommand("execute at @p positioned ~ ~ ~2 run " + command);
     }
     context.waitTicks(60);
     int bare = ClientComfortState.comfort();
     if (!ClientComfortState.atHome() || bare <= 0 || bare >= ComfortMath.COZY_COMFORT) {
       throw new AssertionError("expected a bare hut to be at home with low comfort, got " + bare);
     }
-    server.runCommand("execute as @p run comfort");
-    context.waitTicks(10);
+    typeComfortCommand(context);
     shot(context, "hearthcomfort-7-bare");
 
-    server.runCommand(
-        "execute as @p at @s run tp @s "
-            + roomCenter.getX()
-            + " "
-            + roomCenter.getY()
-            + " "
-            + (roomCenter.getZ() + 10)
-            + " facing "
-            + roomCenter.getX()
-            + " "
-            + (roomCenter.getY() + 1)
-            + " "
-            + (roomCenter.getZ() + 16));
+    teleport(server, roomCenter.getX(), roomCenter.getY(), roomCenter.getZ() - 2, 6, 0.3);
     Singleplayer.waitForChunksRender(world);
     context.waitTicks(60);
     if (ClientComfortState.comfort() != ComfortMath.FULL_COMFORT) {
       throw new AssertionError(
-          "expected the furnished room to score " + ComfortMath.FULL_COMFORT + " again");
+          "expected the furnished room to score "
+              + ComfortMath.FULL_COMFORT
+              + " again, got "
+              + ClientComfortState.comfort());
     }
-    server.runCommand("execute as @p run comfort");
-    context.waitTicks(10);
+    typeComfortCommand(context);
     shot(context, "hearthcomfort-8-furnished");
+  }
+
+  /** Teleports the player and faces it {@code ahead} blocks south, at the given height offset. */
+  private static void teleport(
+      TestServerContext server, int x, int y, int z, int ahead, double up) {
+    server.runCommand(
+        "execute as @p run tp @s "
+            + x
+            + " "
+            + y
+            + " "
+            + z
+            + " facing "
+            + x
+            + " "
+            + (y + up)
+            + " "
+            + (z + ahead));
+  }
+
+  /** Sends /comfort the way a player would, so the reply shows in the chat like any other. */
+  private static void typeComfortCommand(ClientGameTestContext context) {
+    context.runOnClient(mc -> mc.player.connection.sendCommand("comfort"));
+    context.waitTicks(10);
   }
 
   private static void shot(ClientGameTestContext context, String name) {

@@ -28,6 +28,8 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
 
   @Override
   public void runTest(ClientGameTestContext context) {
+    context.runOnClient(mc -> mc.options.guiScale().set(4));
+    context.waitTicks(2);
     try (TestSingleplayerContext world =
         context
             .worldBuilder()
@@ -82,7 +84,7 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
 
       Holder<MobEffect> rested = BuiltInRegistries.MOB_EFFECT.get(RESTED).orElseThrow();
       context.waitFor(mc -> mc.player != null && mc.player.hasEffect(rested), 20 * 25);
-      context.waitTicks(5);
+      context.waitTicks(20);
       if (ClientComfortState.restSecondsLeft() != 0) {
         throw new AssertionError(
             "resting countdown should stop once Rested is granted, got "
@@ -105,7 +107,11 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
       if (speed < 0.105) {
         throw new AssertionError("expected Rested to add 10% speed, got " + speed);
       }
-      shot(context, "hearthcomfort-3-rested");
+      // The Well Rested advancement toast is on screen and the overlay message is still fading in.
+      shot(context, "hearthcomfort-3-toast");
+      // Let the toast queue and overlay message clear so the Rested HUD is the focus of the shot.
+      context.waitTicks(20 * 15);
+      shot(context, "hearthcomfort-4-rested");
 
       server.computeOnServer(s -> {
         s.getPlayerList().getPlayers().getFirst().setHealth(10.0F);
@@ -118,11 +124,10 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
         throw new AssertionError("Rested did not regenerate health, got " + health);
       }
 
-      // Let the advancement toast fade before the inventory shot.
       context.waitTicks(60);
       context.setScreen(() -> new InventoryScreen(context.computeOnClient(mc -> mc.player)));
       context.waitTicks(10);
-      shot(context, "hearthcomfort-4-inventory");
+      shot(context, "hearthcomfort-5-inventory");
       context.setScreen(() -> null);
 
       sleepThroughTheNight(context, server, roomCenter);
@@ -136,7 +141,7 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
   private static void sleepThroughTheNight(
       ClientGameTestContext context, TestServerContext server, BlockPos roomCenter) {
     server.runCommand("effect clear @p hearthcomfort:rested");
-    server.runCommand("time set midnight");
+    server.runCommand("time set 13200");
     BlockPos bedHead = roomCenter.offset(-3, 0, 4);
     server.runCommand(
         "execute as @p at @s run tp @s "
@@ -152,7 +157,10 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
     if (!started) {
       throw new AssertionError("test player could not get into bed");
     }
+    context.waitTicks(15);
+    shot(context, "hearthcomfort-6-sleeping");
     context.waitTicks(5);
+    server.runCommand("time set midnight");
     server.runCommand("time add 10000");
     server.computeOnServer(s -> {
       s.getPlayerList().getPlayers().getFirst().stopSleepInBed(true, true);
@@ -190,12 +198,12 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
   private static void buildRoom(TestServerContext server) {
     String[] commands = {
       "fill ~-5 ~-1 ~-5 ~5 ~5 ~5 glass hollow",
-      "fill ~-5 ~5 ~-5 ~5 ~5 ~5 dark_oak_planks",
-      "fill ~-5 ~-1 ~-5 ~5 ~-1 ~5 spruce_planks",
-      "fill ~-5 ~ ~-5 ~5 ~1 ~-5 dark_oak_planks",
-      "fill ~-5 ~ ~5 ~5 ~1 ~5 dark_oak_planks",
-      "fill ~-5 ~ ~-4 ~-5 ~1 ~4 dark_oak_planks",
-      "fill ~5 ~ ~-4 ~5 ~1 ~4 dark_oak_planks",
+      "fill ~-5 ~5 ~-5 ~5 ~5 ~5 spruce_planks",
+      "fill ~-5 ~-1 ~-5 ~5 ~-1 ~5 birch_planks",
+      "fill ~-5 ~ ~-5 ~5 ~1 ~-5 oak_planks",
+      "fill ~-5 ~ ~5 ~5 ~1 ~5 oak_planks",
+      "fill ~-5 ~ ~-4 ~-5 ~1 ~4 oak_planks",
+      "fill ~5 ~ ~-4 ~5 ~1 ~4 oak_planks",
       "fill ~-5 ~ ~-5 ~-5 ~4 ~-5 stripped_spruce_log",
       "fill ~5 ~ ~-5 ~5 ~4 ~-5 stripped_spruce_log",
       "fill ~-5 ~ ~5 ~-5 ~4 ~5 stripped_spruce_log",
@@ -214,6 +222,10 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
       "setblock ~4 ~ ~2 barrel",
       "setblock ~ ~4 ~2 lantern[hanging=true]",
       "setblock ~-2 ~4 ~-2 lantern[hanging=true]",
+      "setblock ~-4 ~4 ~-4 lantern[hanging=true]",
+      "setblock ~4 ~4 ~-4 lantern[hanging=true]",
+      "setblock ~-4 ~4 ~4 lantern[hanging=true]",
+      "setblock ~4 ~4 ~4 lantern[hanging=true]",
     };
     for (String command : commands) {
       server.runCommand("execute at @p run " + command);

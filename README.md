@@ -9,10 +9,10 @@ little speed for longer the cosier it is. For players who want Valheim's comfort
 [![CI](https://github.com/cjber/hearth-and-comfort/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/hearth-and-comfort/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/cjber/hearth-and-comfort)](https://github.com/cjber/hearth-and-comfort/releases)
 
-![A cosy room with Comfort 12, the Rested timer and the message You feel rested](docs/screenshots/at-home-rested.png)
+![A cosy room with the Well Rested advancement toast, the message You feel rested, the Rested timer and Comfort 12](docs/screenshots/well-rested-toast.png)
 
-Resting at home beside a lit campfire: comfort 12, the Rested timer
-and the message that you feel rested.
+Resting at home beside a lit campfire: the Well Rested advancement toast, the message You feel rested,
+the Rested timer and comfort 12.
 
 ## How it works
 
@@ -27,6 +27,11 @@ and the message that you feel rested.
 A timber room with windows, a bed, storage, a table and a lit campfire: comfort 12, and the resting
 countdown beside the hotbar.
 
+![The same room with the Rested icon in the top right and the Rested timer beside the hotbar](docs/screenshots/at-home-rested.png)
+
+The same room with the Rested icon in the top right and the Rested timer and comfort 12 beside the
+hotbar.
+
 ![The same room from outside, with no readout beside the hotbar](docs/screenshots/outside.png)
 
 The same room from outside. The readout only appears when you are sheltered and near a lit fire.
@@ -34,6 +39,11 @@ The same room from outside. The readout only appears when you are sheltered and 
 ![The inventory showing Rested with its time left](docs/screenshots/rested-effect.png)
 
 Rested in the inventory, with its time left.
+
+![Sleeping in the red bed at night in the lit room, with Leave Bed and comfort 12](docs/screenshots/sleeping.png)
+
+Sleeping in the red bed at night in the lit room, with the Leave Bed button and comfort 12 beside the
+hotbar.
 
 Four advancements mark the way: settle in at home, reach comfort 8 and 12, and become Rested.
 

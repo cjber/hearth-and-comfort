@@ -12,6 +12,14 @@ loom {
 			sourceSet sourceSets.client
 		}
 	}
+
+	runs {
+		configureEach {
+			if (name == "clientGameTest") {
+				programArgs "--width", "1600", "--height", "900"
+			}
+		}
+	}
 }
 
 fabricApi {

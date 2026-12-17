@@ -27,7 +27,7 @@ that differs between versions goes through that seam.
 
 Set `version` in `gradle.properties`, move the `## [Unreleased]` notes under a dated `## [x.y.z]`
 heading in CHANGELOG.md, merge, then push a signed tag: `git tag -s vx.y.z -m vx.y.z && git push origin vx.y.z`.
-`release.yml` checks the version fields and that the tag is on main, builds every version, publishes the
+`release.yml` checks the tag against `version`, enforces the 2 h CurseForge gap, builds every version, publishes the
 GitHub release with the changelog section and attaches the jars, and uploads each to CurseForge project
 1877397 (secret `CF_API_KEY`). The store text is `docs/store.md`, pasted by hand in Markdown mode after
 it changes; `docs/store.json` holds the listing fields.

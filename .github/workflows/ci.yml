@@ -28,7 +28,11 @@ jobs:
           distribution: temurin
           java-version: '25'
           cache: gradle
-      - run: ./gradlew --no-daemon build runGametest
+      - name: Build and test every supported Minecraft version
+        run: |
+          for props in versions/*.properties; do
+            ./gradlew --no-daemon -Pminecraft_version="$(basename "$props" .properties)" build runGametest
+          done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: jar

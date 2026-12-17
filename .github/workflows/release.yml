@@ -49,10 +49,13 @@ jobs:
             echo "::error::fabric.mod.json version $json_version does not match $GITHUB_REF_NAME."
             exit 1
           fi
-          minecraft=$(sed -n 's/^minecraft_version=//p' gradle.properties)
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "minecraft=$minecraft" >> "$GITHUB_OUTPUT"
-      - run: ./gradlew --no-daemon spotlessCheck build
+      - run: ./gradlew spotlessCheck
+      - name: Build every supported Minecraft version
+        run: |
+          for props in versions/*.properties; do
+            ./gradlew -Pminecraft_version="$(basename "$props" .properties)" build
+          done
       - name: Write the release notes
         env:
           VERSION: ${{ steps.version.outputs.version }}
@@ -122,28 +125,33 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.version.outputs.version }}
-        run: gh release create "$GITHUB_REF_NAME" --title "Hearth & Comfort $VERSION" --notes-file notes.md "build/libs/hearth-and-comfort-$VERSION.jar"
-      - name: Check the CurseForge token
-        id: curseforge
-        env:
-          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN || secrets.CF_API_KEY }}
-        run: |
-          if [ -n "$CURSEFORGE_TOKEN" ]; then
-            echo "available=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "available=false" >> "$GITHUB_OUTPUT"
-          fi
+        run: gh release create "$GITHUB_REF_NAME" --title "Hearth & Comfort $VERSION" --notes-file notes.md build/libs/hearth-and-comfort-"$VERSION"+*.jar
       - name: Upload to CurseForge
-        if: steps.curseforge.outputs.available == 'true'
-        uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
-        with:
-          curseforge-id: 1877397
-          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN || secrets.CF_API_KEY }}
-          files: build/libs/hearth-and-comfort-*.jar
-          name: Hearth & Comfort ${{ steps.version.outputs.version }}
-          version: ${{ steps.version.outputs.version }}
-          version-type: release
-          loaders: fabric
-          game-versions: ${{ steps.version.outputs.minecraft }}
-          dependencies: fabric-api(required)
-          changelog-file: notes.md
+        env:
+          CF_API_KEY: ${{ secrets.CF_API_KEY }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          api=https://minecraft.curseforge.com/api
+          types=$(curl -fsS -H "X-Api-Token: $CF_API_KEY" "$api/game/version-types")
+          versions=$(curl -fsS -H "X-Api-Token: $CF_API_KEY" "$api/game/versions")
+          # One file per Minecraft version, each tagged with that version, its loader, its Java version and both sides.
+          for props in versions/*.properties; do
+            MINECRAFT=$(basename "$props" .properties)
+            ids=$(jq -c --argjson types "$types" --arg mc "$MINECRAFT" '
+              ($types | map({key: (.id | tostring), value: .slug}) | from_entries) as $slug
+              | map(select(
+                  ($slug[.gameVersionTypeID | tostring] // "" | startswith("minecraft-")) and .name == $mc
+                  or ($slug[.gameVersionTypeID | tostring] == "modloader" and .name == "Fabric")
+                  or ($slug[.gameVersionTypeID | tostring] == "java" and .name == "Java 25")
+                  or ($slug[.gameVersionTypeID | tostring] == "environment" and (.name == "Client" or .name == "Server"))))
+              | map(.id)' <<< "$versions")
+            if [ "$(jq length <<< "$ids")" -ne 5 ]; then
+              echo "::error::Expected 5 CurseForge game versions for Minecraft $MINECRAFT, Fabric, Java 25, Client and Server; found $ids."
+              exit 1
+            fi
+            metadata=$(jq -n --rawfile notes notes.md --argjson ids "$ids" --arg name "Hearth & Comfort $VERSION for $MINECRAFT" '{
+              changelog: $notes, changelogType: "markdown", displayName: $name, gameVersions: $ids, releaseType: "release",
+              relations: {projects: [{slug: "fabric-api", type: "requiredDependency"}]}}')
+            curl -fsS -H "X-Api-Token: $CF_API_KEY" -F "metadata=$metadata" -F "file=@build/libs/hearth-and-comfort-$VERSION+$MINECRAFT.jar" \
+              "$api/projects/1877397/upload-file"
+          done

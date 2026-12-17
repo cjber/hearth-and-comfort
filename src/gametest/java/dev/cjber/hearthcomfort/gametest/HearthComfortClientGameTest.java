@@ -1,6 +1,7 @@
 package dev.cjber.hearthcomfort.gametest;
 
 import dev.cjber.hearthcomfort.client.ClientComfortState;
+import dev.cjber.hearthcomfort.gametest.compat.Singleplayer;
 import dev.cjber.hearthcomfort.logic.ComfortMath;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -8,6 +9,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -36,7 +38,7 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
             .adjustSettings(settings -> settings.setSeed("hearthcomfort"))
             .create()) {
       TestServerContext server = world.getServer();
-      world.getConnection().waitForChunksRender();
+      Singleplayer.waitForChunksRender(world);
       BlockPos roomCenter =
           server.computeOnServer(s -> s.getPlayerList().getPlayers().getFirst().blockPosition());
       server.runCommand("gamemode survival @a");
@@ -50,7 +52,7 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
       buildRoom(server);
 
       server.runCommand("execute as @p at @s run tp @s ~ ~ ~-12 facing ~ ~2 ~");
-      world.getConnection().waitForChunksRender();
+      Singleplayer.waitForChunksRender(world);
       context.waitTicks(40);
       if (ClientComfortState.atHome()) {
         throw new AssertionError("player outside the room counts as at home");
@@ -58,7 +60,7 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
       shot(context, "hearthcomfort-1-outside");
 
       server.runCommand("execute as @p at @s run tp @s ~ ~ ~10 facing ~ ~0.3 ~16");
-      world.getConnection().waitForChunksRender();
+      Singleplayer.waitForChunksRender(world);
       context.waitTicks(60);
       if (!ClientComfortState.atHome()
           || ClientComfortState.comfort() != ComfortMath.FULL_COMFORT) {
@@ -125,7 +127,8 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
       }
 
       context.waitTicks(60);
-      context.setScreen(() -> new InventoryScreen(context.computeOnClient(mc -> mc.player)));
+      LocalPlayer player = context.computeOnClient(mc -> mc.player);
+      context.setScreen(() -> new InventoryScreen(player));
       context.waitTicks(10);
       shot(context, "hearthcomfort-5-inventory");
       context.setScreen(() -> null);
@@ -152,8 +155,11 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
             + (roomCenter.getZ() + 2.5));
     context.waitTicks(5);
     boolean started =
-        server.computeOnServer(
-            s -> s.getPlayerList().getPlayers().getFirst().startSleeping(bedHead));
+        server.computeOnServer(s -> {
+          ServerPlayer player = s.getPlayerList().getPlayers().getFirst();
+          player.startSleeping(bedHead);
+          return player.isSleeping();
+        });
     if (!started) {
       throw new AssertionError("test player could not get into bed");
     }

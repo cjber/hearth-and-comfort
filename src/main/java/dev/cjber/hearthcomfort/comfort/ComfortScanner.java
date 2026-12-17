@@ -1,6 +1,7 @@
 package dev.cjber.hearthcomfort.comfort;
 
 import dev.cjber.hearthcomfort.HearthComfort;
+import dev.cjber.hearthcomfort.compat.Roof;
 import dev.cjber.hearthcomfort.logic.ComfortMath;
 import java.util.ArrayList;
 import java.util.List;
@@ -12,7 +13,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -90,7 +90,7 @@ public final class ComfortScanner {
   private static boolean hasRoof(ServerLevel level, BlockPos head, int radius) {
     for (int dy = 1; dy <= radius; dy++) {
       BlockPos pos = head.above(dy);
-      if (level.isLoaded(pos) && level.getBlockState(pos).is(BlockTags.BLOCKS_MOTION)) {
+      if (level.isLoaded(pos) && Roof.covers(level.getBlockState(pos))) {
         return true;
       }
     }

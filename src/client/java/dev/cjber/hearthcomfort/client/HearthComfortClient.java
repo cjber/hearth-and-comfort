@@ -1,6 +1,7 @@
 package dev.cjber.hearthcomfort.client;
 
 import dev.cjber.hearthcomfort.HearthComfort;
+import dev.cjber.hearthcomfort.client.compat.Hud;
 import dev.cjber.hearthcomfort.net.ComfortPayload;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
@@ -21,6 +22,6 @@ public final class HearthComfortClient implements ClientModInitializer {
     HudElementRegistry.attachElementAfter(
         VanillaHudElements.HOTBAR,
         Identifier.fromNamespaceAndPath(HearthComfort.MOD_ID, "comfort"),
-        new ComfortHud());
+        Hud.element(new ComfortHud()::draw));
   }
 }

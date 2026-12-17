@@ -2,7 +2,6 @@ package dev.cjber.hearthcomfort.client;
 
 import dev.cjber.hearthcomfort.HearthComfort;
 import java.util.Locale;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -13,13 +12,12 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffectInstance;
 
 /** Shows comfort, rest progress and the Rested timer beside the hotbar while at home. */
-final class ComfortHud implements HudElement {
+final class ComfortHud {
   private static final Identifier RESTED_ID =
       Identifier.fromNamespaceAndPath(HearthComfort.MOD_ID, "rested");
   private static final int TEXT_COLOR = 0xFFFFFFFF;
 
-  @Override
-  public void extractRenderState(GuiGraphicsExtractor graphics) {
+  void draw(GuiGraphicsExtractor graphics) {
     if (!ClientComfortState.atHome()) {
       return;
     }

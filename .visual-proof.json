@@ -1,16 +1,16 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "dd9d9ad92e683dcc715569482c42f2d84a5faa14e7ef26f48bae47ec9b072521",
-  "source_commit": "2c96ee211a6519f365110a656954e33a6b0f2372",
+  "input_digest": "32ce0f51c2ef3c36b216b26069288dda9060392d19aea71e622a93a2eaa61a92",
+  "source_commit": "ea2d19d00b1333b89d5b0664a8d9f22e3a0f35a4",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-17T19:41:50Z"
+    "finished_at": "2026-12-17T21:54:48Z"
   },
   "review": {
     "reviewer": "model:claude-sonnet-5-5",
-    "reviewed_at": "2026-12-17T19:42:09Z",
+    "reviewed_at": "2026-12-17T21:55:18Z",
     "coverage": {
       "verdict": "pass",
       "note": "Gallery shows comfort scoring (/comfort bare and furnished), the resting countdown, the Rested toast, advancement and timer, the effect in the inventory, sleeping, and the hidden readout outside. Config and data-pack tags are text-only."
@@ -29,7 +29,7 @@
     {
       "path": "docs/screenshots/at-home-resting.png",
       "kind": "capture",
-      "sha256": "98110fe047eafd36d1f662243f62c9dcbfcbb2f98e1a786cb504d1fd05919bc9",
+      "sha256": "977c964623b41d6a750846d1958e37f38ef25fd4d5b22cfb0579165f452ba116",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -45,7 +45,7 @@
     {
       "path": "docs/screenshots/comfort-bare.png",
       "kind": "capture",
-      "sha256": "4e57d9451182530c6a77228ce0552efa5d3c27ad076976dc5a82242d25db2550",
+      "sha256": "089052e74f62ad2e100b1803eee956e9321c8d96e97537374d37d7f39f33ffba",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -56,12 +56,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "A bare hut with /comfort chat output: 3 of 12, counting fire and bed, listing what is missing."
+      "note": "A bare hut with /comfort chat output: 3 of 12, counting bed and fire, listing what is missing; a campfire spark particle is visible."
     },
     {
       "path": "docs/screenshots/comfort-furnished.png",
       "kind": "capture",
-      "sha256": "d3b812d9ccdb753eb7d47a59c357006e228683c327ecdc0e5504f966d865b1a9",
+      "sha256": "80249105a7597a0fa3dfec114cac5aab64ce86e74bf1287a257015d2c1cdb27c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -77,7 +77,7 @@
     {
       "path": "docs/screenshots/outside.png",
       "kind": "capture",
-      "sha256": "7d9e036e1b2ffb28e61bd72f6285bd77bbefc6404e92bca6ef74f97cd349ed69",
+      "sha256": "adfaea18ff0f3ff8041d2b13ec69cfb44aa429702b316331093a909b955068e2",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -93,7 +93,7 @@
     {
       "path": "docs/screenshots/rested-effect.png",
       "kind": "capture",
-      "sha256": "0cbc60604e6ff7181de4c70f95254948d8fe8ae5cbc540f1c27d25f0d367bad6",
+      "sha256": "6b315fa3557ad9028a2eaea5a30c71816a8486363cd1328e572ef2a464af6f89",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -109,7 +109,7 @@
     {
       "path": "docs/screenshots/sleeping.png",
       "kind": "capture",
-      "sha256": "d7c2d2485406aafa8d4f1402d8a1cad8ebd667e33b269c0b62b7ca374e3f4f1e",
+      "sha256": "332312ce41fb65b6f64d4138822a28eb54636ce4477c7ab44c1f6cd2cef1cbc5",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -125,7 +125,7 @@
     {
       "path": "docs/screenshots/well-rested-toast.png",
       "kind": "capture",
-      "sha256": "149081e7915b22b43f68f5817df32c74d3b7a2b66920b881f529aeae58ba50cc",
+      "sha256": "26c47e64e25e97fb486430792a92d26d7a258a292eb9117b0d51534b8bbdc0a0",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",

@@ -57,5 +57,7 @@
       "file": "docs/screenshots/outside.png",
       "caption": "Outside, the readout is hidden."
     }
-  ]
+  ],
+  "curseforge_project_id": 1877397,
+  "icon": "docs/icon.png"
 }

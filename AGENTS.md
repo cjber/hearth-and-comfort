@@ -30,7 +30,7 @@ heading in CHANGELOG.md, merge, then push a signed tag: `git tag -s vx.y.z -m vx
 `release.yml` checks the tag against `version`, enforces the 2 h CurseForge gap, builds every version, publishes the
 GitHub release with the changelog section and attaches the jars, and uploads each to CurseForge project
 1877397 (secret `CF_API_KEY`). The store text is `docs/store.md`, pasted by hand in Markdown mode after
-it changes; `docs/store.json` holds the listing fields.
+it changes; `docs/store.json` holds the listing fields. `store-drift.yml` compares this copy with the live store pages and reports any difference in the `store-drift` issue.
 
 ## Conventions
 

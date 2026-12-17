@@ -9,6 +9,8 @@ Type `/comfort` to see what counts and what is missing.
 [![CI](https://github.com/cjber/hearth-and-comfort/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/hearth-and-comfort/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/cjber/hearth-and-comfort)](https://github.com/cjber/hearth-and-comfort/releases)
 
+Download it from [Modrinth](https://modrinth.com/mod/hearth-and-comfort) or [GitHub Releases](https://github.com/cjber/hearth-and-comfort/releases).
+
 ![A furnished room with the Well Rested toast, the message You feel rested, the Rested timer and Comfort 12](docs/screenshots/well-rested-toast.png)
 
 Resting beside a lit campfire at comfort 12: the Well Rested toast, the Rested timer and the comfort readout.

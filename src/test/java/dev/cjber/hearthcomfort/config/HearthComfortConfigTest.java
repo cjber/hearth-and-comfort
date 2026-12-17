@@ -1,7 +1,6 @@
 package dev.cjber.hearthcomfort.config;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
@@ -56,6 +55,5 @@ class HearthComfortConfigTest {
     config.clamp();
     assertEquals(0.0, config.regenAmount);
     assertEquals(0.0, config.speedBonus);
-    assertFalse(Double.isNaN(config.regenAmount));
   }
 }

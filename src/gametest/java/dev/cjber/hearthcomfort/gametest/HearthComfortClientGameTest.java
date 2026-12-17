@@ -235,7 +235,7 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
     if (!started) {
       throw new AssertionError("test player could not get into bed");
     }
-    context.waitTicks(15);
+    context.waitTicks(45);
     shot(context, "hearthcomfort-6-sleeping");
     context.waitTicks(5);
     server.runCommand("time set midnight");

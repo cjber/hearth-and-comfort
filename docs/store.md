@@ -12,7 +12,7 @@ Each kind of decoration within 8 blocks of you adds one point, and a roof overhe
 12. Two blocks of the same kind do not stack.
 
 - Bed.
-- Lit fire: a campfire, fire or soul fire. An unlit campfire counts for nothing.
+- Lit fire: a campfire, fire or soul fire. Unlit campfires, candles and redstone lamps count for nothing.
 - Seating: any stairs.
 - Table: crafting, cartography, fletching or smithing table, loom, stonecutter or grindstone.
 - Carpet, banner and potted plant.
@@ -28,7 +28,7 @@ hotbar. `/comfort` lists the kinds it found, the kinds still missing, and whethe
 
 At home, a 20 second countdown shows beside the comfort readout. When it ends, or when you wake after
 sleeping through the night, you become Rested: regeneration and 10% more speed for 8 minutes plus 1
-minute per comfort point. The timer shows beside the hotbar and in the effect list. Sleeping uses the
+minute per comfort point. The timer shows beside the hotbar while you are at home, and in the effect list. Sleeping uses the
 comfort of the room around the bed. Rested does not start again while you still have it.
 
 Four advancements mark the way: settle in at home, reach comfort 8, reach 12, and become Rested.
@@ -69,7 +69,7 @@ amount and interval, the speed bonus and whether sleeping grants Rested. Data pa
 
 ## Requirements
 
-Minecraft 26.4 or 26.1.2, Fabric Loader, Fabric API and Java 25. Install it on the server and on every
+Minecraft 26.4 or 26.1.2, Fabric Loader 0.20.1 or later, Fabric API and Java 25 or newer. Install it on the server and on every
 client: the server tracks comfort, the client draws the readout. No other mods are required.
 
 The source is on [GitHub](https://github.com/cjber/hearth-and-comfort), and the mod was requested on

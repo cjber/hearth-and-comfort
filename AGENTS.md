@@ -11,7 +11,7 @@ or sleeping. It answers https://peon.gg/requests/20.
 ./gradlew spotlessCheck build runGametest  # gate: format, compile with -Xlint:all -Werror, unit tests, server gametests, jar in build/libs
 ./gradlew -Pminecraft_version=26.1.2 build runGametest   # the same for the other version
 scripts/capture.sh                         # run the client gametest on Xvfb and rebuild docs/screenshots
-python3 scripts/make_icon.py               # rebuild docs/icon.png and the in-jar icon from the campfire sprite
+python3 scripts/make_icon.py               # rebuild docs/icon.png and the in-jar icon from the pixel grid in the script
 ./gradlew runClient                        # the game with the mod loaded
 ```
 

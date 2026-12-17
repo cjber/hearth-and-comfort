@@ -16,9 +16,8 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 
 ### Changed
 
-- The mod icon is Minecraft's campfire sprite on a flat background, replacing the generated fireplace image.
+- New mod icon: a hand-drawn pixel-art campfire, replacing the generated fireplace image.
 - Resting now only counts down while you are not already Rested, and sleeping uses the comfort score at the bed.
-- Server gametests cover the comfort scan, decorations, roof and fire rules, and the Rested effect. Client gametests also check the HUD countdown, advancements, sleeping through the night and regeneration.
 
 ## [0.1.0] - 2026-12-15
 

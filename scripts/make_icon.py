@@ -1,40 +1,63 @@
 #!/usr/bin/env python3
-"""Rebuild the mod icon: Minecraft's campfire item sprite on a flat colour.
+"""Rebuild the mod icon from the hand-drawn 16x16 pixel grid below.
 
-The 16x16 sprite is read from the Minecraft client jar, placed on a flat background and scaled up
-with nearest neighbour: 400x400 for the store and README, 128x128 for the mod list.
+The grid is scaled up with nearest neighbour: 400x400 for the store and README, 128x128 for the mod
+list.
 
-Usage: scripts/make_icon.py [path/to/minecraft-client.jar]
+Usage: scripts/make_icon.py
 """
 
 from __future__ import annotations
 
-import io
-import sys
-import zipfile
 from pathlib import Path
 
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_JAR = Path.home() / ".gradle/caches/fabric-loom/26.4/minecraft-client.jar"
-BACKGROUND = (56, 40, 30, 255)  # dark spruce brown, flat
+
+PALETTE = {
+    ".": (56, 40, 30),  # background: dark spruce brown
+    "r": (150, 52, 20),  # flame edge
+    "o": (214, 112, 24),  # flame
+    "y": (240, 176, 40),  # flame core
+    "w": (255, 238, 150),  # flame heart
+    "d": (84, 56, 34),  # log shadow
+    "b": (130, 90, 52),  # log
+    "l": (176, 130, 78),  # log highlight
+    "s": (110, 110, 106),  # stone
+}
+
+GRID = [
+    "................",
+    ".......r........",
+    "......ro........",
+    "......roo.......",
+    ".....rooyr......",
+    ".....royyor.....",
+    "....rooyywor....",
+    "....royywwyor...",
+    "....royywwyor...",
+    "....rooyywor....",
+    ".....roooor.....",
+    "..dd..dbbd..dd..",
+    ".dbld.dllbddbld.",
+    "dblbbddbbbddbblb",
+    ".ddddddddddddddd",
+    "..ssssssssssss..",
+]
 
 
-def build(jar_path: Path) -> Image.Image:
-    with zipfile.ZipFile(jar_path) as jar:
-        sprite = Image.open(io.BytesIO(jar.read("assets/minecraft/textures/item/campfire.png")))
-    canvas = Image.new("RGBA", (16, 16), BACKGROUND)
-    canvas.alpha_composite(sprite.convert("RGBA"))
-    return canvas.convert("RGB")
+def build() -> Image.Image:
+    image = Image.new("RGB", (16, 16))
+    for y, row in enumerate(GRID):
+        assert len(row) == 16, f"row {y} has {len(row)} columns"
+        for x, key in enumerate(row):
+            image.putpixel((x, y), PALETTE[key])
+    return image
 
 
 def main() -> int:
-    jar_path = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_JAR
-    if not jar_path.is_file():
-        print(f"Minecraft client jar not found: {jar_path}", file=sys.stderr)
-        return 1
-    icon = build(jar_path)
+    icon = build()
     icon.resize((400, 400), Image.Resampling.NEAREST).save(ROOT / "docs/icon.png", optimize=True)
     icon.resize((128, 128), Image.Resampling.NEAREST).save(
         ROOT / "src/main/resources/assets/hearthcomfort/icon.png", optimize=True

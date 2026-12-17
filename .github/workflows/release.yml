@@ -42,10 +42,13 @@ jobs:
             echo "::error::Tag $GITHUB_REF_NAME does not match version=$version in gradle.properties."
             exit 1
           fi
-          minecraft=$(sed -n 's/^minecraft_version=//p' gradle.properties)
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "minecraft=$minecraft" >> "$GITHUB_OUTPUT"
-      - run: ./gradlew spotlessCheck build
+      - run: ./gradlew spotlessCheck
+      - name: Build every supported Minecraft version
+        run: |
+          for props in versions/*.properties; do
+            ./gradlew -Pminecraft_version="$(basename "$props" .properties)" build
+          done
       - name: Write the release notes
         env:
           VERSION: ${{ steps.version.outputs.version }}
@@ -115,31 +118,33 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.version.outputs.version }}
-        run: gh release create "$GITHUB_REF_NAME" --title "Hearth & Comfort $VERSION" --notes-file notes.md "build/libs/hearth-and-comfort-$VERSION.jar"
+        run: gh release create "$GITHUB_REF_NAME" --title "Hearth & Comfort $VERSION" --notes-file notes.md build/libs/hearth-and-comfort-"$VERSION"+*.jar
       - name: Upload to CurseForge
         env:
           CF_API_KEY: ${{ secrets.CF_API_KEY }}
           VERSION: ${{ steps.version.outputs.version }}
-          MINECRAFT: ${{ steps.version.outputs.minecraft }}
         run: |
           api=https://minecraft.curseforge.com/api
           types=$(curl -fsS -H "X-Api-Token: $CF_API_KEY" "$api/game/version-types")
           versions=$(curl -fsS -H "X-Api-Token: $CF_API_KEY" "$api/game/versions")
-          # Each file is tagged with its Minecraft version, its loader, its Java version and both sides.
-          ids=$(jq -c --argjson types "$types" --arg mc "$MINECRAFT" '
-            ($types | map({key: (.id | tostring), value: .slug}) | from_entries) as $slug
-            | map(select(
-                ($slug[.gameVersionTypeID | tostring] // "" | startswith("minecraft-")) and .name == $mc
-                or ($slug[.gameVersionTypeID | tostring] == "modloader" and .name == "Fabric")
-                or ($slug[.gameVersionTypeID | tostring] == "java" and .name == "Java 25")
-                or ($slug[.gameVersionTypeID | tostring] == "environment" and (.name == "Client" or .name == "Server"))))
-            | map(.id)' <<< "$versions")
-          if [ "$(jq length <<< "$ids")" -ne 5 ]; then
-            echo "::error::Expected 5 CurseForge game versions for Minecraft $MINECRAFT, Fabric, Java 25, Client and Server; found $ids."
-            exit 1
-          fi
-          metadata=$(jq -n --rawfile notes notes.md --argjson ids "$ids" --arg name "Hearth & Comfort $VERSION" '{
-            changelog: $notes, changelogType: "markdown", displayName: $name, gameVersions: $ids, releaseType: "release",
-            relations: {projects: [{slug: "fabric-api", type: "requiredDependency"}]}}')
-          curl -fsS -H "X-Api-Token: $CF_API_KEY" -F "metadata=$metadata" -F "file=@build/libs/hearth-and-comfort-$VERSION.jar" \
-            "$api/projects/1877397/upload-file"
+          # One file per Minecraft version, each tagged with that version, its loader, its Java version and both sides.
+          for props in versions/*.properties; do
+            MINECRAFT=$(basename "$props" .properties)
+            ids=$(jq -c --argjson types "$types" --arg mc "$MINECRAFT" '
+              ($types | map({key: (.id | tostring), value: .slug}) | from_entries) as $slug
+              | map(select(
+                  ($slug[.gameVersionTypeID | tostring] // "" | startswith("minecraft-")) and .name == $mc
+                  or ($slug[.gameVersionTypeID | tostring] == "modloader" and .name == "Fabric")
+                  or ($slug[.gameVersionTypeID | tostring] == "java" and .name == "Java 25")
+                  or ($slug[.gameVersionTypeID | tostring] == "environment" and (.name == "Client" or .name == "Server"))))
+              | map(.id)' <<< "$versions")
+            if [ "$(jq length <<< "$ids")" -ne 5 ]; then
+              echo "::error::Expected 5 CurseForge game versions for Minecraft $MINECRAFT, Fabric, Java 25, Client and Server; found $ids."
+              exit 1
+            fi
+            metadata=$(jq -n --rawfile notes notes.md --argjson ids "$ids" --arg name "Hearth & Comfort $VERSION for $MINECRAFT" '{
+              changelog: $notes, changelogType: "markdown", displayName: $name, gameVersions: $ids, releaseType: "release",
+              relations: {projects: [{slug: "fabric-api", type: "requiredDependency"}]}}')
+            curl -fsS -H "X-Api-Token: $CF_API_KEY" -F "metadata=$metadata" -F "file=@build/libs/hearth-and-comfort-$VERSION+$MINECRAFT.jar" \
+              "$api/projects/1877397/upload-file"
+          done

@@ -3,6 +3,11 @@ plugins {
 	id 'com.diffplug.spotless' version '8.12.0'
 }
 
+def minecraftVersion = project.minecraft_version
+def versionProps = new Properties()
+file("versions/${minecraftVersion}.properties").withInputStream { versionProps.load(it) }
+version = "${project.version}+${minecraftVersion}"
+
 loom {
 	splitEnvironmentSourceSets()
 
@@ -14,6 +19,9 @@ loom {
 	}
 }
 
+sourceSets.main.java.srcDir "src/mc/${minecraftVersion}/java"
+sourceSets.client.java.srcDir "src/mc/${minecraftVersion}/client/java"
+
 fabricApi {
 	configureTests {
 		createSourceSet = true
@@ -24,10 +32,12 @@ fabricApi {
 	}
 }
 
+sourceSets.gametest.java.srcDir "src/mc/${minecraftVersion}/gametest/java"
+
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${versionProps.fabric_api_version}"
 
 	testImplementation "net.fabricmc:fabric-loader-junit:${project.loader_version}"
 }
@@ -39,9 +49,10 @@ test {
 processResources {
 	def version = project.version
 	inputs.property "version", version
+	inputs.property "minecraftVersion", minecraftVersion
 
 	filesMatching("fabric.mod.json") {
-		expand "version": version
+		expand "version": version, "minecraft": minecraftVersion
 	}
 }
 
@@ -67,7 +78,7 @@ jar {
 
 spotless {
 	java {
-		target 'src/*/java/**/*.java'
+		target 'src/*/java/**/*.java', 'src/mc/*/java/**/*.java', 'src/mc/*/*/java/**/*.java'
 		googleJavaFormat('2.0.0')
 	}
 }

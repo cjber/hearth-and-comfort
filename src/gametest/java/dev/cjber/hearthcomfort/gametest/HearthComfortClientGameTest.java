@@ -1,11 +1,13 @@
 package dev.cjber.hearthcomfort.gametest;
 
 import dev.cjber.hearthcomfort.client.ClientComfortState;
+import dev.cjber.hearthcomfort.gametest.compat.Singleplayer;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 
@@ -22,7 +24,7 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
   public void runTest(ClientGameTestContext context) {
     try (TestSingleplayerContext world = context.worldBuilder().create()) {
       TestServerContext server = world.getServer();
-      world.getConnection().waitForChunksRender();
+      Singleplayer.waitForChunksRender(world);
       server.runCommand("gamemode survival @a");
       server.runCommand("difficulty peaceful");
       server.runCommand("time set noon");
@@ -31,7 +33,7 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
       buildRoom(server);
 
       server.runCommand("execute as @p at @s run tp @s ~ ~ ~-12 facing ~ ~2 ~");
-      world.getConnection().waitForChunksRender();
+      Singleplayer.waitForChunksRender(world);
       context.waitTicks(40);
       if (ClientComfortState.atHome()) {
         throw new AssertionError("player outside the room counts as at home");
@@ -39,7 +41,7 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
       context.takeScreenshot("hearthcomfort-1-outside");
 
       server.runCommand("execute as @p at @s run tp @s ~ ~ ~10 facing ~ ~0.3 ~16");
-      world.getConnection().waitForChunksRender();
+      Singleplayer.waitForChunksRender(world);
       context.waitTicks(60);
       if (!ClientComfortState.atHome() || ClientComfortState.comfort() != 10) {
         throw new AssertionError(
@@ -63,7 +65,8 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
       }
       context.takeScreenshot("hearthcomfort-3-rested");
 
-      context.setScreen(() -> new InventoryScreen(context.computeOnClient(mc -> mc.player)));
+      LocalPlayer player = context.computeOnClient(mc -> mc.player);
+      context.setScreen(() -> new InventoryScreen(player));
       context.waitTicks(10);
       context.takeScreenshot("hearthcomfort-4-inventory");
       context.setScreen(() -> null);

@@ -4,6 +4,10 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 
 ## [Unreleased]
 
+### Added
+
+- A build for Minecraft 26.1.2, beside the 26.4 one.
+
 ## [0.1.0] - 2026-12-15
 
 ### Added

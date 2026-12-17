@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Hearth & Comfort is a Fabric mod for Minecraft 26.4 (Java 25) that brings Valheim's comfort and Rested
+Hearth & Comfort is a Fabric mod for Minecraft 26.4 and 26.1.2 (Java 25) that brings Valheim's comfort and Rested
 mechanics to Minecraft. It answers https://peon.gg/requests/20.
 
 ## Commands
@@ -11,6 +11,13 @@ mechanics to Minecraft. It answers https://peon.gg/requests/20.
 ./gradlew runClient       # the game with the mod loaded
 xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClientGameTest   # in-game test: builds a room, checks comfort and Rested, saves README screenshots to build/run/clientGameTest/screenshots
 ```
+
+## Minecraft versions
+
+`gradle.properties` picks the version a plain build targets (26.4). Each supported version has
+`versions/<mc>.properties` (its Fabric API) and `src/mc/<mc>/{java,client/java,gametest/java}` for the few
+classes whose code differs; build another with `-Pminecraft_version=26.1.2`. CI and the release build every
+file in `versions/`, and each jar is named `hearth-and-comfort-<version>+<mc>.jar`.
 
 ## Release
 

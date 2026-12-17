@@ -54,10 +54,6 @@ The furnished room scores 12 of 12.
 
 Comfort 12 and the resting countdown beside the hotbar.
 
-![The same room with the Rested icon in the top right and the Rested timer beside the hotbar](docs/screenshots/at-home-rested.png)
-
-Rested, with its timer beside the hotbar.
-
 ![The inventory showing Rested with its time left](docs/screenshots/rested-effect.png)
 
 Rested in the inventory, with its time left.

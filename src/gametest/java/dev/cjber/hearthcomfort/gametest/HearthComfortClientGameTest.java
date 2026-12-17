@@ -112,9 +112,8 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
       }
       // The Well Rested advancement toast is on screen and the overlay message is still fading in.
       shot(context, "hearthcomfort-3-toast");
-      // Let the toast queue and overlay message clear so the Rested HUD is the focus of the shot.
+      // Let the toast queue and overlay message clear before the inventory shot.
       context.waitTicks(20 * 15);
-      shot(context, "hearthcomfort-4-rested");
 
       server.computeOnServer(s -> {
         s.getPlayerList().getPlayers().getFirst().setHealth(10.0F);

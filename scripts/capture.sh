@@ -11,7 +11,6 @@ mkdir -p docs/screenshots
 cp "$shots/hearthcomfort-1-outside.png" docs/screenshots/outside.png
 cp "$shots/hearthcomfort-2-resting.png" docs/screenshots/at-home-resting.png
 cp "$shots/hearthcomfort-3-toast.png" docs/screenshots/well-rested-toast.png
-cp "$shots/hearthcomfort-4-rested.png" docs/screenshots/at-home-rested.png
 cp "$shots/hearthcomfort-5-inventory.png" docs/screenshots/rested-effect.png
 cp "$shots/hearthcomfort-6-sleeping.png" docs/screenshots/sleeping.png
 cp "$shots/hearthcomfort-7-bare.png" docs/screenshots/comfort-bare.png
@@ -26,7 +25,6 @@ expected = [
     "outside.png",
     "at-home-resting.png",
     "well-rested-toast.png",
-    "at-home-rested.png",
     "rested-effect.png",
     "sleeping.png",
     "comfort-bare.png",

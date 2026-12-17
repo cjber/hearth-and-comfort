@@ -1,6 +1,7 @@
 package dev.cjber.hearthcomfort.gametest;
 
 import dev.cjber.hearthcomfort.client.ClientComfortState;
+import dev.cjber.hearthcomfort.gametest.compat.Chat;
 import dev.cjber.hearthcomfort.gametest.compat.Singleplayer;
 import dev.cjber.hearthcomfort.logic.ComfortMath;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
@@ -145,11 +146,13 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
       TestServerContext server,
       BlockPos roomCenter) {
     server.runCommand("effect clear @p hearthcomfort:rested");
+    server.runCommand("time set noon");
     teleport(server, roomCenter.getX() + 40, roomCenter.getY(), roomCenter.getZ(), 8, 0.5);
     Singleplayer.waitForChunksRender(world);
     String[] hut = {
       "fill ~-3 ~-1 ~-3 ~3 ~4 ~3 air",
       "fill ~-3 ~-1 ~-3 ~3 ~3 ~3 spruce_planks hollow",
+      "fill ~-3 ~ ~-1 ~-3 ~2 ~1 air",
       "setblock ~ ~ ~2 campfire",
       "setblock ~-2 ~ ~1 red_bed[facing=south,part=foot]",
       "setblock ~-2 ~ ~2 red_bed[facing=south,part=head]",
@@ -199,7 +202,10 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
 
   /** Sends /comfort the way a player would, so the reply shows in the chat like any other. */
   private static void typeComfortCommand(ClientGameTestContext context) {
-    context.runOnClient(mc -> mc.player.connection.sendCommand("comfort"));
+    context.runOnClient(mc -> {
+      Chat.clear(mc);
+      mc.player.connection.sendCommand("comfort");
+    });
     context.waitTicks(10);
   }
 

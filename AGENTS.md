@@ -21,7 +21,7 @@ file in `versions/`, and each jar is named `hearth-and-comfort-<version>+<mc>.ja
 
 ## Release
 
-Set `version` in `gradle.properties`, move the `## [Unreleased]` notes under a dated `## [x.y.z]` heading in CHANGELOG.md, merge, then push a signed tag: `git tag -s vx.y.z -m vx.y.z && git push origin vx.y.z`. `release.yml` builds the jar, publishes the GitHub release and uploads to CurseForge project 1877397 (secret `CF_API_KEY`). The CurseForge description is `docs/curseforge.md`, pasted by hand in Markdown mode after it changes.
+Set `version` in `gradle.properties`, move the `## [Unreleased]` notes under a dated `## [x.y.z]` heading in CHANGELOG.md, merge, then push a signed tag: `git tag -s vx.y.z -m vx.y.z && git push origin vx.y.z`. `release.yml` builds the jar, publishes the GitHub release and uploads to CurseForge project 1877397 (secret `CF_API_KEY`). The store copy is `docs/store.json` and the description `docs/curseforge.md`; `store-drift.yml` compares this copy with the live store pages and reports any difference in the `store-drift` issue.
 
 ## Conventions
 

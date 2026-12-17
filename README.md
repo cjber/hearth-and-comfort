@@ -40,7 +40,7 @@ sleeping through the night, you become Rested: regeneration and 10% more speed f
 minute per comfort point. The timer shows beside the hotbar while you are at home, and in the effect list. Sleeping uses the
 comfort of the room around the bed. Rested does not start again while you still have it.
 
-Four advancements under a Hearth & Comfort tab mark the way: Home, Warm Home, Cosy (comfort 8), Fully Furnished (comfort 12) and Well Rested.
+Four advancements under a Hearth & Comfort tab mark the way: "Home, Warm Home", "Cosy" (comfort 8), "Fully Furnished" (comfort 12) and "Well Rested".
 
 ![A small spruce hut with a campfire and a bed, and the /comfort output in chat](docs/screenshots/comfort-bare.png)
 

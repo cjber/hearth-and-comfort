@@ -61,6 +61,43 @@ public final class HearthComfortGameTest {
   }
 
   @GameTest(maxTicks = 100)
+  public void commandNamesWhatIsFoundAndMissing(GameTestHelper helper) throws Exception {
+    ServerPlayer player = (ServerPlayer) helper.makeMockServerPlayer(GameType.SURVIVAL);
+    BlockPos center = helper.absolutePos(new BlockPos(4, 2, 4));
+    player.setPos(center.getX() + 0.5, center.getY(), center.getZ() + 0.5);
+    for (int y = 4; y <= 12; y++) {
+      helper.setBlock(new BlockPos(4, y, 4), Blocks.AIR, 2);
+    }
+    helper.setBlock(new BlockPos(4, 5, 4), Blocks.DARK_OAK_PLANKS);
+    helper.setBlock(new BlockPos(4, 2, 6), Blocks.CAMPFIRE);
+    helper.setBlock(new BlockPos(6, 2, 6), Blocks.CRAFTING_TABLE);
+
+    ComfortResult bare = ComfortScanner.scan(player, 8);
+    helper.assertTrue(
+        bare.found().contains("fire") && bare.found().contains("table"),
+        "the campfire and crafting table are named as found, got " + bare.found());
+    helper.assertFalse(bare.found().contains("bed"), "no bed was placed, got " + bare.found());
+    helper.assertTrue(
+        bare.missing().contains("bed") && bare.missing().contains("storage"),
+        "the bed and storage kinds are named as missing, got " + bare.missing());
+    helper.assertTrue(
+        bare.comfort() == bare.found().size() + 1,
+        "comfort is the found kinds plus the roof, got " + bare);
+    helper.assertTrue(bare.sheltered() && bare.heated(), "roof and lit fire are reported");
+
+    int fromCommand =
+        helper
+            .getLevel()
+            .getServer()
+            .getCommands()
+            .getDispatcher()
+            .execute("comfort", player.createCommandSourceStack());
+    helper.assertTrue(
+        fromCommand == bare.comfort(), "/comfort returns the comfort score, got " + fromCommand);
+    helper.succeed();
+  }
+
+  @GameTest(maxTicks = 100)
   public void restedEffectHealsAndSpeedsUp(GameTestHelper helper) {
     ServerPlayer player = (ServerPlayer) helper.makeMockServerPlayer(GameType.SURVIVAL);
     BlockPos center = helper.absolutePos(new BlockPos(4, 2, 4));

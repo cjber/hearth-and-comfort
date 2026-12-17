@@ -2,6 +2,7 @@ package dev.cjber.hearthcomfort.comfort;
 
 import dev.cjber.hearthcomfort.HearthComfort;
 import dev.cjber.hearthcomfort.logic.ComfortMath;
+import java.util.ArrayList;
 import java.util.List;
 import net.fabricmc.fabric.api.event.lifecycle.v1.CommonLifecycleEvents;
 import net.minecraft.core.BlockPos;
@@ -75,9 +76,15 @@ public final class ComfortScanner {
       }
     }
 
-    int distinct = categories.size() - remaining;
-    int comfort = ComfortMath.comfortScore(distinct, sheltered);
-    return new ComfortResult(comfort, sheltered && heatFound);
+    List<String> foundNames = new ArrayList<>();
+    List<String> missingNames = new ArrayList<>();
+    for (int i = 0; i < categories.size(); i++) {
+      String name = categories.get(i).location().getPath().substring(COMFORT_PREFIX.length());
+      (found[i] ? foundNames : missingNames).add(name);
+    }
+    int comfort = ComfortMath.comfortScore(foundNames.size(), sheltered);
+    return new ComfortResult(
+        comfort, sheltered && heatFound, sheltered, heatFound, foundNames, missingNames);
   }
 
   private static boolean hasRoof(ServerLevel level, BlockPos head, int radius) {

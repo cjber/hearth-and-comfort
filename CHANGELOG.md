@@ -10,11 +10,13 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 - The HUD shows a resting countdown beside the Comfort readout and a Rested timer while the effect is active.
 - Four advancements: Home, Warm Home, Cosy (comfort 8), Fully Furnished (comfort 12) and Well Rested.
 - `regenAmount` and `grantRestedOnSleep` options in `config/hearthcomfort.json`.
+- A `/comfort` command that shows your comfort out of the maximum, whether the roof and a lit fire count, which kinds of decoration are counted and which are still missing.
+- A build for Minecraft 26.1.2, beside the 26.4 one.
 - A message and sound when Rested is granted, and a scripted capture pipeline that rebuilds the README and store screenshots on Xvfb, including the Well Rested toast and sleeping in bed.
 
 ### Changed
 
-- The mod icon is pixel art composed from Minecraft textures, replacing the generated fireplace image.
+- The mod icon is Minecraft's campfire sprite on a flat background, replacing the generated fireplace image.
 - Resting now only counts down while you are not already Rested, and sleeping uses the comfort score at the bed.
 - Server gametests cover the comfort scan, decorations, roof and fire rules, and the Rested effect. Client gametests also check the HUD countdown, advancements, sleeping through the night and regeneration.
 

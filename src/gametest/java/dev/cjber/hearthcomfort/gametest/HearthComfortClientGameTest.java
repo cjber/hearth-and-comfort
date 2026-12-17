@@ -133,8 +133,73 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
       shot(context, "hearthcomfort-5-inventory");
       context.setScreen(() -> null);
 
+      compareTiers(context, world, server, roomCenter);
       sleepThroughTheNight(context, server, roomCenter);
     }
+  }
+
+  /** A bare hut scores low and /comfort names what is missing; the furnished room scores 12. */
+  private static void compareTiers(
+      ClientGameTestContext context,
+      TestSingleplayerContext world,
+      TestServerContext server,
+      BlockPos roomCenter) {
+    server.runCommand("effect clear @p hearthcomfort:rested");
+    server.runCommand(
+        "execute as @p at @s run tp @s "
+            + (roomCenter.getX() + 40)
+            + " "
+            + roomCenter.getY()
+            + " "
+            + roomCenter.getZ()
+            + " facing "
+            + (roomCenter.getX() + 40)
+            + " "
+            + (roomCenter.getY() + 0.5)
+            + " "
+            + (roomCenter.getZ() + 2));
+    Singleplayer.waitForChunksRender(world);
+    String[] hut = {
+      "fill ~-3 ~-1 ~-3 ~3 ~4 ~3 air",
+      "fill ~-3 ~-1 ~-3 ~3 ~3 ~3 spruce_planks hollow",
+      "setblock ~ ~ ~2 campfire",
+      "setblock ~-2 ~ ~1 red_bed[facing=south,part=foot]",
+      "setblock ~-2 ~ ~2 red_bed[facing=south,part=head]",
+    };
+    for (String command : hut) {
+      server.runCommand("execute at @p run " + command);
+    }
+    context.waitTicks(60);
+    int bare = ClientComfortState.comfort();
+    if (!ClientComfortState.atHome() || bare <= 0 || bare >= ComfortMath.COZY_COMFORT) {
+      throw new AssertionError("expected a bare hut to be at home with low comfort, got " + bare);
+    }
+    server.runCommand("execute as @p run comfort");
+    context.waitTicks(10);
+    shot(context, "hearthcomfort-7-bare");
+
+    server.runCommand(
+        "execute as @p at @s run tp @s "
+            + roomCenter.getX()
+            + " "
+            + roomCenter.getY()
+            + " "
+            + (roomCenter.getZ() + 10)
+            + " facing "
+            + roomCenter.getX()
+            + " "
+            + (roomCenter.getY() + 1)
+            + " "
+            + (roomCenter.getZ() + 16));
+    Singleplayer.waitForChunksRender(world);
+    context.waitTicks(60);
+    if (ClientComfortState.comfort() != ComfortMath.FULL_COMFORT) {
+      throw new AssertionError(
+          "expected the furnished room to score " + ComfortMath.FULL_COMFORT + " again");
+    }
+    server.runCommand("execute as @p run comfort");
+    context.waitTicks(10);
+    shot(context, "hearthcomfort-8-furnished");
   }
 
   private static void shot(ClientGameTestContext context, String name) {

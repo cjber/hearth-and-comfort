@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Rebuild the mod icon from Minecraft item and block textures.
+"""Rebuild the mod icon: Minecraft's campfire item sprite on a flat colour.
+
+The 16x16 sprite is read from the Minecraft client jar, placed on a flat background and scaled up
+with nearest neighbour: 400x400 for the store and README, 128x128 for the mod list.
 
 Usage: scripts/make_icon.py [path/to/minecraft-client.jar]
 """
@@ -15,36 +18,14 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_JAR = Path.home() / ".gradle/caches/fabric-loom/26.4/minecraft-client.jar"
-
-
-def texture(jar: zipfile.ZipFile, name: str) -> Image.Image:
-    data = jar.read(f"assets/minecraft/textures/{name}")
-    image = Image.open(io.BytesIO(data)).convert("RGBA")
-    if image.height > 16 and image.width == 16:
-        image = image.crop((0, 0, 16, 16))
-    return image
-
-
-def tile(image: Image.Image, size: tuple[int, int]) -> Image.Image:
-    width, height = size
-    out = Image.new("RGBA", size)
-    for y in range(0, height, image.height):
-        for x in range(0, width, image.width):
-            out.alpha_composite(image, (x, y))
-    return out
+BACKGROUND = (56, 40, 30, 255)  # dark spruce brown, flat
 
 
 def build(jar_path: Path) -> Image.Image:
     with zipfile.ZipFile(jar_path) as jar:
-        planks = texture(jar, "block/oak_planks.png")
-        carpet = texture(jar, "block/red_wool.png")
-        campfire = texture(jar, "item/campfire.png")
-        lantern = texture(jar, "item/lantern.png")
-
-    canvas = tile(planks, (64, 64))
-    canvas.alpha_composite(tile(carpet, (64, 64)).crop((0, 52, 64, 64)), (0, 52))
-    canvas.alpha_composite(campfire.resize((48, 48), Image.Resampling.NEAREST), (8, 8))
-    canvas.alpha_composite(lantern, (48, 0))
+        sprite = Image.open(io.BytesIO(jar.read("assets/minecraft/textures/item/campfire.png")))
+    canvas = Image.new("RGBA", (16, 16), BACKGROUND)
+    canvas.alpha_composite(sprite.convert("RGBA"))
     return canvas.convert("RGB")
 
 
@@ -54,7 +35,7 @@ def main() -> int:
         print(f"Minecraft client jar not found: {jar_path}", file=sys.stderr)
         return 1
     icon = build(jar_path)
-    icon.resize((256, 256), Image.Resampling.NEAREST).save(ROOT / "docs/icon.png", optimize=True)
+    icon.resize((400, 400), Image.Resampling.NEAREST).save(ROOT / "docs/icon.png", optimize=True)
     icon.resize((128, 128), Image.Resampling.NEAREST).save(
         ROOT / "src/main/resources/assets/hearthcomfort/icon.png", optimize=True
     )

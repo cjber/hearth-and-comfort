@@ -1,14 +1,61 @@
 {
   "name": "Hearth & Comfort",
-  "summary": "Decorate your home to raise its comfort, then rest by the fire or sleep to become Rested with regeneration and a little speed.",
+  "summary": "Decorate a roofed room, light a fire and rest or sleep there to become Rested, with longer regeneration and speed the cosier it is.",
   "categories": [
     "Gameplay",
     "Utility"
   ],
-  "loaders": [
-    "Fabric"
+  "modrinth_categories": [
+    "game-mechanics",
+    "decoration"
   ],
-  "gameVersions": [
-    "26.4"
+  "loaders": [
+    "fabric"
+  ],
+  "game_versions": [
+    "26.4",
+    "26.1.2"
+  ],
+  "license": "MIT",
+  "client_side": "required",
+  "server_side": "required",
+  "dependencies": {
+    "required": [
+      "fabric-api"
+    ]
+  },
+  "gallery": [
+    {
+      "file": "docs/screenshots/well-rested-toast.png",
+      "caption": "Resting beside a lit campfire at comfort 12: the Well Rested toast, the Rested timer and the comfort readout."
+    },
+    {
+      "file": "docs/screenshots/comfort-bare.png",
+      "caption": "A bare hut with a roof, a fire and a bed. /comfort lists what counts and what is missing."
+    },
+    {
+      "file": "docs/screenshots/comfort-furnished.png",
+      "caption": "The furnished room scores 12 of 12."
+    },
+    {
+      "file": "docs/screenshots/at-home-resting.png",
+      "caption": "Comfort 12 and the resting countdown beside the hotbar."
+    },
+    {
+      "file": "docs/screenshots/at-home-rested.png",
+      "caption": "Rested, with its timer beside the hotbar."
+    },
+    {
+      "file": "docs/screenshots/rested-effect.png",
+      "caption": "Rested in the inventory, with its time left."
+    },
+    {
+      "file": "docs/screenshots/sleeping.png",
+      "caption": "Sleeping in the red bed at night in the lit room."
+    },
+    {
+      "file": "docs/screenshots/outside.png",
+      "caption": "Outside, the readout is hidden."
+    }
   ]
 }

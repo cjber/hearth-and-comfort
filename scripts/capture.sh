@@ -14,6 +14,8 @@ cp "$shots/hearthcomfort-3-toast.png" docs/screenshots/well-rested-toast.png
 cp "$shots/hearthcomfort-4-rested.png" docs/screenshots/at-home-rested.png
 cp "$shots/hearthcomfort-5-inventory.png" docs/screenshots/rested-effect.png
 cp "$shots/hearthcomfort-6-sleeping.png" docs/screenshots/sleeping.png
+cp "$shots/hearthcomfort-7-bare.png" docs/screenshots/comfort-bare.png
+cp "$shots/hearthcomfort-8-furnished.png" docs/screenshots/comfort-furnished.png
 
 python3 - <<'PY'
 from pathlib import Path
@@ -27,6 +29,8 @@ expected = [
     "at-home-rested.png",
     "rested-effect.png",
     "sleeping.png",
+    "comfort-bare.png",
+    "comfort-furnished.png",
 ]
 failed = False
 for name in expected:

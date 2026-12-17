@@ -26,13 +26,14 @@ Tune it in `config/hearthcomfort.json`. Data packs can add decoration kinds as `
 
 ## Install
 
-Needs Minecraft 26.4 with [Fabric Loader](https://fabricmc.net/use/) and [Fabric API](https://modrinth.com/mod/fabric-api).
-Put the jar in your `mods` folder.
+Needs Minecraft 26.4 or 26.1.2 with [Fabric Loader](https://fabricmc.net/use/) and [Fabric API](https://modrinth.com/mod/fabric-api).
+Put the jar for your Minecraft version in your `mods` folder.
 
 ## Build from source
 
 ```sh
-./gradlew build   # jar in build/libs
+./gradlew build                                # jar for 26.4 in build/libs
+./gradlew -Pminecraft_version=26.1.2 build     # jar for 26.1.2
 ```
 
 [Contributing](https://github.com/cjber/.github/blob/main/CONTRIBUTING.md) ·

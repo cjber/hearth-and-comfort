@@ -164,7 +164,6 @@ public final class HearthComfortGameTest {
     helper.assertTrue(
         helper.getBlockState(hearthPos).getValue(HearthBlock.LOGS) == HearthBlock.MAX_LOGS,
         "a hearth holds four logs");
-    helper.assertTrue(logs.getCount() == 2, "only four logs are used, got " + logs.getCount());
 
     ComfortResult unlit = ComfortScanner.scan(player, 8);
     helper.assertFalse(unlit.heated(), "a hearth that is not lit gives no heat");

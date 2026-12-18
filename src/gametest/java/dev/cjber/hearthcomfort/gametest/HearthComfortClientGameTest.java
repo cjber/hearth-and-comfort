@@ -333,7 +333,7 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
   private static void sleepThroughTheNight(
       ClientGameTestContext context, TestServerContext server, BlockPos roomCenter) {
     server.runCommand("effect clear @p hearthcomfort:rested");
-    server.runCommand("time set 13200");
+    server.runCommand("time set 12600");
     BlockPos bedHead = roomCenter.offset(-3, 0, 4);
     server.runCommand(
         "execute as @p at @s run tp @s "

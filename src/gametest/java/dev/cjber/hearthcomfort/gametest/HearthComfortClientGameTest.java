@@ -169,7 +169,6 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
       return 0;
     });
     context.waitTicks(20);
-    shot(context, "hearthcomfort-9-logs");
     server.computeOnServer(s -> {
       ServerPlayer player = s.getPlayerList().getPlayers().getFirst();
       useOnHearth(player, hearth, new ItemStack(Items.FLINT_AND_STEEL));

@@ -2,8 +2,8 @@
 
 # Hearth & Comfort
 
-Decorate a roofed room and light a fire in it. The cosier the room, the longer you stay Rested, a
-regeneration and speed buff. Stand by the fire for 20 seconds, or sleep through the night, to get it.
+Decorate a roofed room, build a Hearth and light it. The cosier the room, the longer you stay Rested, a
+regeneration and speed buff. Stand by the fire for 20 seconds, drink a Mug of Cocoa or sleep through the night to get it.
 Type `/comfort` to see what counts and what is missing.
 
 [![CI](https://github.com/cjber/hearth-and-comfort/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/hearth-and-comfort/actions/workflows/ci.yml)
@@ -11,17 +11,16 @@ Type `/comfort` to see what counts and what is missing.
 
 Download it from [Modrinth](https://modrinth.com/mod/hearth-and-comfort) or [GitHub Releases](https://github.com/cjber/hearth-and-comfort/releases).
 
-![A furnished room with the Well Rested toast, the message You feel rested, the Rested timer and Comfort 12](docs/screenshots/well-rested-toast.png)
+![A furnished room with a lit Hearth, a bed, bookshelves and lanterns](docs/screenshots/comfort-furnished.png)
 
-Resting beside a lit campfire at comfort 12: the Well Rested toast, the Rested timer and the comfort readout.
-
-## How comfort works
+## Comfort
 
 Each kind of decoration within 8 blocks of you adds one point, and a roof overhead adds one more, up to
-12. Two blocks of the same kind do not stack.
+13. Two blocks of the same kind do not stack.
 
 - Bed.
-- Lit fire: a campfire, fire or soul fire. Unlit campfires, candles and redstone lamps count for nothing.
+- Lit fire: a campfire, fire, soul fire or a lit Hearth. Unlit campfires, candles and redstone lamps count for nothing.
+- Hearth: a lit Hearth is also a kind of its own.
 - Seating: any stairs.
 - Table: crafting, cartography, fletching or smithing table, loom, stonecutter or grindstone.
 - Carpet, banner and potted plant.
@@ -33,43 +32,60 @@ Each kind of decoration within 8 blocks of you adds one point, and a roof overhe
 You are at home when you stand under a roof with a lit fire in range. Your comfort then shows beside the
 hotbar. `/comfort` lists the kinds it found, the kinds still missing, and whether the roof and fire count.
 
-## Rested
-
-At home, a 20 second countdown shows beside the comfort readout. When it ends, or when you wake after
-sleeping through the night, you become Rested: regeneration and 10% more speed for 8 minutes plus 1
-minute per comfort point. The timer shows beside the hotbar while you are at home, and in the effect list. Sleeping uses the
-comfort of the room around the bed. Rested does not start again while you still have it.
-
-Four advancements under a Hearth & Comfort tab mark the way: "Home, Warm Home", "Cosy" (comfort 8), "Fully Furnished" (comfort 12) and "Well Rested".
-
-![A small spruce hut with a campfire and a bed, and the /comfort output in chat](docs/screenshots/comfort-bare.png)
+![A bare spruce hut with a campfire and a bed, and the /comfort output in chat](docs/screenshots/comfort-bare.png)
 
 A bare hut with a roof, a fire and a bed. /comfort lists what counts and what is missing.
 
-![The furnished timber room with the /comfort output in chat](docs/screenshots/comfort-furnished.png)
+## The Hearth
 
-The furnished room scores 12 of 12.
+A stone fireplace with its own look. Craft it from 8 stone bricks around a campfire, set it down, and
+right-click it with logs: it holds up to four. Light it with flint and steel or a fire charge and it
+burns one log every five minutes, then goes out. Right-click it with an empty hand to see how many logs
+are left. Break it with a pickaxe to take it with you.
 
-![The furnished room with the Comfort 12 readout and the resting countdown beside the hotbar](docs/screenshots/at-home-resting.png)
+![The Hearth lit in the furnished room, with its flame glowing in the stone](docs/screenshots/hearth-fireplace.png)
 
-Comfort 12 and the resting countdown beside the hotbar.
+A lit Hearth counts as a fire and as a kind of its own, which is what takes full comfort from 12 to 13.
+
+![The furnished room with the /comfort output in chat showing 13 of 13](docs/screenshots/comfort-furnished.png)
+
+The furnished room scores 13 of 13.
+
+## Mug of cocoa
+
+Craft 2 cocoa beans, sugar and a milk bucket for two mugs. Drink one at home and you become Rested at once.
+If you are already Rested, it adds three minutes. Away from home it is plain food.
+
+![Drinking a Mug of Cocoa beside the Hearth](docs/screenshots/cocoa-mug.png)
+
+A mug of cocoa by the fire.
+
+## Rested
+
+At home, a 20 second countdown shows beside the comfort readout. When it ends, when you drink cocoa, or
+when you wake after sleeping through the night, you become Rested: regeneration and 10% more speed for 8
+minutes plus 1 minute per comfort point. The timer shows beside the hotbar while you are at home, and in
+the effect list. Sleeping uses the comfort of the room around the bed. Rested does not start again while you
+still have it.
+
+Four advancements under a Hearth & Comfort tab mark the way: "Home, Warm Home", "Cosy" (comfort 8), "Fully Furnished" (comfort 13) and "Well Rested".
+
+![A furnished room with the Well Rested toast, the message You feel rested, the Rested timer and the comfort readout](docs/screenshots/well-rested-toast.png)
+
+The Well Rested toast, the Rested timer and the comfort readout.
 
 ![The inventory showing Rested with its time left](docs/screenshots/rested-effect.png)
 
 Rested in the inventory, with its time left.
 
-![Sleeping in the red bed at night with the Leave Bed button and comfort 12](docs/screenshots/sleeping.png)
+![Sleeping in the red bed at night with the Leave Bed button](docs/screenshots/sleeping.png)
 
 Sleeping in the red bed at night in the lit room.
 
-![The same room from outside, with no readout beside the hotbar](docs/screenshots/outside.png)
-
-Outside, the readout is hidden.
-
 ## Configure
 
-The mod writes `config/hearthcomfort.json` on first start and works without changes. Edit it and restart
-the game or server.
+The mod writes `config/hearthcomfort.json` on first start and works without changes. Restart the game
+or server after editing.
 
 | Field | Default | Meaning |
 |---|---|---|
@@ -81,14 +97,15 @@ the game or server.
 | `regenAmount` | 1.0 | Health points healed per pulse. |
 | `speedBonus` | 0.10 | Movement speed bonus as a fraction. |
 | `grantRestedOnSleep` | true | Whether sleeping through the night grants Rested. |
+| `hearthLogSeconds` | 300 | Seconds one log burns in a Hearth. |
+| `mugBonusSeconds` | 180 | Rested seconds a Mug of Cocoa adds when you already have it. |
 
 Data packs add kinds as block tags under `hearthcomfort:comfort/<name>` and change what counts as a fire in `hearthcomfort:heat_sources`.
 
-## Install
+## Compatibility
 
-Needs Minecraft 26.4 or 26.1.2, [Fabric Loader](https://fabricmc.net/use/) 0.20.1 or later, Fabric API and Java 25 or newer. Put
-the jar for your Minecraft version in `mods`. Install it on the server and on every client: the server
-tracks comfort, the client draws the readout. No other mods are required.
+Minecraft 26.4 or 26.1.2, [Fabric Loader](https://fabricmc.net/use/) 0.20.1 or later, Fabric API and Java 25 or newer. Install it on the server and on every
+client: the server tracks comfort, the client draws the readout. No other mods are required and none are known to conflict.
 
 ## Build from source
 
@@ -97,6 +114,18 @@ tracks comfort, the client draws the readout. No other mods are required.
 ./gradlew -Pminecraft_version=26.1.2 build runGametest   # Minecraft 26.1.2
 scripts/capture.sh                                       # remake docs/screenshots on Xvfb
 ```
+
+The source is on [GitHub](https://github.com/cjber/hearth-and-comfort), and the mod was requested on
+[peon.gg](https://peon.gg/requests/20). It was written with help from AI coding agents and tested in the
+game.
+
+## Support
+
+Free, with nothing locked behind it. If it saves you time, you can [sponsor me on GitHub](https://github.com/sponsors/cjber), which takes no fees, or [buy me a coffee on Ko-fi](https://ko-fi.com/cjber). For help or bug reports, [join me on Discord](https://discord.gg/FpHugGxRJY) or [open an issue](https://github.com/cjber/hearth-and-comfort/issues).
+
+[![Join me on Discord](https://raw.githubusercontent.com/cjber/forever-core/main/docs/discord-button.png)](https://discord.gg/FpHugGxRJY) [![Sponsor me on GitHub](https://raw.githubusercontent.com/cjber/forever-core/main/docs/github-sponsors-button.png)](https://github.com/sponsors/cjber) [![Support me on Ko-fi](https://raw.githubusercontent.com/cjber/forever-core/main/docs/kofi-button.png)](https://ko-fi.com/cjber)
+
+Made by Cillian Berragan · [cillian.dev](https://cillian.dev/) · [GitHub](https://github.com/cjber)
 
 [Contributing](https://github.com/cjber/.github/blob/main/CONTRIBUTING.md) ·
 [Security](https://github.com/cjber/.github/blob/main/SECURITY.md) · [MIT licence](LICENSE)

@@ -19,7 +19,6 @@ done
 shots=build/run/clientGameTest/screenshots
 mkdir -p docs/screenshots
 cp "$shots/hearthcomfort-10-fire-a.png" docs/screenshots/hearth-fireplace.png
-cp "$shots/hearthcomfort-9-logs.png" docs/screenshots/hearth-logs.png
 cp "$shots/hearthcomfort-12-mug.png" docs/screenshots/cocoa-mug.png
 cp "$shots/hearthcomfort-3-toast.png" docs/screenshots/well-rested-toast.png
 cp "$shots/hearthcomfort-5-inventory.png" docs/screenshots/rested-effect.png
@@ -34,7 +33,6 @@ import sys
 
 expected = [
     "hearth-fireplace.png",
-    "hearth-logs.png",
     "cocoa-mug.png",
     "well-rested-toast.png",
     "rested-effect.png",

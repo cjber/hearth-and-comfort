@@ -24,6 +24,8 @@ public final class HearthComfortConfig {
   public double regenAmount = DEFAULT_REGEN_AMOUNT;
   public double speedBonus = DEFAULT_SPEED_BONUS;
   public boolean grantRestedOnSleep = true;
+  public int hearthLogSeconds = 300;
+  public int mugBonusSeconds = 180;
 
   public static HearthComfortConfig load() {
     Path path = FabricLoader.getInstance().getConfigDir().resolve("hearthcomfort.json");
@@ -52,6 +54,8 @@ public final class HearthComfortConfig {
     regenIntervalTicks = clamp(regenIntervalTicks, 1, 1200);
     regenAmount = clampDouble(regenAmount, 0.0, 20.0, DEFAULT_REGEN_AMOUNT);
     speedBonus = clampDouble(speedBonus, 0.0, 1.0, DEFAULT_SPEED_BONUS);
+    hearthLogSeconds = clamp(hearthLogSeconds, 10, 86400);
+    mugBonusSeconds = clamp(mugBonusSeconds, 0, 3600);
   }
 
   private static int clamp(int value, int min, int max) {

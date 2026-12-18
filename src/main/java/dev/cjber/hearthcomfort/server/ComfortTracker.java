@@ -136,6 +136,26 @@ public final class ComfortTracker {
         player, new ComfortPayload(state.comfort, state.atHome, restSecondsLeft));
   }
 
+  /**
+   * A hot drink at home: grants Rested at once, or lengthens the Rested the player has. Away from
+   * home it does nothing beyond the food.
+   */
+  public static void drinkAtHome(ServerPlayer player, int bonusSeconds) {
+    PlayerState state = STATES.get(player.getUUID());
+    if (state == null || !state.atHome) {
+      return;
+    }
+    MobEffectInstance current = player.getEffect(restedEffect);
+    if (current == null) {
+      state.restTicks = 0;
+      grantRested(player, state.comfort);
+      send(player, state, 0);
+    } else {
+      player.addEffect(
+          new MobEffectInstance(restedEffect, current.getDuration() + bonusSeconds * 20, 0));
+    }
+  }
+
   private static void grantRested(ServerPlayer player, int comfort) {
     int duration =
         ComfortMath.restedDurationTicks(

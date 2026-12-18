@@ -3,7 +3,7 @@
 	"id": "hearthcomfort",
 	"version": "${version}",
 	"name": "Hearth & Comfort",
-	"description": "Decorate your home to raise its comfort, then rest by the fire or sleep to become Rested: regeneration and a little speed, for longer the cosier your home.",
+	"description": "Decorate your home to raise its comfort, build a Hearth, then rest by the fire, drink cocoa or sleep to become Rested: regeneration and a little speed, for longer the cosier your home.",
 	"authors": [
 		"cjber"
 	],

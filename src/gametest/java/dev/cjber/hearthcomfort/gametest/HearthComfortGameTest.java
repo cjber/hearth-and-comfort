@@ -1,5 +1,6 @@
 package dev.cjber.hearthcomfort.gametest;
 
+import dev.cjber.hearthcomfort.block.HearthBlock;
 import dev.cjber.hearthcomfort.comfort.ComfortCommand;
 import dev.cjber.hearthcomfort.comfort.ComfortResult;
 import dev.cjber.hearthcomfort.comfort.ComfortScanner;
@@ -7,18 +8,24 @@ import dev.cjber.hearthcomfort.gametest.compat.MockPlayer;
 import java.util.List;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 
 /** Headless server checks for comfort scanning and the Rested effect. */
 public final class HearthComfortGameTest {
@@ -37,7 +44,7 @@ public final class HearthComfortGameTest {
         full.atHome(), "a roofed room with a lit campfire counts as at home, got " + full);
     helper.assertTrue(
         full.comfort() == 12,
-        "every default decoration kind plus a roof gives comfort 12, got " + full.comfort());
+        "every decoration kind but the hearth plus a roof gives comfort 12, got " + full.comfort());
 
     helper.setBlock(
         new BlockPos(4, 2, 6),
@@ -92,8 +99,8 @@ public final class HearthComfortGameTest {
     List<Component> lines = ComfortCommand.report(bare);
     helper.assertTrue(lines.size() == 5, "the report has five lines, got " + lines);
     helper.assertTrue(
-        lines.get(0).getString().equals("Comfort here: " + bare.comfort() + " of 12"),
-        "the first line gives the score out of 12, got " + lines.get(0).getString());
+        lines.get(0).getString().equals("Comfort here: " + bare.comfort() + " of 13"),
+        "the first line gives the score out of 13, got " + lines.get(0).getString());
     helper.assertTrue(
         lines.get(4).getString().contains("bed"),
         "the missing line names the bed, got " + lines.get(4).getString());
@@ -129,6 +136,91 @@ public final class HearthComfortGameTest {
         "Rested adds 10% total movement speed, got " + speedModifier);
     helper.assertTrue(baseSpeed > 0.0, "mock player has a base movement speed");
     helper.succeed();
+  }
+
+  @GameTest(maxTicks = 100)
+  public void hearthTakesLogsLightsAndCounts(GameTestHelper helper) {
+    ServerPlayer player = MockPlayer.survival(helper);
+    BlockPos center = helper.absolutePos(new BlockPos(4, 2, 4));
+    player.setPos(center.getX() + 0.5, center.getY(), center.getZ() + 0.5);
+    for (int y = 4; y <= 12; y++) {
+      helper.setBlock(new BlockPos(4, y, 4), Blocks.AIR);
+    }
+    helper.setBlock(new BlockPos(4, 5, 4), Blocks.DARK_OAK_PLANKS);
+    BlockPos hearthPos = new BlockPos(4, 2, 6);
+    helper.setBlock(hearthPos, hearth());
+    BlockPos abs = helper.absolutePos(hearthPos);
+
+    ItemStack flint = new ItemStack(Items.FLINT_AND_STEEL);
+    use(helper, player, abs, flint);
+    helper.assertTrue(
+        !helper.getBlockState(hearthPos).getValue(HearthBlock.LIT),
+        "a hearth with no logs will not light");
+
+    ItemStack logs = new ItemStack(Items.OAK_LOG, 6);
+    for (int i = 0; i < 6; i++) {
+      use(helper, player, abs, logs);
+    }
+    helper.assertTrue(
+        helper.getBlockState(hearthPos).getValue(HearthBlock.LOGS) == HearthBlock.MAX_LOGS,
+        "a hearth holds four logs");
+
+    ComfortResult unlit = ComfortScanner.scan(player, 8);
+    helper.assertFalse(unlit.heated(), "a hearth that is not lit gives no heat");
+    helper.assertFalse(unlit.found().contains("hearth"), "an unlit hearth is not counted");
+
+    use(helper, player, abs, flint);
+    helper.assertTrue(
+        helper.getBlockState(hearthPos).getValue(HearthBlock.LIT), "flint and steel lights it");
+    helper.assertTrue(
+        helper.getBlockState(hearthPos).getLightEmission() == 15, "a lit hearth gives full light");
+    ComfortResult lit = ComfortScanner.scan(player, 8);
+    helper.assertTrue(lit.atHome(), "a lit hearth under a roof is home, got " + lit);
+    helper.assertTrue(
+        lit.found().contains("hearth") && lit.found().contains("fire"),
+        "a lit hearth counts as both a hearth and a fire, got " + lit.found());
+    helper.succeed();
+  }
+
+  @GameTest(maxTicks = 100)
+  public void hearthBurnsOneLogAtATime(GameTestHelper helper) {
+    BlockPos pos = new BlockPos(2, 2, 2);
+    helper.setBlock(
+        pos,
+        hearth().defaultBlockState().setValue(HearthBlock.LIT, true).setValue(HearthBlock.LOGS, 2));
+    BlockPos abs = helper.absolutePos(pos);
+    tick(helper, abs);
+    helper.assertTrue(
+        helper.getBlockState(pos).getValue(HearthBlock.LOGS) == 1
+            && helper.getBlockState(pos).getValue(HearthBlock.LIT),
+        "a burn step uses one log and keeps burning, got " + helper.getBlockState(pos));
+    tick(helper, abs);
+    helper.assertTrue(
+        helper.getBlockState(pos).getValue(HearthBlock.LOGS) == 0
+            && !helper.getBlockState(pos).getValue(HearthBlock.LIT),
+        "the last log goes out, got " + helper.getBlockState(pos));
+    helper.succeed();
+  }
+
+  private static Block hearth() {
+    return BuiltInRegistries.BLOCK.getValue(
+        Identifier.fromNamespaceAndPath("hearthcomfort", "hearth"));
+  }
+
+  private static void use(
+      GameTestHelper helper, ServerPlayer player, BlockPos abs, ItemStack stack) {
+    BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(abs), Direction.NORTH, abs, false);
+    helper
+        .getLevel()
+        .getBlockState(abs)
+        .useItemOn(stack, helper.getLevel(), player, InteractionHand.MAIN_HAND, hit);
+  }
+
+  private static void tick(GameTestHelper helper, BlockPos abs) {
+    helper
+        .getLevel()
+        .getBlockState(abs)
+        .tick(helper.getLevel(), abs, helper.getLevel().getRandom());
   }
 
   /** Looked up by name because the colour variants are fields on 26.1.2 and helpers on 26.4. */

@@ -1,6 +1,6 @@
 {
   "name": "Hearth & Comfort",
-  "summary": "Decorate a roofed room, light a fire and rest or sleep there to become Rested, with longer regeneration and speed the cosier it is.",
+  "summary": "Decorate a roofed room, build a Hearth and rest, sleep or drink cocoa there to become Rested, with longer regeneration and speed the cosier it is.",
   "categories": [
     "Gameplay",
     "Utility"
@@ -26,20 +26,24 @@
   },
   "gallery": [
     {
-      "file": "docs/screenshots/well-rested-toast.png",
-      "caption": "Resting beside a lit campfire at comfort 12: the Well Rested toast, the Rested timer and the comfort readout."
+      "file": "docs/screenshots/comfort-furnished.png",
+      "caption": "The furnished room scores 13 of 13."
     },
     {
       "file": "docs/screenshots/comfort-bare.png",
       "caption": "A bare hut with a roof, a fire and a bed. /comfort lists what counts and what is missing."
     },
     {
-      "file": "docs/screenshots/comfort-furnished.png",
-      "caption": "The furnished room scores 12 of 12."
+      "file": "docs/screenshots/hearth-fireplace.png",
+      "caption": "A lit Hearth counts as a fire and as a kind of its own, which is what takes full comfort from 12 to 13."
     },
     {
-      "file": "docs/screenshots/at-home-resting.png",
-      "caption": "Comfort 12 and the resting countdown beside the hotbar."
+      "file": "docs/screenshots/cocoa-mug.png",
+      "caption": "A mug of cocoa by the fire."
+    },
+    {
+      "file": "docs/screenshots/well-rested-toast.png",
+      "caption": "The Well Rested toast, the Rested timer and the comfort readout."
     },
     {
       "file": "docs/screenshots/rested-effect.png",
@@ -48,10 +52,6 @@
     {
       "file": "docs/screenshots/sleeping.png",
       "caption": "Sleeping in the red bed at night in the lit room."
-    },
-    {
-      "file": "docs/screenshots/outside.png",
-      "caption": "Outside, the readout is hidden."
     }
   ],
   "curseforge_project_id": 1877397,

@@ -1,8 +1,8 @@
 # AGENTS.md
 
 Hearth & Comfort is a Fabric mod for Minecraft 26.4 and 26.1.2 (Java 25) that adds a comfort score for
-decorated, roofed homes, a `/comfort` command that explains it, and a Rested effect from resting at home
-or sleeping. It answers https://peon.gg/requests/20.
+decorated, roofed homes, a `/comfort` command that explains it, a Rested effect from resting at home
+or sleeping, and its own content: the Hearth fireplace and the Mug of Cocoa. It answers https://peon.gg/requests/20.
 
 ## Commands
 
@@ -11,7 +11,7 @@ or sleeping. It answers https://peon.gg/requests/20.
 ./gradlew spotlessCheck build runGametest  # gate: format, compile with -Xlint:all -Werror, unit tests, server gametests, jar in build/libs
 ./gradlew -Pminecraft_version=26.1.2 build runGametest   # the same for the other version
 scripts/capture.sh                         # run the client gametest on Xvfb and rebuild docs/screenshots
-python3 scripts/make_icon.py               # rebuild docs/icon.png and the in-jar icon from the pixel grid in the script
+python3 scripts/make_art.py                # rebuild the Hearth and Mug textures, docs/icon.png and the in-jar icon from the pixel grids in the script
 ./gradlew runClient                        # the game with the mod loaded
 ```
 

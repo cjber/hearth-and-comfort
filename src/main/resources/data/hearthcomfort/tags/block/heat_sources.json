@@ -2,6 +2,7 @@
   "values": [
     "#minecraft:campfires",
     "minecraft:fire",
-    "minecraft:soul_fire"
+    "minecraft:soul_fire",
+    "hearthcomfort:hearth"
   ]
 }

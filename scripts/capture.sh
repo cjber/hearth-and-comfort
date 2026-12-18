@@ -3,13 +3,19 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-LIBGL_ALWAYS_SOFTWARE=1 ALSOFT_DRIVERS=null \
+# Muted (MOD-11b): the repo-local profile starts with the master volume at zero.
+mkdir -p build/run/clientGameTest
+grep -q soundCategory_master build/run/clientGameTest/options.txt 2>/dev/null ||
+  echo "soundCategory_master:0.0" >> build/run/clientGameTest/options.txt
+
+LIBGL_ALWAYS_SOFTWARE=1 ALSOFT_DRIVERS=null SDL_AUDIODRIVER=dummy \
   xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew --no-daemon runClientGameTest
 
 shots=build/run/clientGameTest/screenshots
 mkdir -p docs/screenshots
-cp "$shots/hearthcomfort-1-outside.png" docs/screenshots/outside.png
-cp "$shots/hearthcomfort-2-resting.png" docs/screenshots/at-home-resting.png
+cp "$shots/hearthcomfort-10-fire-a.png" docs/screenshots/hearth-fireplace.png
+cp "$shots/hearthcomfort-9-logs.png" docs/screenshots/hearth-logs.png
+cp "$shots/hearthcomfort-12-mug.png" docs/screenshots/cocoa-mug.png
 cp "$shots/hearthcomfort-3-toast.png" docs/screenshots/well-rested-toast.png
 cp "$shots/hearthcomfort-5-inventory.png" docs/screenshots/rested-effect.png
 cp "$shots/hearthcomfort-6-sleeping.png" docs/screenshots/sleeping.png
@@ -22,8 +28,9 @@ from PIL import Image, ImageStat
 import sys
 
 expected = [
-    "outside.png",
-    "at-home-resting.png",
+    "hearth-fireplace.png",
+    "hearth-logs.png",
+    "cocoa-mug.png",
     "well-rested-toast.png",
     "rested-effect.png",
     "sleeping.png",

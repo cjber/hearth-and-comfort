@@ -2,7 +2,7 @@ package dev.cjber.hearthcomfort.logic;
 
 public final class ComfortMath {
   public static final int COZY_COMFORT = 8;
-  public static final int FULL_COMFORT = 12;
+  public static final int FULL_COMFORT = 13;
 
   private ComfortMath() {}
 

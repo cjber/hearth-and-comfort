@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "hearthcomfort:block/hearth_front_logs",
+    "side": "hearthcomfort:block/hearth_side",
+    "top": "hearthcomfort:block/hearth_top"
+  }
+}

@@ -1,5 +1,6 @@
 package dev.cjber.hearthcomfort;
 
+import dev.cjber.hearthcomfort.block.ModBlocks;
 import dev.cjber.hearthcomfort.comfort.ComfortCommand;
 import dev.cjber.hearthcomfort.comfort.ComfortScanner;
 import dev.cjber.hearthcomfort.config.HearthComfortConfig;
@@ -19,6 +20,7 @@ public final class HearthComfort implements ModInitializer {
   public void onInitialize() {
     HearthComfortConfig config = HearthComfortConfig.load();
     Holder<MobEffect> rested = ModEffects.register(config);
+    ModBlocks.register(config);
     ComfortScanner.register();
     ComfortCommand.register(config);
     ComfortTracker.register(config, rested);

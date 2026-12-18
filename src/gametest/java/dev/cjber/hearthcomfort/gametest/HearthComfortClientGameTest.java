@@ -1,5 +1,6 @@
 package dev.cjber.hearthcomfort.gametest;
 
+import dev.cjber.hearthcomfort.block.HearthBlock;
 import dev.cjber.hearthcomfort.client.ClientComfortState;
 import dev.cjber.hearthcomfort.gametest.compat.Chat;
 import dev.cjber.hearthcomfort.gametest.compat.Singleplayer;
@@ -12,12 +13,18 @@ import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptio
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * Builds a decorated, roofed room with windows and storage, stands the player in it and checks the
@@ -44,7 +51,7 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
           server.computeOnServer(s -> s.getPlayerList().getPlayers().getFirst().blockPosition());
       server.runCommand("gamemode survival @a");
       server.runCommand("difficulty peaceful");
-      server.runCommand("time set noon");
+      server.runCommand("time set 13000");
       server.runCommand("weather clear");
       server.runCommand("gamerule advance_time false");
       server.runCommand("gamerule advance_weather false");
@@ -58,7 +65,6 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
       if (ClientComfortState.atHome()) {
         throw new AssertionError("player outside the room counts as at home");
       }
-      shot(context, "hearthcomfort-1-outside");
 
       server.runCommand("execute as @p at @s run tp @s ~ ~ ~10 facing ~ ~0.3 ~16");
       Singleplayer.waitForChunksRender(world);
@@ -83,7 +89,6 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
       assertAdvancementDone(server, "furnished");
       // Let the advancement toasts clear so the resting HUD is the focus of the shot.
       context.waitTicks(20 * 14);
-      shot(context, "hearthcomfort-2-resting");
 
       Holder<MobEffect> rested = BuiltInRegistries.MOB_EFFECT.get(RESTED).orElseThrow();
       context.waitFor(mc -> mc.player != null && mc.player.hasEffect(rested), 20 * 25);
@@ -133,9 +138,121 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
       shot(context, "hearthcomfort-5-inventory");
       context.setScreen(() -> null);
 
+      hearthScenes(context, server, roomCenter);
+      mugScene(context, server, rested, roomCenter);
       compareTiers(context, world, server, roomCenter);
       sleepThroughTheNight(context, server, roomCenter);
     }
+  }
+
+  /** Feeds the hearth logs, lights it with flint and steel and shoots it from two angles. */
+  private static void hearthScenes(
+      ClientGameTestContext context, TestServerContext server, BlockPos roomCenter) {
+    BlockPos hearth = roomCenter.offset(0, 0, 4);
+    server.runCommand(
+        "setblock "
+            + hearth.getX()
+            + " "
+            + hearth.getY()
+            + " "
+            + hearth.getZ()
+            + " hearthcomfort:hearth[facing=north,lit=false,logs=0]");
+    stand(server, roomCenter, 0.5, 1.5, hearth);
+    context.waitTicks(10);
+    server.computeOnServer(s -> {
+      ServerPlayer player = s.getPlayerList().getPlayers().getFirst();
+      for (int i = 0; i < 4; i++) {
+        useOnHearth(player, hearth, new ItemStack(Items.OAK_LOG));
+      }
+      var state = player.level().getBlockState(hearth);
+      state.useWithoutItem(player.level(), player, hit(hearth));
+      return 0;
+    });
+    context.waitTicks(20);
+    shot(context, "hearthcomfort-9-logs");
+    server.computeOnServer(s -> {
+      ServerPlayer player = s.getPlayerList().getPlayers().getFirst();
+      useOnHearth(player, hearth, new ItemStack(Items.FLINT_AND_STEEL));
+      return 0;
+    });
+    boolean lit =
+        server.computeOnServer(s -> s.overworld().getBlockState(hearth).getValue(HearthBlock.LIT));
+    if (!lit) {
+      throw new AssertionError("flint and steel did not light the hearth");
+    }
+    context.waitTicks(20 * 3);
+    shot(context, "hearthcomfort-10-fire-a");
+    stand(server, roomCenter, -2.5, 0.5, hearth);
+    context.waitTicks(20);
+    shot(context, "hearthcomfort-11-fire-b");
+  }
+
+  /** Drinks a Mug of Cocoa at home: Rested at once, then longer Rested with a second mug. */
+  private static void mugScene(
+      ClientGameTestContext context,
+      TestServerContext server,
+      Holder<MobEffect> rested,
+      BlockPos roomCenter) {
+    BlockPos hearth = roomCenter.offset(0, 0, 4);
+    stand(server, roomCenter, 0.5, 1.5, hearth);
+    server.runCommand("effect clear @p hearthcomfort:rested");
+    server.runCommand("clear @p");
+    server.runCommand("give @p hearthcomfort:cocoa_mug 2");
+    context.waitTicks(60);
+    context.runOnClient(mc -> {
+      mc.player.getInventory().setSelectedSlot(0);
+      mc.gameMode.useItem(mc.player, InteractionHand.MAIN_HAND);
+    });
+    context.waitTicks(16);
+    shot(context, "hearthcomfort-12-mug");
+    context.waitFor(mc -> mc.player != null && mc.player.hasEffect(rested), 60);
+    int first = restedTicks(server, rested);
+    context.waitTicks(10);
+    context.runOnClient(mc -> mc.gameMode.useItem(mc.player, InteractionHand.MAIN_HAND));
+    context.waitTicks(40);
+    int second = restedTicks(server, rested);
+    if (second < first + 3000) {
+      throw new AssertionError(
+          "a second mug should add three minutes, got " + first + " then " + second);
+    }
+  }
+
+  private static int restedTicks(TestServerContext server, Holder<MobEffect> rested) {
+    return server.computeOnServer(s -> {
+      var instance = s.getPlayerList().getPlayers().getFirst().getEffect(rested);
+      return instance == null ? 0 : instance.getDuration();
+    });
+  }
+
+  private static BlockHitResult hit(BlockPos pos) {
+    return new BlockHitResult(Vec3.atCenterOf(pos), Direction.NORTH, pos, false);
+  }
+
+  private static void useOnHearth(ServerPlayer player, BlockPos pos, ItemStack stack) {
+    player
+        .level()
+        .getBlockState(pos)
+        .useItemOn(stack, player.level(), player, InteractionHand.MAIN_HAND, hit(pos));
+  }
+
+  /**
+   * Stands the player {@code dx} east and {@code dz} south of the room centre, facing the hearth.
+   */
+  private static void stand(
+      TestServerContext server, BlockPos roomCenter, double dx, double dz, BlockPos hearth) {
+    server.runCommand(
+        "execute as @p run tp @s "
+            + (roomCenter.getX() + dx + 0.5)
+            + " "
+            + roomCenter.getY()
+            + " "
+            + (roomCenter.getZ() + dz + 0.5)
+            + " facing "
+            + (hearth.getX() + 0.5)
+            + " "
+            + (hearth.getY() + 0.5)
+            + " "
+            + (hearth.getZ() + 0.5));
   }
 
   /** A bare hut scores low and /comfort names what is missing; the furnished room scores 12. */
@@ -287,7 +404,11 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
       "fill ~5 ~ ~-5 ~5 ~4 ~-5 stripped_spruce_log",
       "fill ~-5 ~ ~5 ~-5 ~4 ~5 stripped_spruce_log",
       "fill ~5 ~ ~5 ~5 ~4 ~5 stripped_spruce_log",
-      "setblock ~ ~ ~4 campfire",
+      "fill ~-1 ~ ~4 ~1 ~1 ~4 stone_bricks",
+      "setblock ~ ~ ~4 hearthcomfort:hearth[facing=north,lit=true,logs=4]",
+      "fill ~ ~1 ~4 ~ ~4 ~4 stone_bricks",
+      "setblock ~-1 ~2 ~4 stone_brick_slab[type=bottom]",
+      "setblock ~1 ~2 ~4 stone_brick_slab[type=bottom]",
       "setblock ~-3 ~ ~3 red_bed[facing=south,part=foot]",
       "setblock ~-3 ~ ~4 red_bed[facing=south,part=head]",
       "setblock ~2 ~ ~2 spruce_stairs[facing=north]",

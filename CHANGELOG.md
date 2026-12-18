@@ -4,6 +4,16 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 
 ## [Unreleased]
 
+### Added
+
+- The Hearth: a stone fireplace with its own art. It holds up to four logs, is lit with flint and steel or a fire charge, and burns one log every five minutes. While lit it counts as a fire and as a new comfort kind, so full comfort is now 13. Craft it from 8 stone bricks around a campfire.
+- The Mug of Cocoa: 2 cocoa beans, sugar and a milk bucket make two. Drunk at home it gives Rested at once, or adds three minutes to the Rested you have.
+- `hearthLogSeconds` and `mugBonusSeconds` options in `config/hearthcomfort.json`.
+
+### Changed
+
+- Full comfort is 13 and "Fully Furnished" asks for it.
+
 ## [1.0.0] - 2026-12-17
 
 ### Added

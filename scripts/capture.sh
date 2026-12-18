@@ -8,8 +8,13 @@ mkdir -p build/run/clientGameTest
 grep -q soundCategory_master build/run/clientGameTest/options.txt 2>/dev/null ||
   echo "soundCategory_master:0.0" >> build/run/clientGameTest/options.txt
 
-LIBGL_ALWAYS_SOFTWARE=1 ALSOFT_DRIVERS=null SDL_AUDIODRIVER=dummy \
-  xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew --no-daemon runClientGameTest
+# Other sessions share this machine's X display numbers, so a start can lose the race: retry.
+for attempt in 1 2 3; do
+  env -u WAYLAND_DISPLAY XDG_SESSION_TYPE=x11 SDL_VIDEODRIVER=x11 LIBGL_ALWAYS_SOFTWARE=1 \
+    ALSOFT_DRIVERS=null SDL_AUDIODRIVER=dummy \
+    xvfb-run -n "$((300 + RANDOM % 600))" -s "-screen 0 1920x1080x24" ./gradlew --no-daemon runClientGameTest && break
+  [ "$attempt" = 3 ] && exit 1
+done
 
 shots=build/run/clientGameTest/screenshots
 mkdir -p docs/screenshots

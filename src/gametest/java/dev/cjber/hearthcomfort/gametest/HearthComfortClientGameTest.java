@@ -157,7 +157,7 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
             + " "
             + hearth.getZ()
             + " hearthcomfort:hearth[facing=north,lit=false,logs=0]");
-    stand(server, roomCenter, 0.5, 1.5, hearth);
+    stand(server, roomCenter, -2.0, 1.0, hearth);
     context.waitTicks(10);
     server.computeOnServer(s -> {
       ServerPlayer player = s.getPlayerList().getPlayers().getFirst();
@@ -181,8 +181,10 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
       throw new AssertionError("flint and steel did not light the hearth");
     }
     context.waitTicks(20 * 3);
-    shot(context, "hearthcomfort-10-fire-a");
     stand(server, roomCenter, -2.5, 0.5, hearth);
+    context.waitTicks(20);
+    shot(context, "hearthcomfort-10-fire-a");
+    stand(server, roomCenter, 2.5, 0.5, hearth);
     context.waitTicks(20);
     shot(context, "hearthcomfort-11-fire-b");
   }
@@ -194,22 +196,22 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
       Holder<MobEffect> rested,
       BlockPos roomCenter) {
     BlockPos hearth = roomCenter.offset(0, 0, 4);
-    stand(server, roomCenter, 0.5, 1.5, hearth);
+    stand(server, roomCenter, -2.0, 1.0, hearth);
     server.runCommand("effect clear @p hearthcomfort:rested");
     server.runCommand("clear @p");
     server.runCommand("give @p hearthcomfort:cocoa_mug 2");
     context.waitTicks(60);
-    context.runOnClient(mc -> {
-      mc.player.getInventory().setSelectedSlot(0);
-      mc.gameMode.useItem(mc.player, InteractionHand.MAIN_HAND);
-    });
+    context.runOnClient(mc -> mc.player.getInventory().setSelectedSlot(0));
+    context.getInput().holdKey(o -> o.keyUse);
     context.waitTicks(16);
     shot(context, "hearthcomfort-12-mug");
     context.waitFor(mc -> mc.player != null && mc.player.hasEffect(rested), 60);
+    context.getInput().releaseKey(o -> o.keyUse);
     int first = restedTicks(server, rested);
     context.waitTicks(10);
-    context.runOnClient(mc -> mc.gameMode.useItem(mc.player, InteractionHand.MAIN_HAND));
-    context.waitTicks(40);
+    context.getInput().holdKey(o -> o.keyUse);
+    context.waitTicks(50);
+    context.getInput().releaseKey(o -> o.keyUse);
     int second = restedTicks(server, rested);
     if (second < first + 3000) {
       throw new AssertionError(

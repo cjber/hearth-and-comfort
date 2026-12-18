@@ -1,35 +1,35 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "0a2beb37c3870f879a42b4c60131965166ea8265ad63381750434258af480f41",
-  "source_commit": "ea2d19d00b1333b89d5b0664a8d9f22e3a0f35a4",
+  "input_digest": "afdc4c9af2a7f25f13e5d07c5c9f72e9e67429761ffa65a2c9a924786368b2bb",
+  "source_commit": "a85ebc28cc7c78f9ceee49291b20eebee6eaf0da",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-17T21:54:48Z"
+    "finished_at": "2026-12-18T12:30:53Z"
   },
   "review": {
     "reviewer": "model:claude-sonnet-5-5",
-    "reviewed_at": "2026-12-17T21:55:18Z",
+    "reviewed_at": "2026-12-18T12:31:32Z",
     "coverage": {
       "verdict": "pass",
-      "note": "Gallery shows comfort scoring (/comfort bare and furnished), the resting countdown, the Rested toast, advancement and timer, the effect in the inventory, sleeping, and the hidden readout outside. Config and data-pack tags are text-only."
+      "note": "Shows comfort scoring (bare and furnished), the Hearth lit, the Mug of Cocoa, the Rested toast and effect and sleeping. Logs and unlit state are text only. Config and data-pack tags are text only."
     }
   },
   "images": [
     {
       "path": "docs/icon.png",
       "kind": "icon",
-      "sha256": "44e3d20acdc6fa4221b9b4dedfd3ac251facd4051900a03a747f4b654ae0c402",
+      "sha256": "6f35029d01bf109b34e1abd34ea68697837e640d151d0013a792abdbe1026a26",
       "checks": {
         "LOOK-10": "pass"
       },
-      "note": "Hand-drawn 16x16 pixel campfire on a plain brown background, scaled 25x with nearest neighbour, no text or gradient."
+      "note": "The Hearth's own lit front sprite, hand-placed 16x16 scaled with nearest neighbour on its stone surround, no text or gradient."
     },
     {
-      "path": "docs/screenshots/at-home-resting.png",
+      "path": "docs/screenshots/cocoa-mug.png",
       "kind": "capture",
-      "sha256": "977c964623b41d6a750846d1958e37f38ef25fd4d5b22cfb0579165f452ba116",
+      "sha256": "9afca4eafbb50ef22863d2c56ec30745cc708437ffe71acb3f5e6e679574c90b",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -40,12 +40,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Inside the furnished room: Resting 4s countdown and Comfort 12 beside the hotbar."
+      "note": "Drinking a Mug of Cocoa beside the Hearth; the mug's own sprite is held large in frame."
     },
     {
       "path": "docs/screenshots/comfort-bare.png",
       "kind": "capture",
-      "sha256": "089052e74f62ad2e100b1803eee956e9321c8d96e97537374d37d7f39f33ffba",
+      "sha256": "0073ca4dc0bf0b0ebde87bd18948859bc7bfd42f34c85906f2f65748abe7893a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -56,12 +56,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "A bare hut with /comfort chat output: 3 of 12, counting bed and fire, listing what is missing; a campfire spark particle is visible."
+      "note": "Bare hut with a campfire and a bed; /comfort lists what counts and what is missing, including hearth."
     },
     {
       "path": "docs/screenshots/comfort-furnished.png",
       "kind": "capture",
-      "sha256": "80249105a7597a0fa3dfec114cac5aab64ce86e74bf1287a257015d2c1cdb27c",
+      "sha256": "1b6dce280e0c013fdca55d7e62b42b47258d14b1833cf7028163af0ead3c2878",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -72,12 +72,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The furnished room with /comfort chat output: 12 of 12 with all kinds counted."
+      "note": "Lead: furnished room with a large lit Hearth centred, lanterns, bed, shelves and the /comfort output reading 13 of 13."
     },
     {
-      "path": "docs/screenshots/outside.png",
+      "path": "docs/screenshots/hearth-fireplace.png",
       "kind": "capture",
-      "sha256": "adfaea18ff0f3ff8041d2b13ec69cfb44aa429702b316331093a909b955068e2",
+      "sha256": "36ac0943a3f2465d2e0823655c0a886542730768282de9a0fcb7b34fcc411566",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -88,12 +88,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The glass room from outside with no comfort readout beside the hotbar."
+      "note": "Lit Hearth close up in the room at dusk, flame glowing in its own hand-drawn stone front, Rested timer and Comfort 13 beside the hotbar."
     },
     {
       "path": "docs/screenshots/rested-effect.png",
       "kind": "capture",
-      "sha256": "6b315fa3557ad9028a2eaea5a30c71816a8486363cd1328e572ef2a464af6f89",
+      "sha256": "8778e05570508e8cd512879e0cec305c6bb95105105b7ef49e485bd4aa020caf",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -104,12 +104,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Inventory open showing the Rested effect with 19:37 left."
+      "note": "Inventory showing the Rested effect with its time left."
     },
     {
       "path": "docs/screenshots/sleeping.png",
       "kind": "capture",
-      "sha256": "332312ce41fb65b6f64d4138822a28eb54636ce4477c7ab44c1f6cd2cef1cbc5",
+      "sha256": "6db81c8f753aa07129ce03ab23e4a441733c16e3d7aebd98918d253f6cc8d28e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -120,12 +120,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Night, in bed with Leave Bed and the Comfort 12 readout; dim but readable, as a night scene is."
+      "note": "Sleeping in the bed at dusk with the Leave Bed button and Comfort 13; the dimmest image but readable."
     },
     {
       "path": "docs/screenshots/well-rested-toast.png",
       "kind": "capture",
-      "sha256": "26c47e64e25e97fb486430792a92d26d7a258a292eb9117b0d51534b8bbdc0a0",
+      "sha256": "ce17014d04c254e24ac25ffa117730b2b76a80d8a617b71cfa0a83750ae8637b",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -136,7 +136,7 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Well Rested advancement toast, 'You feel rested.' message and the Rested 19:59 timer with Comfort 12."
+      "note": "Well Rested advancement toast and the message You feel rested in the lit room with the Hearth."
     }
   ]
 }

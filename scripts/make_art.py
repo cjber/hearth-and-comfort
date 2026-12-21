@@ -9,9 +9,10 @@ Usage: scripts/make_art.py
 
 from __future__ import annotations
 
+import math
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "src/main/resources/assets/hearthcomfort"
@@ -126,11 +127,114 @@ def image(grid: list[str]) -> Image.Image:
 
 
 def icon() -> Image.Image:
-    """The lit Hearth front on a plain dusk-blue field, every sprite pixel 20x20."""
-    canvas = Image.new("RGBA", (40, 40), (*ICON_BACKGROUND, 255))
-    sprite = image(FRONT_LIT).resize((32, 32), Image.Resampling.NEAREST)
-    canvas.alpha_composite(sprite, (4, 4))
-    return canvas.convert("RGB").resize((400, 400), Image.Resampling.NEAREST)
+    """Isometric voxel Hearth block rendered directly from TOP, SIDE and FRONT_LIT."""
+    vox: dict[tuple[int, int, int], tuple[int, int, int]] = {}
+    em: set[tuple[int, int, int]] = set()
+    for y in range(16):
+        ty = 15 - y
+        for x in range(16):
+            for z in range(16):
+                if not (x in (0, 15) or y in (0, 15) or z in (0, 15)):
+                    continue
+                if y == 15:
+                    ch = TOP[z][x]
+                elif z == 15:
+                    ch = FRONT_LIT[ty][x]
+                elif x == 15:
+                    ch = SIDE[ty][15 - z]
+                elif x == 0:
+                    ch = SIDE[ty][z]
+                elif z == 0:
+                    ch = SIDE[ty][15 - x]
+                else:
+                    ch = "D"
+                if z == 15 and ch in ("k", "c", "a", "b", "j", "n", "r", "o", "y", "w"):
+                    if ch in ("r", "o", "y", "w"):
+                        vox[(x, y, 14)] = PALETTE[ch]
+                        em.add((x, y, 14))
+                        vox[(x, y, 13)] = PALETTE["c"]
+                    elif ch in ("b", "j", "n"):
+                        vox[(x, y, 14)] = PALETTE[ch]
+                        vox[(x, y, 13)] = PALETTE["n"]
+                    else:
+                        vox[(x, y, 13)] = PALETTE[ch]
+                    continue
+                vox[(x, y, z)] = PALETTE[ch]
+    for y in range(1, 13):
+        for x in range(2, 14):
+            if (x, y, 15) in vox:
+                vox[(x, y, 14)] = PALETTE["D"]
+                vox[(x, y, 13)] = PALETTE["k"]
+
+    size = 400
+    xs = [p[0] for p in vox]
+    ys = [p[1] for p in vox]
+    zs = [p[2] for p in vox]
+    cx = (min(xs) + max(xs) + 1) / 2.0
+    cy = (min(ys) + max(ys) + 1) / 2.0
+    cz = (min(zs) + max(zs) + 1) / 2.0
+    yaw = math.radians(34.0)
+    pitch = math.radians(24.0)
+    cam_dir = (math.sin(yaw) * math.cos(pitch), math.sin(pitch), math.cos(yaw) * math.cos(pitch))
+    ux, uy, uz = math.cos(yaw), 0.0, -math.sin(yaw)
+    vx = cam_dir[1] * uz - cam_dir[2] * uy
+    vy = cam_dir[2] * ux - cam_dir[0] * uz
+    vz = cam_dir[0] * uy - cam_dir[1] * ux
+    min_u = min_v = 1e9
+    max_u = max_v = -1e9
+    for x in (min(xs), max(xs) + 1):
+        for y in (min(ys), max(ys) + 1):
+            for z in (min(zs), max(zs) + 1):
+                dx, dy, dz = x - cx, y - cy, z - cz
+                pu = dx * ux + dy * uy + dz * uz
+                pv = dx * vx + dy * vy + dz * vz
+                min_u, max_u = min(min_u, pu), max(max_u, pu)
+                min_v, max_v = min(min_v, pv), max(max_v, pv)
+    span = max(max_u - min_u, max_v - min_v)
+    mid_u = (min_u + max_u) / 2.0
+    mid_v = (min_v + max_v) / 2.0
+    scale = (size * (1.0 - 2 * 0.11)) / span
+    shade = {
+        (0, 1, 0): 1.04,
+        (0, -1, 0): 0.52,
+        (0, 0, 1): 0.90,
+        (0, 0, -1): 0.68,
+        (1, 0, 0): 0.72,
+        (-1, 0, 0): 0.84,
+    }
+    faces = [
+        ((0, 1, 0), [(0, 1, 0), (1, 1, 0), (1, 1, 1), (0, 1, 1)]),
+        ((0, -1, 0), [(0, 0, 0), (0, 0, 1), (1, 0, 1), (1, 0, 0)]),
+        ((0, 0, 1), [(0, 0, 1), (1, 0, 1), (1, 1, 1), (0, 1, 1)]),
+        ((0, 0, -1), [(0, 0, 0), (0, 1, 0), (1, 1, 0), (1, 0, 0)]),
+        ((1, 0, 0), [(1, 0, 0), (1, 1, 0), (1, 1, 1), (1, 0, 1)]),
+        ((-1, 0, 0), [(0, 0, 0), (0, 0, 1), (0, 1, 1), (0, 1, 0)]),
+    ]
+    quads = []
+    for (x, y, z), col in vox.items():
+        is_em = (x, y, z) in em
+        for (nx, ny, nz), verts in faces:
+            if nx * cam_dir[0] + ny * cam_dir[1] + nz * cam_dir[2] <= 1e-6:
+                continue
+            if (x + nx, y + ny, z + nz) in vox:
+                continue
+            pts = []
+            depth_sum = 0.0
+            for dx, dy, dz in verts:
+                wx, wy, wz = (x + dx) - cx, (y + dy) - cy, (z + dz) - cz
+                su = (wx * ux + wy * uy + wz * uz - mid_u) * scale + size / 2.0
+                sv = -(wx * vx + wy * vy + wz * vz - mid_v) * scale + size / 2.0
+                pts.append((su, sv))
+                depth_sum += wx * cam_dir[0] + wy * cam_dir[1] + wz * cam_dir[2]
+            mult = 1.0 if is_em else shade[(nx, ny, nz)]
+            c = tuple(max(0, min(255, int(round(ch * mult)))) for ch in col)
+            quads.append((depth_sum / 4.0, pts, c))
+    quads.sort(key=lambda q: q[0])
+    img = Image.new("RGB", (size, size), (38, 28, 24))
+    draw = ImageDraw.Draw(img)
+    for _, pts, c in quads:
+        draw.polygon(pts, fill=c)
+    return img
 
 
 def main() -> int:

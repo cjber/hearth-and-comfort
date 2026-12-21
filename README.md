@@ -116,8 +116,7 @@ scripts/capture.sh                                       # remake docs/screensho
 ```
 
 The source is on [GitHub](https://github.com/cjber/hearth-and-comfort), and the mod was requested on
-[peon.gg](https://peon.gg/requests/20). It was written with help from AI coding agents and tested in the
-game.
+[peon.gg](https://peon.gg/requests/20). It was written with help from AI coding agents.
 
 ## Support
 

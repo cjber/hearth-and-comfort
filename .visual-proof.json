@@ -1,35 +1,26 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "f732fee382b532053e67d8e8e5dd078619b64577a65bff5e08a3bc3d9b709fa7",
-  "source_commit": "a85ebc28cc7c78f9ceee49291b20eebee6eaf0da",
+  "input_digest": "5cfb89ec6d795cc3ba0ff018844ceb350b31a90d496907c8fbb6fe02321712de",
+  "source_commit": "68bed1b2b707375c1f42f10c58fcb517db90e8b0",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-18T12:30:53Z"
+    "finished_at": "2026-12-21T08:14:43Z"
   },
   "review": {
-    "reviewer": "model:claude-sonnet-5-5",
-    "reviewed_at": "2026-12-18T12:31:32Z",
+    "reviewer": "model:deepseek-v4.1-flash",
+    "reviewed_at": "2026-12-21T08:15:47Z",
     "coverage": {
       "verdict": "pass",
-      "note": "Shows comfort scoring (bare and furnished), the Hearth lit, the Mug of Cocoa, the Rested toast and effect and sleeping. Logs and unlit state are text only. Config and data-pack tags are text only."
+      "note": "Shows comfort scoring bare and furnished with the /comfort output, the Hearth lit in use, the Mug of Cocoa being drunk, the Well Rested toast and message, the Rested effect in the inventory, sleeping in the bed and the mod icon. Loading logs, the unlit burn-out and config or data-pack tags are mechanics or text only, not visual features."
     }
   },
   "images": [
     {
-      "path": "docs/icon.png",
-      "kind": "icon",
-      "sha256": "6f35029d01bf109b34e1abd34ea68697837e640d151d0013a792abdbe1026a26",
-      "checks": {
-        "LOOK-10": "pass"
-      },
-      "note": "The Hearth's own lit front sprite, hand-placed 16x16 scaled with nearest neighbour on its stone surround, no text or gradient."
-    },
-    {
       "path": "docs/screenshots/cocoa-mug.png",
       "kind": "capture",
-      "sha256": "9afca4eafbb50ef22863d2c56ec30745cc708437ffe71acb3f5e6e679574c90b",
+      "sha256": "99c4a3027002b627e0ffe8a44d76705372317704262198f433db8bf8f30cca8d",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -40,12 +31,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Drinking a Mug of Cocoa beside the Hearth; the mug's own sprite is held large in frame."
+      "note": "Drinking a Mug of Cocoa in front of the lit Hearth at dusk, the mug filling the foreground, with its hotbar count and Comfort 13 in the HUD."
     },
     {
       "path": "docs/screenshots/comfort-bare.png",
       "kind": "capture",
-      "sha256": "0073ca4dc0bf0b0ebde87bd18948859bc7bfd42f34c85906f2f65748abe7893a",
+      "sha256": "6d19ae636e510aa271ce45d97b536fafd41352865d2ab3ab1064d1e57a5fd2d8",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -56,12 +47,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Bare hut with a campfire and a bed; /comfort lists what counts and what is missing, including hearth."
+      "note": "Bare spruce hut at noon with a campfire, red bed and glass window; /comfort reads 4 of 13 and lists what counts and what is still missing."
     },
     {
       "path": "docs/screenshots/comfort-furnished.png",
       "kind": "capture",
-      "sha256": "1b6dce280e0c013fdca55d7e62b42b47258d14b1833cf7028163af0ead3c2878",
+      "sha256": "7a73e4e9cacb50d68a68682da12827cfa38cb2588a2b520c9272d3b96df416e0",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -72,12 +63,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Lead: furnished room with a large lit Hearth centred, lanterns, bed, shelves and the /comfort output reading 13 of 13."
+      "note": "Lead: timber room at dusk with the lit Hearth centred, lanterns, bed, bookshelf, chest, crafting table and potted tulip; /comfort reads 13 of 13 and the resting HUD shows Comfort 13. Chosen from two furnished angles captured in the run."
     },
     {
       "path": "docs/screenshots/hearth-fireplace.png",
       "kind": "capture",
-      "sha256": "36ac0943a3f2465d2e0823655c0a886542730768282de9a0fcb7b34fcc411566",
+      "sha256": "7e660a0d93342e73be54893ae3576a30d93ab1dd34b733f5bbcdef6fa8e82f5b",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -88,12 +79,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Lit Hearth close up in the room at dusk, flame glowing in its own hand-drawn stone front, Rested timer and Comfort 13 beside the hotbar."
+      "note": "Angled close view of the lit Hearth at dusk in the timber room, flame glowing in its stone front, with the Rested timer and Comfort 13 beside the hotbar and the effect icon top right."
     },
     {
       "path": "docs/screenshots/rested-effect.png",
       "kind": "capture",
-      "sha256": "8778e05570508e8cd512879e0cec305c6bb95105105b7ef49e485bd4aa020caf",
+      "sha256": "b1a5787a2c3e7ec0024948a3a6f7d0f13a0184ffb70d14ef109bf2e932d9d3e5",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -104,12 +95,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Inventory showing the Rested effect with its time left."
+      "note": "Inventory screen over the room showing the Rested effect with 20:37 left on the right of the panel, with Rested and Comfort 13 in the HUD."
     },
     {
       "path": "docs/screenshots/sleeping.png",
       "kind": "capture",
-      "sha256": "6db81c8f753aa07129ce03ab23e4a441733c16e3d7aebd98918d253f6cc8d28e",
+      "sha256": "337b89865aab4a7ce2d76c453a8db7d5c156f951625a59bdaf3445f1bf00755d",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -120,12 +111,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Sleeping in the bed at dusk with the Leave Bed button and Comfort 13; the dimmest image but readable."
+      "note": "Sleeping in the red bed at night in the lit timber room with the Leave Bed button and Comfort 13; the dim sleeping view still shows the bookshelf, lanterns, windows and tulip."
     },
     {
       "path": "docs/screenshots/well-rested-toast.png",
       "kind": "capture",
-      "sha256": "ce17014d04c254e24ac25ffa117730b2b76a80d8a617b71cfa0a83750ae8637b",
+      "sha256": "ad982a827f10352470225fac917b8dd9f41e7b42f95b1beafe0112c0073a3ad7",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -136,7 +127,16 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Well Rested advancement toast and the message You feel rested in the lit room with the Hearth."
+      "note": "Well Rested advancement toast top right, You feel rested. over the red carpet, the lit Hearth and timber room behind, and the Rested timer with Comfort 13."
+    },
+    {
+      "path": "media/icon-400.png",
+      "kind": "icon",
+      "sha256": "5b10ced93c0307eefb105be878ec31b21afa4547deffd0cc00fa1ff477c18651",
+      "checks": {
+        "LOOK-10": "pass"
+      },
+      "note": "The Hearth's own lit front sprite, hand-placed 16x16 pixels scaled with nearest neighbour to 320 px centred on a flat dusk-blue background with a 40 px border, no text or gradient and readable at 64 px."
     }
   ]
 }

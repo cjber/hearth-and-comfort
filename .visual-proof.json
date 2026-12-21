@@ -2,25 +2,25 @@
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
   "input_digest": "5cfb89ec6d795cc3ba0ff018844ceb350b31a90d496907c8fbb6fe02321712de",
-  "source_commit": "68bed1b2b707375c1f42f10c58fcb517db90e8b0",
+  "source_commit": "038a97f92c469871ee61bddd734c7981d779b162",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-21T08:14:43Z"
+    "finished_at": "2026-12-21T08:42:09Z"
   },
   "review": {
     "reviewer": "model:deepseek-v4.1-flash",
-    "reviewed_at": "2026-12-21T08:15:47Z",
+    "reviewed_at": "2026-12-21T08:42:40Z",
     "coverage": {
       "verdict": "pass",
-      "note": "Shows comfort scoring bare and furnished with the /comfort output, the Hearth lit in use, the Mug of Cocoa being drunk, the Well Rested toast and message, the Rested effect in the inventory, sleeping in the bed and the mod icon. Loading logs, the unlit burn-out and config or data-pack tags are mechanics or text only, not visual features."
+      "note": "Shows comfort scoring bare and furnished with the /comfort output in a natural badlands world, the Hearth lit in use, the Mug of Cocoa being drunk, the Well Rested toast and message, the Rested effect in the inventory, sleeping in the bed and the mod icon. Loading logs, the unlit burn-out and config or data-pack tags are mechanics or text only, not visual features."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/cocoa-mug.png",
       "kind": "capture",
-      "sha256": "99c4a3027002b627e0ffe8a44d76705372317704262198f433db8bf8f30cca8d",
+      "sha256": "da13237de57aebbc1deadb89024fdfcae76af1c2cdbfe998b386cbf45633b96e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -31,12 +31,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Drinking a Mug of Cocoa in front of the lit Hearth at dusk, the mug filling the foreground, with its hotbar count and Comfort 13 in the HUD."
+      "note": "Drinking a Mug of Cocoa in front of the lit Hearth at dusk, the mug filling the foreground, with its hotbar count, the resting HUD at Comfort 13 and natural badlands terrain through the windows."
     },
     {
       "path": "docs/screenshots/comfort-bare.png",
       "kind": "capture",
-      "sha256": "6d19ae636e510aa271ce45d97b536fafd41352865d2ab3ab1064d1e57a5fd2d8",
+      "sha256": "300fe62e417aea644377c62db050b6983cadb79633f387bb0ff60f5b8dc284d2",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -47,12 +47,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Bare spruce hut at noon with a campfire, red bed and glass window; /comfort reads 4 of 13 and lists what counts and what is still missing."
+      "note": "Bare spruce hut at noon with a campfire, red bed and glass window looking out on natural badlands terrain and sky; /comfort reads 4 of 13 and lists what counts and what is still missing."
     },
     {
       "path": "docs/screenshots/comfort-furnished.png",
       "kind": "capture",
-      "sha256": "7a73e4e9cacb50d68a68682da12827cfa38cb2588a2b520c9272d3b96df416e0",
+      "sha256": "cd62cb36106bb34337b83868b7964419a54cf3881f9e9d6df9ed1dba7008bb8d",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -63,12 +63,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Lead: timber room at dusk with the lit Hearth centred, lanterns, bed, bookshelf, chest, crafting table and potted tulip; /comfort reads 13 of 13 and the resting HUD shows Comfort 13. Chosen from two furnished angles captured in the run."
+      "note": "Lead: timber room at dusk with the lit Hearth centred, lanterns, bed with a floor lantern beside it, bookshelf, chest, crafting table and potted tulip; natural badlands slopes and dusk sky show through the windows, and /comfort reads 13 of 13 with the resting HUD showing Comfort 13. Chosen from two furnished angles captured in the run."
     },
     {
       "path": "docs/screenshots/hearth-fireplace.png",
       "kind": "capture",
-      "sha256": "7e660a0d93342e73be54893ae3576a30d93ab1dd34b733f5bbcdef6fa8e82f5b",
+      "sha256": "84c43211a4c47650e2125ccdd551f1bdb36055f92069fe61d087f4f378249983",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -79,12 +79,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Angled close view of the lit Hearth at dusk in the timber room, flame glowing in its stone front, with the Rested timer and Comfort 13 beside the hotbar and the effect icon top right."
+      "note": "Angled close view of the lit Hearth at dusk in the timber room, flame glowing in its stone front, with the Rested timer and Comfort 13 beside the hotbar and the effect icon top right; the right window shows the natural badlands hillside."
     },
     {
       "path": "docs/screenshots/rested-effect.png",
       "kind": "capture",
-      "sha256": "b1a5787a2c3e7ec0024948a3a6f7d0f13a0184ffb70d14ef109bf2e932d9d3e5",
+      "sha256": "dd1ea46fa9560ecaf8adefcae1e682ff86bb60fa35b14434724151dc9f573690",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -95,12 +95,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Inventory screen over the room showing the Rested effect with 20:37 left on the right of the panel, with Rested and Comfort 13 in the HUD."
+      "note": "Inventory screen over the room showing the Rested effect with 20:37 left on the right of the panel, with Rested and Comfort 13 in the HUD and the natural badlands terrain outside the windows."
     },
     {
       "path": "docs/screenshots/sleeping.png",
       "kind": "capture",
-      "sha256": "337b89865aab4a7ce2d76c453a8db7d5c156f951625a59bdaf3445f1bf00755d",
+      "sha256": "e87e95dbb8add6db5420ce2285919d346473a460dde329bf4585c04115c3e504",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -111,12 +111,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Sleeping in the red bed at night in the lit timber room with the Leave Bed button and Comfort 13; the dim sleeping view still shows the bookshelf, lanterns, windows and tulip."
+      "note": "Sleeping in the red bed at night in the lit timber room with the Leave Bed button and Comfort 13; the bedside floor lantern lights the dim sleeping view, which still shows the bookshelf, hanging lanterns, windows with dark badlands terrain and the tulip."
     },
     {
       "path": "docs/screenshots/well-rested-toast.png",
       "kind": "capture",
-      "sha256": "ad982a827f10352470225fac917b8dd9f41e7b42f95b1beafe0112c0073a3ad7",
+      "sha256": "95b6748bc219f12b1f046dc3dd4817dd62a09e6eb09337638f0f34212f7aaa95",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -127,7 +127,7 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Well Rested advancement toast top right, You feel rested. over the red carpet, the lit Hearth and timber room behind, and the Rested timer with Comfort 13."
+      "note": "Well Rested advancement toast top right, You feel rested. over the red carpet, the lit Hearth and timber room behind, the floor lantern beside the bed, and the Rested timer with Comfort 13."
     },
     {
       "path": "media/icon-400.png",

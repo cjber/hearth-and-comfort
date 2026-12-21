@@ -1,26 +1,26 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "d5557861417243cce2a03bc671a92507d2bf3b0a29142eddb9553d08593363fb",
-  "source_commit": "4f90da26b634296454d5316513541db02d83441b",
+  "input_digest": "58974284f47d6ff2a68061d58497db50c632d73da2440fdb04e94a55b9a14615",
+  "source_commit": "71ee7e30d721bc779bd18e8f32ef01b17650a402",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-21T12:34:51Z"
+    "finished_at": "2026-12-21T21:11:52Z"
   },
   "review": {
-    "reviewer": "model:gemini-4-neon",
-    "reviewed_at": "2026-12-21T12:36:22Z",
+    "reviewer": "model:gpt-6",
+    "reviewed_at": "2026-12-21T21:14:07Z",
     "coverage": {
       "verdict": "pass",
-      "note": "All 7 fresh local Xvfb captures plus the isometric 3D voxel Hearth icon cover every feature in README: lit Hearth, Mug of Cocoa, Well Rested toast, Rested inventory effect, sleeping, bare room comfort 4, and furnished room comfort 13."
+      "note": "The gallery shows a bare platform, full comfort, both craftable items, sleep and the Rested reward."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/cocoa-mug.png",
       "kind": "capture",
-      "sha256": "16109e1aca816db98bf6e68cd82f22179d0ca35cac363d62e5b40a33adb3be4b",
+      "sha256": "60cc7270aa955c037f8ddec09878aac4f62904d9b5ed4a1f657c0b1d72889ba8",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -32,12 +32,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Player drinking a steaming Mug of Cocoa in front of the cabin fireplace with Comfort: 13 readout."
+      "note": "The raised cocoa mug is distinct against the gray stone chimney and the timer is readable."
     },
     {
       "path": "docs/screenshots/comfort-bare.png",
       "kind": "capture",
-      "sha256": "713bf49ab4877a5b48bfbcc4c5c999e14f903b4c57308cad5b0841717a06d28c",
+      "sha256": "e87145cabfd860f2e4da66f8ba7a065890a4d856b4b12898ee260b5b8b355d6d",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -49,12 +49,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Bare cabin room with campfire and bed showing /comfort breakdown of 4 of 13 and missing categories."
+      "note": "The low score and missing roof message are visible over the exposed platform facing the water."
     },
     {
       "path": "docs/screenshots/comfort-furnished.png",
       "kind": "capture",
-      "sha256": "7e7519037b236f121c82aee726bbf2d96e7d94ab10a8cdc5f2f9fd612dbbdfba",
+      "sha256": "7d5defbf78ff6120ebc1b38144db8a217ad7c2f519d1ea65365e7837d1a42207",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -66,12 +66,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Furnished cabin room with lit Hearth showing /comfort breakdown of 13 of 13."
+      "note": "The full score, lanterns, bed, books and lit fire share the frame."
     },
     {
       "path": "docs/screenshots/hearth-fireplace.png",
       "kind": "capture",
-      "sha256": "e708a78ddee0c422fbd38741e5e9863aa2ccd4ac6d9314eb67d60fadda14dfae",
+      "sha256": "d76aa27d6b1715db038f7e37184f6c69882efe54c7e57724ed2ed74edb36f6b5",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -83,12 +83,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Lit stone Hearth built into a cabin fireplace at dusk showing Rested: 20:32 and Comfort: 13 readout."
+      "note": "The brick surround frames the flame clearly between the table and bed."
     },
     {
       "path": "docs/screenshots/rested-effect.png",
       "kind": "capture",
-      "sha256": "75dda0ca656f1478ccbc97482611dceec849db155861764728f66ac62a3cb396",
+      "sha256": "eb2e8d8ee994cbf957effa088f2361797c897ab4929425fe5ec9da532a1dcdb6",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -100,12 +100,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Inventory screen showing active Rested status effect icon and 20:37 duration."
+      "note": "The Rested icon, label and duration are readable beside the inventory."
     },
     {
       "path": "docs/screenshots/sleeping.png",
       "kind": "capture",
-      "sha256": "9c2d539183dcd932a57fb40447cfd9ae23b0ac5fe5af349f7bc807831539e419",
+      "sha256": "91758ddf11c12e0f49626d24f3779b32a85b08126c1f0cd54f96eb749066f38d",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -117,12 +117,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Player sleeping in the furnished cabin bed with Comfort: 13 displayed."
+      "note": "The bed view includes the Leave Bed control, nearby books and red flower."
     },
     {
       "path": "docs/screenshots/well-rested-toast.png",
       "kind": "capture",
-      "sha256": "50c402776f73c8b1e09fcfef7854e847728373138d85e26e45f290fc5f5c8848",
+      "sha256": "1c8983c316af6072b2d431622c92d2f2d948a8ffd617c8a60b506aa7d145ceed",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -134,7 +134,7 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Furnished cabin with lit Hearth, Well Rested advancement toast, You feel rested action bar and Rested: 20:59."
+      "note": "The Well Rested toast and message are visible with the full comfort score and countdown."
     },
     {
       "path": "media/icon-400.png",
@@ -143,7 +143,7 @@
       "checks": {
         "LOOK-10": "pass"
       },
-      "note": "Isometric 3D voxel Hearth block rendered directly from TOP, SIDE and FRONT_LIT with recessed firebox and flame on plain dark charcoal background; sharp at 400 px and 64 px."
+      "note": "The fire stands out against the gray stone face, with the top and side clearly visible."
     }
   ]
 }

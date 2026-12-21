@@ -15,6 +15,9 @@
   "facing=north,lit=false,logs=4": {
    "model": "hearthcomfort:block/hearth_logs"
   },
+  "facing=north,lit=true,logs=0": {
+   "model": "hearthcomfort:block/hearth_lit"
+  },
   "facing=north,lit=true,logs=1": {
    "model": "hearthcomfort:block/hearth_lit"
   },
@@ -45,6 +48,10 @@
   },
   "facing=east,lit=false,logs=4": {
    "model": "hearthcomfort:block/hearth_logs",
+   "y": 90
+  },
+  "facing=east,lit=true,logs=0": {
+   "model": "hearthcomfort:block/hearth_lit",
    "y": 90
   },
   "facing=east,lit=true,logs=1": {
@@ -83,6 +90,10 @@
    "model": "hearthcomfort:block/hearth_logs",
    "y": 180
   },
+  "facing=south,lit=true,logs=0": {
+   "model": "hearthcomfort:block/hearth_lit",
+   "y": 180
+  },
   "facing=south,lit=true,logs=1": {
    "model": "hearthcomfort:block/hearth_lit",
    "y": 180
@@ -117,6 +128,10 @@
   },
   "facing=west,lit=false,logs=4": {
    "model": "hearthcomfort:block/hearth_logs",
+   "y": 270
+  },
+  "facing=west,lit=true,logs=0": {
+   "model": "hearthcomfort:block/hearth_lit",
    "y": 270
   },
   "facing=west,lit=true,logs=1": {

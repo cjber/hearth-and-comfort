@@ -11,9 +11,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffect;
@@ -139,6 +141,33 @@ public final class HearthComfortGameTest {
   }
 
   @GameTest(maxTicks = 100)
+  @SuppressWarnings("removal")
+  public void recipesUnlockFromIngredients(GameTestHelper helper) {
+    // Joining the level installs the inventory listener that fires recipe advancements.
+    ServerPlayer player = helper.makeMockServerPlayerInLevel();
+    try {
+      helper.assertFalse(knowsRecipe(player, "hearth"), "the Hearth recipe starts unknown");
+      helper.assertFalse(knowsRecipe(player, "cocoa_mug"), "the cocoa mug recipe starts unknown");
+
+      player.getInventory().add(new ItemStack(Items.CAMPFIRE));
+      player.inventoryMenu.broadcastChanges();
+      helper.assertTrue(
+          knowsRecipe(player, "hearth"), "holding a campfire unlocks the Hearth recipe");
+      helper.assertFalse(
+          knowsRecipe(player, "cocoa_mug"), "a campfire does not unlock the cocoa mug recipe");
+
+      player.getInventory().add(new ItemStack(Items.COCOA_BEANS));
+      player.inventoryMenu.broadcastChanges();
+      helper.assertTrue(knowsRecipe(player, "hearth"), "the Hearth recipe stays known");
+      helper.assertTrue(
+          knowsRecipe(player, "cocoa_mug"), "holding cocoa beans unlocks the cocoa mug recipe");
+    } finally {
+      helper.getLevel().getServer().getPlayerList().remove(player);
+    }
+    helper.succeed();
+  }
+
+  @GameTest(maxTicks = 100)
   public void hearthTakesLogsLightsAndCounts(GameTestHelper helper) {
     ServerPlayer player = MockPlayer.survival(helper);
     BlockPos center = helper.absolutePos(new BlockPos(4, 2, 4));
@@ -200,6 +229,14 @@ public final class HearthComfortGameTest {
             && !helper.getBlockState(pos).getValue(HearthBlock.LIT),
         "the last log goes out, got " + helper.getBlockState(pos));
     helper.succeed();
+  }
+
+  private static boolean knowsRecipe(ServerPlayer player, String path) {
+    return player
+        .getRecipeBook()
+        .contains(
+            ResourceKey.create(
+                Registries.RECIPE, Identifier.fromNamespaceAndPath("hearthcomfort", path)));
   }
 
   private static Block hearth() {

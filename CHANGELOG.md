@@ -15,6 +15,11 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 - Full comfort is 13 and "Fully Furnished" asks for it.
 - New mod icon: the lit Hearth sprite on a plain dusk-blue background.
 
+### Fixed
+
+- A campfire now teaches the Hearth recipe and cocoa beans teach the Mug of Cocoa when limited crafting is on.
+- A lit Hearth holding zero logs now has a model facing all four directions.
+
 ## [1.0.0] - 2026-12-17
 
 ### Added

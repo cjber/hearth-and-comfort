@@ -101,8 +101,7 @@ Minecraft 26.4 or 26.1.2, [Fabric Loader](https://fabricmc.net/use/) 0.20.1 or l
 client: the server tracks comfort, the client draws the readout. No other mods are required and none are known to conflict.
 
 The source is on [GitHub](https://github.com/cjber/hearth-and-comfort), and the mod was requested on
-[peon.gg](https://peon.gg/requests/20). It was written with help from AI coding agents and tested in the
-game.
+[peon.gg](https://peon.gg/requests/20). It was written with help from AI coding agents.
 
 ## Support
 

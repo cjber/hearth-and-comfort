@@ -7,6 +7,6 @@ public final class Chat {
 
   /** Empties the chat history; 26.1.2 keeps the chat on the Gui. */
   public static void clear(Minecraft mc) {
-    mc.gui.getChat().clearMessages(false);
+    mc.gui.getChat().clearMessages(true);
   }
 }

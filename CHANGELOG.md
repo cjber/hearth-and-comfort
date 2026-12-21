@@ -13,6 +13,7 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 ### Changed
 
 - Full comfort is 13 and "Fully Furnished" asks for it.
+- New mod icon: the lit Hearth sprite on a plain dusk-blue background.
 
 ## [1.0.0] - 2026-12-17
 

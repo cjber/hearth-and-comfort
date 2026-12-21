@@ -11,11 +11,13 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.gui.screens.worldselection.WorldCreationUiState;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -23,6 +25,9 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.level.levelgen.presets.WorldPreset;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -43,7 +48,17 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
     try (TestSingleplayerContext world =
         context
             .worldBuilder()
-            .adjustSettings(settings -> settings.setSeed("hearthcomfort"))
+            .adjustSettings(settings -> {
+              // Consistent settings select the flat preset; use a normal world for real terrain.
+              Holder<WorldPreset> normal =
+                  settings
+                      .getSettings()
+                      .worldgenLoadContext()
+                      .lookupOrThrow(Registries.WORLD_PRESET)
+                      .getOrThrow(WorldPresets.NORMAL);
+              settings.setWorldType(new WorldCreationUiState.WorldTypeEntry(normal));
+              settings.setSeed("hearthcomfort");
+            })
             .create()) {
       TestServerContext server = world.getServer();
       Singleplayer.waitForChunksRender(world);
@@ -57,7 +72,13 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
       server.runCommand("gamerule advance_weather false");
       server.runCommand("gamerule natural_health_regeneration false");
       server.runCommand("gamerule show_advancement_messages false");
+      server.computeOnServer(s -> {
+        s.getGameRules().set(GameRules.RANDOM_TICK_SPEED, 0, s);
+        s.getGameRules().set(GameRules.BLOCK_DROPS, false, s);
+        return 0;
+      });
       buildRoom(server);
+      server.runCommand("kill @e[type=item]");
 
       server.runCommand("execute as @p at @s run tp @s ~ ~ ~-12 facing ~ ~2 ~");
       Singleplayer.waitForChunksRender(world);
@@ -256,7 +277,7 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
             + (hearth.getZ() + 0.5));
   }
 
-  /** A bare hut scores low and /comfort names what is missing; the furnished room scores 12. */
+  /** A bare hut scores low and /comfort names what is missing; the furnished room scores 13. */
   private static void compareTiers(
       ClientGameTestContext context,
       TestSingleplayerContext world,
@@ -269,7 +290,7 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
     String[] hut = {
       "fill ~-3 ~-1 ~-3 ~3 ~4 ~3 air",
       "fill ~-3 ~-1 ~-3 ~3 ~3 ~3 spruce_planks hollow",
-      "fill ~-3 ~ ~-1 ~-3 ~2 ~1 air",
+      "fill ~-3 ~1 ~-1 ~-3 ~2 ~1 glass",
       "setblock ~ ~ ~2 campfire",
       "setblock ~-2 ~ ~1 red_bed[facing=south,part=foot]",
       "setblock ~-2 ~ ~2 red_bed[facing=south,part=head]",
@@ -277,16 +298,21 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
     for (String command : hut) {
       server.runCommand("execute at @p positioned ~ ~ ~2 run " + command);
     }
+    server.runCommand("kill @e[type=item]");
     context.waitTicks(60);
     int bare = ClientComfortState.comfort();
     if (!ClientComfortState.atHome() || bare <= 0 || bare >= ComfortMath.COZY_COMFORT) {
       throw new AssertionError("expected a bare hut to be at home with low comfort, got " + bare);
     }
+    teleport(server, roomCenter.getX() + 40, roomCenter.getY(), roomCenter.getZ(), 8, -2.0);
+    Singleplayer.waitForChunksRender(world);
+    context.waitTicks(20);
     typeComfortCommand(context);
     shot(context, "hearthcomfort-7-bare");
 
     teleport(server, roomCenter.getX(), roomCenter.getY(), roomCenter.getZ() - 2, 6, 0.3);
     Singleplayer.waitForChunksRender(world);
+    server.runCommand("time set 13000");
     context.waitTicks(60);
     if (ClientComfortState.comfort() != ComfortMath.FULL_COMFORT) {
       throw new AssertionError(
@@ -296,7 +322,11 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
               + ClientComfortState.comfort());
     }
     typeComfortCommand(context);
-    shot(context, "hearthcomfort-8-furnished");
+    shot(context, "hearthcomfort-8-furnished-a");
+    BlockPos hearth = roomCenter.offset(0, 0, 4);
+    stand(server, roomCenter, 2.2, -2.5, hearth);
+    context.waitTicks(20);
+    shot(context, "hearthcomfort-8-furnished-b");
   }
 
   /** Teleports the player and faces it {@code ahead} blocks south, at the given height offset. */
@@ -394,13 +424,21 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
   /** A timber house with windows over the lower walls, furniture and storage inside. */
   private static void buildRoom(TestServerContext server) {
     String[] commands = {
-      "fill ~-5 ~-1 ~-5 ~5 ~5 ~5 glass hollow",
-      "fill ~-5 ~5 ~-5 ~5 ~5 ~5 spruce_planks",
+      "fill ~-5 ~-1 ~-5 ~5 ~5 ~5 air",
       "fill ~-5 ~-1 ~-5 ~5 ~-1 ~5 birch_planks",
-      "fill ~-5 ~ ~-5 ~5 ~1 ~-5 oak_planks",
-      "fill ~-5 ~ ~5 ~5 ~1 ~5 oak_planks",
-      "fill ~-5 ~ ~-4 ~-5 ~1 ~4 oak_planks",
-      "fill ~5 ~ ~-4 ~5 ~1 ~4 oak_planks",
+      "fill ~-5 ~ ~-5 ~5 ~4 ~-5 spruce_planks",
+      "fill ~-5 ~ ~5 ~5 ~4 ~5 spruce_planks",
+      "fill ~-5 ~ ~-4 ~-5 ~4 ~4 spruce_planks",
+      "fill ~5 ~ ~-4 ~5 ~4 ~4 spruce_planks",
+      "fill ~-5 ~5 ~-5 ~5 ~5 ~5 spruce_planks",
+      "fill ~-3 ~1 ~-5 ~-2 ~2 ~-5 glass",
+      "fill ~2 ~1 ~-5 ~3 ~2 ~-5 glass",
+      "fill ~-3 ~1 ~5 ~-2 ~2 ~5 glass",
+      "fill ~2 ~1 ~5 ~3 ~2 ~5 glass",
+      "fill ~5 ~1 ~-2 ~5 ~2 ~-1 glass",
+      "fill ~5 ~1 ~2 ~5 ~2 ~3 glass",
+      "fill ~-5 ~1 ~-2 ~-5 ~2 ~-1 glass",
+      "fill ~-5 ~1 ~2 ~-5 ~2 ~3 glass",
       "fill ~-5 ~ ~-5 ~-5 ~4 ~-5 stripped_spruce_log",
       "fill ~5 ~ ~-5 ~5 ~4 ~-5 stripped_spruce_log",
       "fill ~-5 ~ ~5 ~-5 ~4 ~5 stripped_spruce_log",
@@ -412,6 +450,7 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
       "setblock ~1 ~2 ~4 stone_brick_slab[type=bottom]",
       "setblock ~-3 ~ ~3 red_bed[facing=south,part=foot]",
       "setblock ~-3 ~ ~4 red_bed[facing=south,part=head]",
+      "setblock ~-2 ~ ~4 lantern",
       "setblock ~2 ~ ~2 spruce_stairs[facing=north]",
       "setblock ~3 ~ ~3 crafting_table",
       "setblock ~-2 ~ ~2 potted_red_tulip",

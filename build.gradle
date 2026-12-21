@@ -27,6 +27,24 @@ loom {
 	}
 }
 
+// Muted (MOD-11b): deleteGameTestRunDir wipes the profile before each run, so write the zero master volume after it.
+def clientGameTestOptions = layout.buildDirectory.file("run/clientGameTest/options.txt").get().asFile
+tasks.configureEach {
+	if (name == "runClientGameTest") {
+		doFirst {
+			clientGameTestOptions.parentFile.mkdirs()
+			def text = clientGameTestOptions.exists() ? clientGameTestOptions.text : ""
+			def line = "soundCategory_master:0.0"
+			if (text =~ /(?m)^soundCategory_master:.*$/) {
+				text = text.replaceAll(/(?m)^soundCategory_master:.*$/, line)
+			} else {
+				text += (text.isEmpty() || text.endsWith("\n") ? "" : "\n") + line + "\n"
+			}
+			clientGameTestOptions.text = text
+		}
+	}
+}
+
 sourceSets.main.java.srcDir "src/mc/${minecraftVersion}/java"
 sourceSets.client.java.srcDir "src/mc/${minecraftVersion}/client/java"
 

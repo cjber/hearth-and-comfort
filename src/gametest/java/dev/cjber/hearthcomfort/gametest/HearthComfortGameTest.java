@@ -141,23 +141,29 @@ public final class HearthComfortGameTest {
   }
 
   @GameTest(maxTicks = 100)
+  @SuppressWarnings("removal")
   public void recipesUnlockFromIngredients(GameTestHelper helper) {
-    ServerPlayer player = MockPlayer.survival(helper);
-    helper.assertFalse(knowsRecipe(player, "hearth"), "the Hearth recipe starts unknown");
-    helper.assertFalse(knowsRecipe(player, "cocoa_mug"), "the cocoa mug recipe starts unknown");
+    // Joining the level installs the inventory listener that fires recipe advancements.
+    ServerPlayer player = helper.makeMockServerPlayerInLevel();
+    try {
+      helper.assertFalse(knowsRecipe(player, "hearth"), "the Hearth recipe starts unknown");
+      helper.assertFalse(knowsRecipe(player, "cocoa_mug"), "the cocoa mug recipe starts unknown");
 
-    player.getInventory().add(new ItemStack(Items.CAMPFIRE));
-    player.inventoryMenu.broadcastChanges();
-    helper.assertTrue(
-        knowsRecipe(player, "hearth"), "holding a campfire unlocks the Hearth recipe");
-    helper.assertFalse(
-        knowsRecipe(player, "cocoa_mug"), "a campfire does not unlock the cocoa mug recipe");
+      player.getInventory().add(new ItemStack(Items.CAMPFIRE));
+      player.inventoryMenu.broadcastChanges();
+      helper.assertTrue(
+          knowsRecipe(player, "hearth"), "holding a campfire unlocks the Hearth recipe");
+      helper.assertFalse(
+          knowsRecipe(player, "cocoa_mug"), "a campfire does not unlock the cocoa mug recipe");
 
-    player.getInventory().add(new ItemStack(Items.COCOA_BEANS));
-    player.inventoryMenu.broadcastChanges();
-    helper.assertTrue(knowsRecipe(player, "hearth"), "the Hearth recipe stays known");
-    helper.assertTrue(
-        knowsRecipe(player, "cocoa_mug"), "holding cocoa beans unlocks the cocoa mug recipe");
+      player.getInventory().add(new ItemStack(Items.COCOA_BEANS));
+      player.inventoryMenu.broadcastChanges();
+      helper.assertTrue(knowsRecipe(player, "hearth"), "the Hearth recipe stays known");
+      helper.assertTrue(
+          knowsRecipe(player, "cocoa_mug"), "holding cocoa beans unlocks the cocoa mug recipe");
+    } finally {
+      helper.getLevel().getServer().getPlayerList().remove(player);
+    }
     helper.succeed();
   }
 

@@ -3,10 +3,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-# Muted (MOD-11b): the repo-local profile starts with the master volume at zero.
-mkdir -p build/run/clientGameTest
-grep -q soundCategory_master build/run/clientGameTest/options.txt 2>/dev/null ||
-  echo "soundCategory_master:0.0" >> build/run/clientGameTest/options.txt
+# Muted (MOD-11b): build.gradle writes soundCategory_master:0.0 into the repo-local profile after the run
+# directory is wiped; the audio drivers are null or dummy as well.
 
 # Other sessions share this machine's X display numbers, so a start can lose the race: retry.
 for attempt in 1 2 3; do
@@ -24,7 +22,7 @@ cp "$shots/hearthcomfort-3-toast.png" docs/screenshots/well-rested-toast.png
 cp "$shots/hearthcomfort-5-inventory.png" docs/screenshots/rested-effect.png
 cp "$shots/hearthcomfort-6-sleeping.png" docs/screenshots/sleeping.png
 cp "$shots/hearthcomfort-7-bare.png" docs/screenshots/comfort-bare.png
-cp "$shots/hearthcomfort-8-furnished.png" docs/screenshots/comfort-furnished.png
+cp "$shots/hearthcomfort-8-furnished-b.png" docs/screenshots/comfort-furnished.png
 
 python3 - <<'PY'
 from pathlib import Path

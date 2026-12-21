@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/icon.png" width="96" height="96" alt=""></p>
+<p align="center"><img src="media/icon-400.png" width="96" height="96" alt=""></p>
 
 # Hearth & Comfort
 

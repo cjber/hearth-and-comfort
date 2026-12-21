@@ -256,7 +256,7 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
             + (hearth.getZ() + 0.5));
   }
 
-  /** A bare hut scores low and /comfort names what is missing; the furnished room scores 12. */
+  /** A bare hut scores low and /comfort names what is missing; the furnished room scores 13. */
   private static void compareTiers(
       ClientGameTestContext context,
       TestSingleplayerContext world,
@@ -269,7 +269,7 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
     String[] hut = {
       "fill ~-3 ~-1 ~-3 ~3 ~4 ~3 air",
       "fill ~-3 ~-1 ~-3 ~3 ~3 ~3 spruce_planks hollow",
-      "fill ~-3 ~ ~-1 ~-3 ~2 ~1 air",
+      "fill ~-3 ~1 ~-1 ~-3 ~2 ~1 glass",
       "setblock ~ ~ ~2 campfire",
       "setblock ~-2 ~ ~1 red_bed[facing=south,part=foot]",
       "setblock ~-2 ~ ~2 red_bed[facing=south,part=head]",
@@ -282,11 +282,15 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
     if (!ClientComfortState.atHome() || bare <= 0 || bare >= ComfortMath.COZY_COMFORT) {
       throw new AssertionError("expected a bare hut to be at home with low comfort, got " + bare);
     }
+    teleport(server, roomCenter.getX() + 40, roomCenter.getY(), roomCenter.getZ(), 8, -2.0);
+    Singleplayer.waitForChunksRender(world);
+    context.waitTicks(20);
     typeComfortCommand(context);
     shot(context, "hearthcomfort-7-bare");
 
     teleport(server, roomCenter.getX(), roomCenter.getY(), roomCenter.getZ() - 2, 6, 0.3);
     Singleplayer.waitForChunksRender(world);
+    server.runCommand("time set 13000");
     context.waitTicks(60);
     if (ClientComfortState.comfort() != ComfortMath.FULL_COMFORT) {
       throw new AssertionError(
@@ -296,7 +300,11 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
               + ClientComfortState.comfort());
     }
     typeComfortCommand(context);
-    shot(context, "hearthcomfort-8-furnished");
+    shot(context, "hearthcomfort-8-furnished-a");
+    BlockPos hearth = roomCenter.offset(0, 0, 4);
+    stand(server, roomCenter, 2.2, -2.5, hearth);
+    context.waitTicks(20);
+    shot(context, "hearthcomfort-8-furnished-b");
   }
 
   /** Teleports the player and faces it {@code ahead} blocks south, at the given height offset. */
@@ -394,13 +402,21 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
   /** A timber house with windows over the lower walls, furniture and storage inside. */
   private static void buildRoom(TestServerContext server) {
     String[] commands = {
-      "fill ~-5 ~-1 ~-5 ~5 ~5 ~5 glass hollow",
-      "fill ~-5 ~5 ~-5 ~5 ~5 ~5 spruce_planks",
+      "fill ~-5 ~-1 ~-5 ~5 ~5 ~5 air",
       "fill ~-5 ~-1 ~-5 ~5 ~-1 ~5 birch_planks",
-      "fill ~-5 ~ ~-5 ~5 ~1 ~-5 oak_planks",
-      "fill ~-5 ~ ~5 ~5 ~1 ~5 oak_planks",
-      "fill ~-5 ~ ~-4 ~-5 ~1 ~4 oak_planks",
-      "fill ~5 ~ ~-4 ~5 ~1 ~4 oak_planks",
+      "fill ~-5 ~ ~-5 ~5 ~4 ~-5 spruce_planks",
+      "fill ~-5 ~ ~5 ~5 ~4 ~5 spruce_planks",
+      "fill ~-5 ~ ~-4 ~-5 ~4 ~4 spruce_planks",
+      "fill ~5 ~ ~-4 ~5 ~4 ~4 spruce_planks",
+      "fill ~-5 ~5 ~-5 ~5 ~5 ~5 spruce_planks",
+      "fill ~-3 ~1 ~-5 ~-2 ~2 ~-5 glass",
+      "fill ~2 ~1 ~-5 ~3 ~2 ~-5 glass",
+      "fill ~-3 ~1 ~5 ~-2 ~2 ~5 glass",
+      "fill ~2 ~1 ~5 ~3 ~2 ~5 glass",
+      "fill ~5 ~1 ~-2 ~5 ~2 ~-1 glass",
+      "fill ~5 ~1 ~2 ~5 ~2 ~3 glass",
+      "fill ~-5 ~1 ~-2 ~-5 ~2 ~-1 glass",
+      "fill ~-5 ~1 ~2 ~-5 ~2 ~3 glass",
       "fill ~-5 ~ ~-5 ~-5 ~4 ~-5 stripped_spruce_log",
       "fill ~5 ~ ~-5 ~5 ~4 ~-5 stripped_spruce_log",
       "fill ~-5 ~ ~5 ~-5 ~4 ~5 stripped_spruce_log",

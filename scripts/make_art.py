@@ -2,7 +2,7 @@
 """Rebuild the Hearth and Cocoa Mug textures and the icon from the pixel grids below.
 
 Every grid is 16x16, placed pixel by pixel at Minecraft's native resolution. The icon is the lit Hearth
-front scaled with nearest neighbour: 400x400 for the stores, 128x128 for the mod list.
+front scaled with nearest neighbour on a flat dusk-blue field: 400x400 for the stores and the mod list.
 
 Usage: scripts/make_art.py
 """
@@ -42,6 +42,8 @@ PALETTE = {
     "R": (200, 80, 60),  # band
     "t": (205, 205, 210),  # steam
 }
+
+ICON_BACKGROUND = (48, 62, 82)  # dusk blue, one flat colour
 
 COURSE_A = ["M" * 16, "L" * 7 + "M" + "L" * 7 + "M", "SSSSSSDM" + "SSSSSSDM", "SSDSSSDM" + "SSSSSDSM"]
 COURSE_B = ["M" * 16, "LLLM" + "L" * 7 + "M" + "LLLL", "SSDM" + "SSSSSSS" + "M" + "SSDS", "SSSM" + "SDSSSDS" + "M" + "SSDS"]
@@ -123,6 +125,14 @@ def image(grid: list[str]) -> Image.Image:
     return out
 
 
+def icon() -> Image.Image:
+    """The lit Hearth front on a plain dusk-blue field, every sprite pixel 20x20."""
+    canvas = Image.new("RGBA", (40, 40), (*ICON_BACKGROUND, 255))
+    sprite = image(FRONT_LIT).resize((32, 32), Image.Resampling.NEAREST)
+    canvas.alpha_composite(sprite, (4, 4))
+    return canvas.convert("RGB").resize((400, 400), Image.Resampling.NEAREST)
+
+
 def main() -> int:
     assert len(SIDE) == 16 and len(TOP) == 16 and len(MUG) == 16
     block = ASSETS / "textures/block"
@@ -134,9 +144,10 @@ def main() -> int:
     image(FRONT_LOGS).save(block / "hearth_front_logs.png")
     image(FRONT_LIT).save(block / "hearth_front_lit.png")
     image(MUG).save(ASSETS / "textures/item/cocoa_mug.png")
-    icon = image(FRONT_LIT).convert("RGB")
-    icon.resize((400, 400), Image.Resampling.NEAREST).save(ROOT / "docs/icon.png", optimize=True)
-    icon.resize((128, 128), Image.Resampling.NEAREST).save(ASSETS / "icon.png", optimize=True)
+    big = icon()
+    (ROOT / "media").mkdir(parents=True, exist_ok=True)
+    big.save(ROOT / "media/icon-400.png", optimize=True)
+    big.save(ASSETS / "icon.png", optimize=True)
     return 0
 
 

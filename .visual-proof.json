@@ -1,26 +1,26 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "5cfb89ec6d795cc3ba0ff018844ceb350b31a90d496907c8fbb6fe02321712de",
-  "source_commit": "038a97f92c469871ee61bddd734c7981d779b162",
+  "input_digest": "d5557861417243cce2a03bc671a92507d2bf3b0a29142eddb9553d08593363fb",
+  "source_commit": "4f90da26b634296454d5316513541db02d83441b",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-21T08:42:09Z"
+    "finished_at": "2026-12-21T12:34:51Z"
   },
   "review": {
-    "reviewer": "model:deepseek-v4.1-flash",
-    "reviewed_at": "2026-12-21T08:42:40Z",
+    "reviewer": "model:gemini-4-neon",
+    "reviewed_at": "2026-12-21T12:36:22Z",
     "coverage": {
       "verdict": "pass",
-      "note": "Shows comfort scoring bare and furnished with the /comfort output in a natural badlands world, the Hearth lit in use, the Mug of Cocoa being drunk, the Well Rested toast and message, the Rested effect in the inventory, sleeping in the bed and the mod icon. Loading logs, the unlit burn-out and config or data-pack tags are mechanics or text only, not visual features."
+      "note": "All 7 fresh local Xvfb captures plus the isometric 3D voxel Hearth icon cover every feature in README: lit Hearth, Mug of Cocoa, Well Rested toast, Rested inventory effect, sleeping, bare room comfort 4, and furnished room comfort 13."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/cocoa-mug.png",
       "kind": "capture",
-      "sha256": "da13237de57aebbc1deadb89024fdfcae76af1c2cdbfe998b386cbf45633b96e",
+      "sha256": "16109e1aca816db98bf6e68cd82f22179d0ca35cac363d62e5b40a33adb3be4b",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -29,14 +29,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "Drinking a Mug of Cocoa in front of the lit Hearth at dusk, the mug filling the foreground, with its hotbar count, the resting HUD at Comfort 13 and natural badlands terrain through the windows."
+      "note": "Player drinking a steaming Mug of Cocoa in front of the cabin fireplace with Comfort: 13 readout."
     },
     {
       "path": "docs/screenshots/comfort-bare.png",
       "kind": "capture",
-      "sha256": "300fe62e417aea644377c62db050b6983cadb79633f387bb0ff60f5b8dc284d2",
+      "sha256": "713bf49ab4877a5b48bfbcc4c5c999e14f903b4c57308cad5b0841717a06d28c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -45,14 +46,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "Bare spruce hut at noon with a campfire, red bed and glass window looking out on natural badlands terrain and sky; /comfort reads 4 of 13 and lists what counts and what is still missing."
+      "note": "Bare cabin room with campfire and bed showing /comfort breakdown of 4 of 13 and missing categories."
     },
     {
       "path": "docs/screenshots/comfort-furnished.png",
       "kind": "capture",
-      "sha256": "cd62cb36106bb34337b83868b7964419a54cf3881f9e9d6df9ed1dba7008bb8d",
+      "sha256": "7e7519037b236f121c82aee726bbf2d96e7d94ab10a8cdc5f2f9fd612dbbdfba",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -61,14 +63,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "Lead: timber room at dusk with the lit Hearth centred, lanterns, bed with a floor lantern beside it, bookshelf, chest, crafting table and potted tulip; natural badlands slopes and dusk sky show through the windows, and /comfort reads 13 of 13 with the resting HUD showing Comfort 13. Chosen from two furnished angles captured in the run."
+      "note": "Furnished cabin room with lit Hearth showing /comfort breakdown of 13 of 13."
     },
     {
       "path": "docs/screenshots/hearth-fireplace.png",
       "kind": "capture",
-      "sha256": "84c43211a4c47650e2125ccdd551f1bdb36055f92069fe61d087f4f378249983",
+      "sha256": "e708a78ddee0c422fbd38741e5e9863aa2ccd4ac6d9314eb67d60fadda14dfae",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -77,14 +80,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "Angled close view of the lit Hearth at dusk in the timber room, flame glowing in its stone front, with the Rested timer and Comfort 13 beside the hotbar and the effect icon top right; the right window shows the natural badlands hillside."
+      "note": "Lit stone Hearth built into a cabin fireplace at dusk showing Rested: 20:32 and Comfort: 13 readout."
     },
     {
       "path": "docs/screenshots/rested-effect.png",
       "kind": "capture",
-      "sha256": "dd1ea46fa9560ecaf8adefcae1e682ff86bb60fa35b14434724151dc9f573690",
+      "sha256": "75dda0ca656f1478ccbc97482611dceec849db155861764728f66ac62a3cb396",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -93,14 +97,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "Inventory screen over the room showing the Rested effect with 20:37 left on the right of the panel, with Rested and Comfort 13 in the HUD and the natural badlands terrain outside the windows."
+      "note": "Inventory screen showing active Rested status effect icon and 20:37 duration."
     },
     {
       "path": "docs/screenshots/sleeping.png",
       "kind": "capture",
-      "sha256": "e87e95dbb8add6db5420ce2285919d346473a460dde329bf4585c04115c3e504",
+      "sha256": "9c2d539183dcd932a57fb40447cfd9ae23b0ac5fe5af349f7bc807831539e419",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -109,14 +114,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "Sleeping in the red bed at night in the lit timber room with the Leave Bed button and Comfort 13; the bedside floor lantern lights the dim sleeping view, which still shows the bookshelf, hanging lanterns, windows with dark badlands terrain and the tulip."
+      "note": "Player sleeping in the furnished cabin bed with Comfort: 13 displayed."
     },
     {
       "path": "docs/screenshots/well-rested-toast.png",
       "kind": "capture",
-      "sha256": "95b6748bc219f12b1f046dc3dd4817dd62a09e6eb09337638f0f34212f7aaa95",
+      "sha256": "50c402776f73c8b1e09fcfef7854e847728373138d85e26e45f290fc5f5c8848",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -125,18 +131,19 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "Well Rested advancement toast top right, You feel rested. over the red carpet, the lit Hearth and timber room behind, the floor lantern beside the bed, and the Rested timer with Comfort 13."
+      "note": "Furnished cabin with lit Hearth, Well Rested advancement toast, You feel rested action bar and Rested: 20:59."
     },
     {
       "path": "media/icon-400.png",
       "kind": "icon",
-      "sha256": "5b10ced93c0307eefb105be878ec31b21afa4547deffd0cc00fa1ff477c18651",
+      "sha256": "50fef05d6eae5a781d7e3a2d893d01a229ef0c617c5d862dbb69d9754427a026",
       "checks": {
         "LOOK-10": "pass"
       },
-      "note": "The Hearth's own lit front sprite, hand-placed 16x16 pixels scaled with nearest neighbour to 320 px centred on a flat dusk-blue background with a 40 px border, no text or gradient and readable at 64 px."
+      "note": "Isometric 3D voxel Hearth block rendered directly from TOP, SIDE and FRONT_LIT with recessed firebox and flame on plain dark charcoal background; sharp at 400 px and 64 px."
     }
   ]
 }

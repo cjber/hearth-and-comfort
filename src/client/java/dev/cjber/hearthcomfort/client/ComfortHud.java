@@ -1,7 +1,6 @@
 package dev.cjber.hearthcomfort.client;
 
 import dev.cjber.hearthcomfort.HearthComfort;
-import java.util.Locale;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -10,6 +9,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffectUtil;
 
 /** Shows comfort, rest progress and the Rested timer beside the hotbar while at home. */
 final class ComfortHud {
@@ -33,8 +33,8 @@ final class ComfortHud {
 
     MobEffectInstance rested = restedInstance(minecraft.player);
     if (rested != null) {
-      int seconds = (rested.getDuration() + 19) / 20;
-      String time = String.format(Locale.ROOT, "%d:%02d", seconds / 60, seconds % 60);
+      Component time =
+          MobEffectUtil.formatDuration(rested, 1.0F, minecraft.level.tickRateManager().tickrate());
       drawLine(graphics, font, Component.translatable("hud.hearthcomfort.rested", time), y - 10);
     } else if (ClientComfortState.restSecondsLeft() > 0) {
       drawLine(

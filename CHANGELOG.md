@@ -20,6 +20,7 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 - A campfire now teaches the Hearth recipe and cocoa beans teach the Mug of Cocoa when limited crafting is on.
 - A lit Hearth holding zero logs now has a model facing all four directions.
 - `/comfort` and Well Rested explain how to rest even when sleep rewards are disabled.
+- The HUD Rested timer now matches the inventory timer format.
 
 ## [1.0.0] - 2026-12-17
 

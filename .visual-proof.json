@@ -1,26 +1,26 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "0c19eecf9d68967abd52df029faa6d64ce87a52b205f078bcf3eefb6f1de14d6",
-  "source_commit": "8891237227e8acf2903e1ea6adc198a152864550",
+  "input_digest": "9c07794a4851086eb27b0c066602c842774e99f5f8232235adc7a949676541c6",
+  "source_commit": "927fa6b70d18fcbe258294c52d7b0f328c442f34",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-22T12:50:42Z"
+    "finished_at": "2026-12-22T13:02:29Z"
   },
   "review": {
     "reviewer": "model:gpt-6",
-    "reviewed_at": "2026-12-22T12:51:42Z",
+    "reviewed_at": "2026-12-22T13:03:01Z",
     "coverage": {
       "verdict": "pass",
-      "note": "Seven client views cover outdoor and full comfort, the lit Hearth, cocoa, sleep and both Rested displays."
+      "note": "The gallery compares basic and full shelter, shows the Hearth and cocoa, sleep, advancement and matching Rested timers."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/cocoa-mug.png",
       "kind": "capture",
-      "sha256": "0bd027e9c1cf3e546eb9567c8dc07d5a41ada446baf2384b2eea56681114e703",
+      "sha256": "c78117ff780144351f01aea956d5eaea48a921c99e9191b3bd9ce1625722bacb",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -37,7 +37,7 @@
     {
       "path": "docs/screenshots/comfort-bare.png",
       "kind": "capture",
-      "sha256": "66a282dc9c35fb030a05a0b18a5f2fb2acfac19502b68eb351e8619238830a14",
+      "sha256": "26ea854c620bdca025497794fc4dba636988cfc07e1d62eb4df776cc718ea40a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -49,12 +49,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "The platform has no roof. Chat explains the three points and what is missing."
+      "note": "The bed, fire and window are visible beside the four-point breakdown and countdown."
     },
     {
       "path": "docs/screenshots/comfort-furnished.png",
       "kind": "capture",
-      "sha256": "82bc580eb940b160b2f3eea3f6f89b07a32d0bc2b6a0d2709c0d6361e6bb900c",
+      "sha256": "3327c566172e0fb04a26585c52d304a05f7c5785827f7fb57874aa8e14e2b8fc",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -71,7 +71,7 @@
     {
       "path": "docs/screenshots/hearth-fireplace.png",
       "kind": "capture",
-      "sha256": "6233fb72e6ffc7b930cac2f6d7549cfb1873de67e57696a018a96dcbb65f30bf",
+      "sha256": "29c12e14eb34176e74d535539ad8d6b95fb98db038c4c965c05394f29df5ab17",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -88,7 +88,7 @@
     {
       "path": "docs/screenshots/rested-effect.png",
       "kind": "capture",
-      "sha256": "7af149ba2d67a4b47f90cbe1d84e6812f5e59aa1b5a93ca399e6d9cb2d47ceb9",
+      "sha256": "bd73fd06a696c25273f060229c01d2ded417bdede544c46dbd5e5c05d18db1f0",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -100,12 +100,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "The inventory shows the Rested icon and duration clearly. The dimmed HUD rounds up one second."
+      "note": "The inventory and home HUD both display 20:37 with the flame icon beside Rested."
     },
     {
       "path": "docs/screenshots/sleeping.png",
       "kind": "capture",
-      "sha256": "c1d9cd63967a4c30ce6a9834e1250aa7008ba24023289c0fdc289130a19a0385",
+      "sha256": "5663332c508410b35cbbcab5c5d77248f858e8525de00054ff2470d5dbfb765c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -122,7 +122,7 @@
     {
       "path": "docs/screenshots/well-rested-toast.png",
       "kind": "capture",
-      "sha256": "813e40a349f09224b73508b4ecb8d3b431016d61a44013c8730e5074a1e2615f",
+      "sha256": "aff2c1827d4ce9d20ae086a799b840eacdd427ec5e807c46134159df343cf031",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",

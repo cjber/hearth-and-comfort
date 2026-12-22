@@ -187,6 +187,10 @@ public final class ComfortTracker {
     if (holder != null) {
       player.getAdvancements().award(holder, ADVANCEMENT_CRITERION);
     }
+    // The tab's root is earned with the first advancement under it.
+    if (!name.equals("root")) {
+      award(player, "root");
+    }
   }
 
   private static final class PlayerState {

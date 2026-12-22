@@ -21,6 +21,8 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 - A lit Hearth holding zero logs now has a model facing all four directions.
 - `/comfort` and Well Rested explain how to rest even when sleep rewards are disabled.
 - The HUD Rested timer now matches the inventory timer format.
+- Holding anything but a log or a lighter, you can now use it on the Hearth as usual: place decorations against it and drink cocoa beside it.
+- The Hearth & Comfort advancement tab no longer shows its first entry as never earned.
 
 ## [1.0.0] - 2026-12-17
 

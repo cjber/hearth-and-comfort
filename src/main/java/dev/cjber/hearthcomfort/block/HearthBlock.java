@@ -86,7 +86,8 @@ public final class HearthBlock extends Block {
       return InteractionResult.SUCCESS;
     }
     boolean flint = stack.is(Items.FLINT_AND_STEEL);
-    if ((flint || stack.is(Items.FIRE_CHARGE)) && logs > 0 && !state.getValue(LIT)) {
+    boolean lighter = flint || stack.is(Items.FIRE_CHARGE);
+    if (lighter && logs > 0 && !state.getValue(LIT)) {
       level.setBlock(pos, state.setValue(LIT, true), Block.UPDATE_ALL);
       level.playSound(
           null,
@@ -102,7 +103,11 @@ public final class HearthBlock extends Block {
       }
       return InteractionResult.SUCCESS;
     }
-    return InteractionResult.TRY_WITH_EMPTY_HAND;
+    // TRY_WITH_EMPTY_HAND reads the log count and ends the click, so anything that is not for the
+    // hearth passes through to be placed, eaten or drunk as usual.
+    return stack.isEmpty() || lighter
+        ? InteractionResult.TRY_WITH_EMPTY_HAND
+        : InteractionResult.PASS;
   }
 
   @Override

@@ -283,9 +283,11 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
       TestSingleplayerContext world,
       TestServerContext server,
       BlockPos roomCenter) {
+    BlockPos bareView = roomCenter.offset(40, 0, 0);
     server.runCommand("effect clear @p hearthcomfort:rested");
     server.runCommand("time set noon");
-    teleport(server, roomCenter.getX() + 40, roomCenter.getY(), roomCenter.getZ(), 8, 0.5);
+    // The player can fall while chunks load, so anchor the hut to bareView.
+    teleport(server, bareView.getX(), bareView.getY(), bareView.getZ(), 8, 0.5);
     Singleplayer.waitForChunksRender(world);
     String[] hut = {
       "fill ~-3 ~-1 ~-3 ~3 ~4 ~3 air",
@@ -295,18 +297,25 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
       "setblock ~-2 ~ ~1 red_bed[facing=south,part=foot]",
       "setblock ~-2 ~ ~2 red_bed[facing=south,part=head]",
     };
+    String hutOrigin =
+        "execute positioned "
+            + bareView.getX()
+            + " "
+            + bareView.getY()
+            + " "
+            + (bareView.getZ() + 2)
+            + " run ";
     for (String command : hut) {
-      server.runCommand("execute at @p positioned ~ ~ ~2 run " + command);
+      server.runCommand(hutOrigin + command);
     }
     server.runCommand("kill @e[type=item]");
+    teleport(server, bareView.getX(), bareView.getY(), bareView.getZ(), 8, -2.0);
+    Singleplayer.waitForChunksRender(world);
     context.waitTicks(60);
     int bare = ClientComfortState.comfort();
     if (!ClientComfortState.atHome() || bare <= 0 || bare >= ComfortMath.COZY_COMFORT) {
       throw new AssertionError("expected a bare hut to be at home with low comfort, got " + bare);
     }
-    teleport(server, roomCenter.getX() + 40, roomCenter.getY(), roomCenter.getZ(), 8, -2.0);
-    Singleplayer.waitForChunksRender(world);
-    context.waitTicks(20);
     typeComfortCommand(context);
     shot(context, "hearthcomfort-7-bare");
 

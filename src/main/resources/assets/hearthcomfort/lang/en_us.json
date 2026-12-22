@@ -13,7 +13,7 @@
   "advancements.hearthcomfort.furnished.title": "Fully Furnished",
   "advancements.hearthcomfort.furnished.description": "Reach comfort 13 with every kind of decoration, a lit Hearth included.",
   "advancements.hearthcomfort.rested.title": "Well Rested",
-  "advancements.hearthcomfort.rested.description": "Gain the Rested effect.",
+  "advancements.hearthcomfort.rested.description": "Rest under a roof by a lit fire, or sleep through the night if sleep rewards are enabled.",
   "command.hearthcomfort.comfort": "Comfort here: %s of %s",
   "command.hearthcomfort.roof": "Roof: yes",
   "command.hearthcomfort.no_roof": "Roof: none overhead, so this is not home (the roof is one point)",

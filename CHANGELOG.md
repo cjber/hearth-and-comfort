@@ -19,6 +19,7 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 
 - A campfire now teaches the Hearth recipe and cocoa beans teach the Mug of Cocoa when limited crafting is on.
 - A lit Hearth holding zero logs now has a model facing all four directions.
+- Text about Rested no longer says sleeping grants it, matching `grantRestedOnSleep=false`.
 
 ## [1.0.0] - 2026-12-17
 

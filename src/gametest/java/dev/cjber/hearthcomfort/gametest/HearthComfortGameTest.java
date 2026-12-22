@@ -18,9 +18,11 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
@@ -231,6 +233,24 @@ public final class HearthComfortGameTest {
     helper.succeed();
   }
 
+  @GameTest(maxTicks = 100)
+  public void hearthLeavesOtherItemsAlone(GameTestHelper helper) {
+    ServerPlayer player = MockPlayer.survival(helper);
+    BlockPos pos = new BlockPos(2, 2, 2);
+    helper.setBlock(pos, hearth());
+    BlockPos abs = helper.absolutePos(pos);
+
+    for (ItemStack other : new ItemStack[] {new ItemStack(Items.TORCH), new ItemStack(cocoa())}) {
+      helper.assertTrue(
+          use(helper, player, abs, other) == InteractionResult.PASS,
+          "a hearth passes " + other + " through to be used as normal");
+    }
+    helper.assertTrue(
+        use(helper, player, abs, ItemStack.EMPTY) == InteractionResult.TRY_WITH_EMPTY_HAND,
+        "an empty hand reads the hearth");
+    helper.succeed();
+  }
+
   private static boolean knowsRecipe(ServerPlayer player, String path) {
     return player
         .getRecipeBook()
@@ -239,15 +259,20 @@ public final class HearthComfortGameTest {
                 Registries.RECIPE, Identifier.fromNamespaceAndPath("hearthcomfort", path)));
   }
 
+  private static Item cocoa() {
+    return BuiltInRegistries.ITEM.getValue(
+        Identifier.fromNamespaceAndPath("hearthcomfort", "cocoa_mug"));
+  }
+
   private static Block hearth() {
     return BuiltInRegistries.BLOCK.getValue(
         Identifier.fromNamespaceAndPath("hearthcomfort", "hearth"));
   }
 
-  private static void use(
+  private static InteractionResult use(
       GameTestHelper helper, ServerPlayer player, BlockPos abs, ItemStack stack) {
     BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(abs), Direction.NORTH, abs, false);
-    helper
+    return helper
         .getLevel()
         .getBlockState(abs)
         .useItemOn(stack, helper.getLevel(), player, InteractionHand.MAIN_HAND, hit);

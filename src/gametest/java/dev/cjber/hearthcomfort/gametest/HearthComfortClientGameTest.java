@@ -105,6 +105,7 @@ public class HearthComfortClientGameTest implements FabricClientGameTest {
             "expected a resting countdown after entering the room, got "
                 + ClientComfortState.restSecondsLeft());
       }
+      assertAdvancementDone(server, "root");
       assertAdvancementDone(server, "at_home");
       assertAdvancementDone(server, "cozy");
       assertAdvancementDone(server, "furnished");

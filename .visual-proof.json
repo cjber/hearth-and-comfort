@@ -1,26 +1,26 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "58974284f47d6ff2a68061d58497db50c632d73da2440fdb04e94a55b9a14615",
-  "source_commit": "71ee7e30d721bc779bd18e8f32ef01b17650a402",
+  "input_digest": "0c19eecf9d68967abd52df029faa6d64ce87a52b205f078bcf3eefb6f1de14d6",
+  "source_commit": "8891237227e8acf2903e1ea6adc198a152864550",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-21T21:11:52Z"
+    "finished_at": "2026-12-22T12:50:42Z"
   },
   "review": {
     "reviewer": "model:gpt-6",
-    "reviewed_at": "2026-12-21T21:14:07Z",
+    "reviewed_at": "2026-12-22T12:51:42Z",
     "coverage": {
       "verdict": "pass",
-      "note": "The gallery shows a bare platform, full comfort, both craftable items, sleep and the Rested reward."
+      "note": "Seven client views cover outdoor and full comfort, the lit Hearth, cocoa, sleep and both Rested displays."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/cocoa-mug.png",
       "kind": "capture",
-      "sha256": "60cc7270aa955c037f8ddec09878aac4f62904d9b5ed4a1f657c0b1d72889ba8",
+      "sha256": "0bd027e9c1cf3e546eb9567c8dc07d5a41ada446baf2384b2eea56681114e703",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -32,12 +32,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "The raised cocoa mug is distinct against the gray stone chimney and the timer is readable."
+      "note": "The raised cup, handle and steam stand out against the stone chimney."
     },
     {
       "path": "docs/screenshots/comfort-bare.png",
       "kind": "capture",
-      "sha256": "e87145cabfd860f2e4da66f8ba7a065890a4d856b4b12898ee260b5b8b355d6d",
+      "sha256": "66a282dc9c35fb030a05a0b18a5f2fb2acfac19502b68eb351e8619238830a14",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -49,12 +49,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "The low score and missing roof message are visible over the exposed platform facing the water."
+      "note": "The platform has no roof. Chat explains the three points and what is missing."
     },
     {
       "path": "docs/screenshots/comfort-furnished.png",
       "kind": "capture",
-      "sha256": "7d5defbf78ff6120ebc1b38144db8a217ad7c2f519d1ea65365e7837d1a42207",
+      "sha256": "82bc580eb940b160b2f3eea3f6f89b07a32d0bc2b6a0d2709c0d6361e6bb900c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -66,12 +66,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "The full score, lanterns, bed, books and lit fire share the frame."
+      "note": "The lit room shows the full 13 points, all counted items and the rest countdown."
     },
     {
       "path": "docs/screenshots/hearth-fireplace.png",
       "kind": "capture",
-      "sha256": "d76aa27d6b1715db038f7e37184f6c69882efe54c7e57724ed2ed74edb36f6b5",
+      "sha256": "6233fb72e6ffc7b930cac2f6d7549cfb1873de67e57696a018a96dcbb65f30bf",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -83,12 +83,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "The brick surround frames the flame clearly between the table and bed."
+      "note": "The fire and stone surround are clearly visible under the lanterns."
     },
     {
       "path": "docs/screenshots/rested-effect.png",
       "kind": "capture",
-      "sha256": "eb2e8d8ee994cbf957effa088f2361797c897ab4929425fe5ec9da532a1dcdb6",
+      "sha256": "7af149ba2d67a4b47f90cbe1d84e6812f5e59aa1b5a93ca399e6d9cb2d47ceb9",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -100,12 +100,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "The Rested icon, label and duration are readable beside the inventory."
+      "note": "The inventory shows the Rested icon and duration clearly. The dimmed HUD rounds up one second."
     },
     {
       "path": "docs/screenshots/sleeping.png",
       "kind": "capture",
-      "sha256": "91758ddf11c12e0f49626d24f3779b32a85b08126c1f0cd54f96eb749066f38d",
+      "sha256": "c1d9cd63967a4c30ce6a9834e1250aa7008ba24023289c0fdc289130a19a0385",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -117,12 +117,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "The bed view includes the Leave Bed control, nearby books and red flower."
+      "note": "The bed view shows the Leave Bed control and furnished interior."
     },
     {
       "path": "docs/screenshots/well-rested-toast.png",
       "kind": "capture",
-      "sha256": "1c8983c316af6072b2d431622c92d2f2d948a8ffd617c8a60b506aa7d145ceed",
+      "sha256": "813e40a349f09224b73508b4ecb8d3b431016d61a44013c8730e5074a1e2615f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -134,7 +134,7 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "The Well Rested toast and message are visible with the full comfort score and countdown."
+      "note": "The advancement, confirmation and timer are readable without obscuring the fireplace."
     },
     {
       "path": "media/icon-400.png",
@@ -143,7 +143,7 @@
       "checks": {
         "LOOK-10": "pass"
       },
-      "note": "The fire stands out against the gray stone face, with the top and side clearly visible."
+      "note": "The bright flame and angled stone block are distinct at 64 pixels."
     }
   ]
 }

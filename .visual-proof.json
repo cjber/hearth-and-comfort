@@ -1,7 +1,7 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "c6aff2ed867d40251a739182d4020d45232c72700467b87986eaa9243e2497ac",
+  "input_digest": "ffe92b8e62a53a5b21b3cae124fb4e63491833077b1f9dcd0d25455fd5fb23f5",
   "source_commit": "98447f3acbad9aa82cc406f6006a247956435eee",
   "capture": {
     "script": "scripts/capture.sh",
@@ -145,5 +145,6 @@
       },
       "note": "Isometric render of the lit Hearth with clear margins on a plain background."
     }
-  ]
+  ],
+  "digest_scheme": 4
 }

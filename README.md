@@ -9,7 +9,7 @@ Type `/comfort` to see what counts and what is missing.
 [![CI](https://github.com/cjber/hearth-and-comfort/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/hearth-and-comfort/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/cjber/hearth-and-comfort)](https://github.com/cjber/hearth-and-comfort/releases)
 
-Download it from [Modrinth](https://modrinth.com/mod/hearth-and-comfort) or [GitHub Releases](https://github.com/cjber/hearth-and-comfort/releases).
+Download it from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/hearth-comfort) or [GitHub Releases](https://github.com/cjber/hearth-and-comfort/releases).
 
 ![A furnished room with a lit Hearth, a bed, bookshelves and lanterns](docs/screenshots/comfort-furnished.png)
 

@@ -5,10 +5,6 @@
     "Gameplay",
     "Utility"
   ],
-  "modrinth_categories": [
-    "game-mechanics",
-    "decoration"
-  ],
   "loaders": [
     "fabric"
   ],

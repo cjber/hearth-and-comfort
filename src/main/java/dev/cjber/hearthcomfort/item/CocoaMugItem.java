@@ -8,7 +8,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 /** A hot drink: drunk at home it gives Rested at once, or lengthens Rested you already have. */
-public final class CocoaMugItem extends Item {
+public class CocoaMugItem extends Item {
   private final int bonusSeconds;
 
   public CocoaMugItem(Properties properties, int bonusSeconds) {

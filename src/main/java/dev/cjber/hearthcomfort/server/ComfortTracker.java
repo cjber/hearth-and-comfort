@@ -5,24 +5,14 @@ import dev.cjber.hearthcomfort.comfort.ComfortResult;
 import dev.cjber.hearthcomfort.comfort.ComfortScanner;
 import dev.cjber.hearthcomfort.config.HearthComfortConfig;
 import dev.cjber.hearthcomfort.logic.ComfortMath;
-import dev.cjber.hearthcomfort.net.ComfortPayload;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-import net.minecraft.advancements.AdvancementHolder;
-import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 
 public final class ComfortTracker {
@@ -30,23 +20,20 @@ public final class ComfortTracker {
   private static final String ADVANCEMENT_CRITERION = "unlocked";
   private static final Map<UUID, PlayerState> STATES = new HashMap<>();
   private static HearthComfortConfig config;
-  private static Holder<MobEffect> restedEffect;
   private static int restTicksNeeded;
 
   private ComfortTracker() {}
 
-  public static void register(HearthComfortConfig config, Holder<MobEffect> restedEffect) {
+  public static void register(HearthComfortConfig config) {
     ComfortTracker.config = config;
-    ComfortTracker.restedEffect = restedEffect;
     restTicksNeeded = ComfortMath.restTicks(config.restSeconds);
-
-    PayloadTypeRegistry.clientboundPlay().register(ComfortPayload.TYPE, ComfortPayload.CODEC);
-    ServerPlayConnectionEvents.DISCONNECT.register(
-        (handler, server) -> STATES.remove(handler.player.getUUID()));
-    ServerTickEvents.END_SERVER_TICK.register(ComfortTracker::onEndTick);
   }
 
-  private static void onEndTick(MinecraftServer server) {
+  public static void disconnect(UUID id) {
+    STATES.remove(id);
+  }
+
+  public static void onEndTick(MinecraftServer server) {
     long now = server.getTickCount();
     for (ServerPlayer player : server.getPlayerList().getPlayers()) {
       PlayerState state = STATES.get(player.getUUID());
@@ -58,7 +45,7 @@ public final class ComfortTracker {
           && now - state.lastScanTick >= SCAN_INTERVAL_TICKS) {
         refresh(player, state, now, false);
       }
-      if (state.atHome && !player.isSleeping() && !player.hasEffect(restedEffect)) {
+      if (state.atHome && !player.isSleeping() && HearthComfort.rested(player) == null) {
         state.restTicks++;
         if (state.restTicks >= restTicksNeeded) {
           state.restTicks = 0;
@@ -73,12 +60,12 @@ public final class ComfortTracker {
   }
 
   private static void trackSleep(ServerPlayer player, PlayerState state) {
-    ServerLevel level = player.level();
+    var level = player.level();
     if (player.isSleeping()) {
       if (!state.wasSleeping) {
         state.wasSleeping = true;
         state.sleepStartGameTime = level.getGameTime();
-        state.sleepStartDayTime = level.getOverworldClockTime();
+        state.sleepStartDayTime = HearthComfort.dayTime(player);
         state.sleepComfort = ComfortScanner.scan(player, config.comfortRadius).comfort();
       }
       return;
@@ -88,7 +75,7 @@ public final class ComfortTracker {
     }
     state.wasSleeping = false;
     long gameTimeElapsed = level.getGameTime() - state.sleepStartGameTime;
-    long dayTimeElapsed = level.getOverworldClockTime() - state.sleepStartDayTime;
+    long dayTimeElapsed = HearthComfort.dayTime(player) - state.sleepStartDayTime;
     if (config.grantRestedOnSleep && ComfortMath.nightSkipped(gameTimeElapsed, dayTimeElapsed)) {
       grantRested(player, state.sleepComfort);
     }
@@ -103,7 +90,8 @@ public final class ComfortTracker {
   private static void refresh(
       ServerPlayer player, PlayerState state, long now, boolean sendAlways) {
     ComfortResult result = ComfortScanner.scan(player, config.comfortRadius);
-    boolean resting = result.atHome() && !player.hasEffect(restedEffect) && !player.isSleeping();
+    boolean resting =
+        result.atHome() && HearthComfort.rested(player) == null && !player.isSleeping();
     int restSecondsLeft = resting ? currentRestSeconds(state) : 0;
     boolean changed =
         result.comfort() != state.comfort
@@ -132,8 +120,7 @@ public final class ComfortTracker {
 
   private static void send(ServerPlayer player, PlayerState state, int restSecondsLeft) {
     state.sentRestSeconds = restSecondsLeft;
-    ServerPlayNetworking.send(
-        player, new ComfortPayload(state.comfort, state.atHome, restSecondsLeft));
+    HearthComfort.send(player, state.comfort, state.atHome, restSecondsLeft);
   }
 
   /**
@@ -145,14 +132,13 @@ public final class ComfortTracker {
     if (state == null || !state.atHome) {
       return;
     }
-    MobEffectInstance current = player.getEffect(restedEffect);
+    MobEffectInstance current = HearthComfort.rested(player);
     if (current == null) {
       state.restTicks = 0;
       grantRested(player, state.comfort);
       send(player, state, 0);
     } else {
-      player.addEffect(
-          new MobEffectInstance(restedEffect, current.getDuration() + bonusSeconds * 20, 0));
+      player.addEffect(HearthComfort.restedInstance(current.getDuration() + bonusSeconds * 20));
     }
   }
 
@@ -163,8 +149,8 @@ public final class ComfortTracker {
     if (duration <= 0) {
       return;
     }
-    player.addEffect(new MobEffectInstance(restedEffect, duration, 0));
-    player.sendOverlayMessage(Component.translatable("message.hearthcomfort.rested"));
+    player.addEffect(HearthComfort.restedInstance(duration));
+    HearthComfort.overlay(player, Component.translatable("message.hearthcomfort.rested"));
     player
         .level()
         .playSound(
@@ -182,11 +168,7 @@ public final class ComfortTracker {
     if (server == null) {
       return;
     }
-    AdvancementHolder holder =
-        server.getAdvancements().get(Identifier.fromNamespaceAndPath(HearthComfort.MOD_ID, name));
-    if (holder != null) {
-      player.getAdvancements().award(holder, ADVANCEMENT_CRITERION);
-    }
+    HearthComfort.award(player, server, name, ADVANCEMENT_CRITERION);
     // The tab's root is earned with the first advancement under it.
     if (!name.equals("root")) {
       award(player, "root");

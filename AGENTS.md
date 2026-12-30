@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Hearth & Comfort is a Fabric mod for Minecraft 26.4 and 26.1.2 (Java 25) that adds a comfort score for
+Hearth & Comfort is a Minecraft mod for Fabric, NeoForge and Forge that adds a comfort score for
 decorated, roofed homes, a `/comfort` command that explains it, a Rested effect from resting at home
 or sleeping, and its own content: the Hearth fireplace and the Mug of Cocoa. It answers https://peon.gg/requests/20.
 
@@ -9,7 +9,9 @@ or sleeping, and its own content: the Hearth fireplace and the Mug of Cocoa. It 
 ```sh
 ./gradlew spotlessApply                    # format (google-java-format)
 ./gradlew spotlessCheck build runGametest  # gate: format, compile with -Xlint:all -Werror, unit tests, server gametests, jar in build/libs
-./gradlew -Pminecraft_version=26.1.2 build runGametest   # the same for the other version
+./gradlew -Pminecraft_version=26.1.2 build runGametest   # Fabric
+./gradlew --no-configuration-cache -Pminecraft_version=1.21.1 -Ploom.platform=neoforge build runGametest
+./gradlew --no-configuration-cache -Pminecraft_version=1.20.1 -Ploom.platform=forge build runGametest
 scripts/capture.sh                         # run the client gametest on Xvfb and rebuild docs/screenshots
 python3 scripts/make_art.py                # rebuild the Hearth and Mug textures, media/icon-400.png and the in-jar icon from the pixel grids in the script
 ./gradlew runClient                        # the game with the mod loaded
@@ -17,11 +19,15 @@ python3 scripts/make_art.py                # rebuild the Hearth and Mug textures
 
 ## Minecraft versions
 
-`gradle.properties` picks the version a plain build targets (26.4). Each supported version has
-`versions/<mc>.properties` (its Fabric API) and `src/mc/<mc>/{java,client/java,gametest/java}` for the few
-classes whose code differs; build another with `-Pminecraft_version=26.1.2`. CI and the release build every
-file in `versions/`, and each jar is named `hearth-and-comfort-<version>+<mc>.jar`. Code that touches an API
-that differs between versions goes through that seam.
+Use JDK 25 to run Gradle. The default is Fabric 26.4. Each Fabric version has its API pin in
+`versions/<mc>.properties` and adapters in `src/mc/<mc>`. The Fabric jars are named
+`hearth-and-comfort-<version>+<mc>.jar`.
+
+For Forge 1.20.1 and NeoForge 1.21.1, `settings.gradle` selects `build.legacy.gradle`. JDK 21 runs their
+tests. Forge targets Java 17 and NeoForge targets Java 21. Shared adapters live in `src/legacy` and each
+loader has its own entry points in `src/forge` or `src/neoforge`. Edit the source data in
+`src/main/resources`. The build converts it with `gradle/legacy_resources.gradle` and produces
+`hearth-and-comfort-<loader>-<version>+<mc>.jar`.
 
 ## Release
 
@@ -45,10 +51,10 @@ it changes; `docs/store.json` holds the listing fields. `store-drift.yml` compar
 
 - `repo-standards`: the RS-* requirements every cjber repo meets; its `audit.py` checks this repo.
 - `game-mod`: the MOD-* standards every cjber game mod meets.
-- `minecraft-mod`: Fabric commands, gametests, captures, CI and release for Minecraft mods.
+- `minecraft-mod`: Build commands, gametests, captures, CI and release for Minecraft mods.
 
 ## Waivers
 
 - The client gametest and `scripts/capture.sh` are not in CI: the client needs a software-rendered GPU
   that hosted runners do not give reliably. They run locally before a release, and CI runs the server
-  gametests for both versions.
+  gametests for every target.

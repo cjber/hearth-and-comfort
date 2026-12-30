@@ -5,37 +5,35 @@ import dev.cjber.hearthcomfort.compat.Roof;
 import dev.cjber.hearthcomfort.logic.ComfortMath;
 import java.util.ArrayList;
 import java.util.List;
-import net.fabricmc.fabric.api.event.lifecycle.v1.CommonLifecycleEvents;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderSet;
 import net.minecraft.core.RegistryAccess;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 public final class ComfortScanner {
   private static final String COMFORT_PREFIX = "comfort/";
-  private static final TagKey<Block> HEAT_SOURCES =
-      TagKey.create(
-          Registries.BLOCK, Identifier.fromNamespaceAndPath(HearthComfort.MOD_ID, "heat_sources"));
   // Every hearthcomfort:comfort/* block tag; set on each tag load, which precedes any player
   // joining.
   private static List<TagKey<Block>> comfortCategories = List.of();
 
   private ComfortScanner() {}
 
-  public static void register() {
-    CommonLifecycleEvents.TAGS_LOADED.register((registryAccess, synchronouslyLoaded) ->
-        comfortCategories = categoriesFrom(registryAccess));
+  public static void reload(RegistryAccess registryAccess) {
+    comfortCategories =
+        HearthComfort.blockTags(registryAccess)
+            .filter(tag ->
+                tag.location().getNamespace().equals(HearthComfort.MOD_ID)
+                    && tag.location().getPath().startsWith(COMFORT_PREFIX)
+                    && tag.location().getPath().length() > COMFORT_PREFIX.length())
+            .toList();
   }
 
   public static ComfortResult scan(ServerPlayer player, int radius) {
-    ServerLevel level = player.level();
+    var level = player.level();
     BlockPos origin = player.blockPosition();
     BlockPos head = BlockPos.containing(player.getEyePosition());
     boolean sheltered = hasRoof(level, head, radius);
@@ -68,7 +66,7 @@ public final class ComfortScanner {
           remaining--;
         }
       }
-      if (!heatFound && state.is(HEAT_SOURCES)) {
+      if (!heatFound && state.is(HearthComfort.HEAT_SOURCES)) {
         heatFound = true;
       }
       if (remaining == 0 && heatFound) {
@@ -87,7 +85,7 @@ public final class ComfortScanner {
         comfort, sheltered && heatFound, sheltered, heatFound, foundNames, missingNames);
   }
 
-  private static boolean hasRoof(ServerLevel level, BlockPos head, int radius) {
+  private static boolean hasRoof(Level level, BlockPos head, int radius) {
     for (int dy = 1; dy <= radius; dy++) {
       BlockPos pos = head.above(dy);
       if (level.isLoaded(pos) && Roof.covers(level.getBlockState(pos))) {
@@ -95,18 +93,6 @@ public final class ComfortScanner {
       }
     }
     return false;
-  }
-
-  private static List<TagKey<Block>> categoriesFrom(RegistryAccess registryAccess) {
-    return registryAccess
-        .lookupOrThrow(Registries.BLOCK)
-        .getTags()
-        .map(HolderSet.Named::key)
-        .filter(tag ->
-            tag.location().getNamespace().equals(HearthComfort.MOD_ID)
-                && tag.location().getPath().startsWith(COMFORT_PREFIX)
-                && tag.location().getPath().length() > COMFORT_PREFIX.length())
-        .toList();
   }
 
   private static boolean isActive(BlockState state) {

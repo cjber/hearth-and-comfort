@@ -6,13 +6,10 @@ cd "$(dirname "$0")/.."
 # Muted (MOD-11b): build.gradle writes soundCategory_master:0.0 into the repo-local profile after the run
 # directory is wiped; the audio drivers are null or dummy as well.
 
-# Other sessions share this machine's X display numbers, so a start can lose the race: retry.
-for attempt in 1 2 3; do
-  env -u WAYLAND_DISPLAY XDG_SESSION_TYPE=x11 SDL_VIDEODRIVER=x11 LIBGL_ALWAYS_SOFTWARE=1 \
-    ALSOFT_DRIVERS=null SDL_AUDIODRIVER=dummy \
-    xvfb-run -n "$((300 + RANDOM % 600))" -s "-screen 0 1920x1080x24" ./gradlew --no-daemon runClientGameTest && break
-  [ "$attempt" = 3 ] && exit 1
-done
+# RenderPearl asks for an sRGB framebuffer. Xvfb's GLX visuals may lack one, but Mesa can supply it via EGL.
+env -u WAYLAND_DISPLAY XDG_SESSION_TYPE=x11 SDL_VIDEODRIVER=x11 SDL_VIDEO_FORCE_EGL=1 LIBGL_ALWAYS_SOFTWARE=1 \
+  ALSOFT_DRIVERS=null SDL_AUDIODRIVER=dummy \
+  xvfb-run -n "$((400 + RANDOM % 400))" -a -s "-screen 0 1920x1080x24" ./gradlew --no-daemon --max-workers=2 runClientGameTest
 
 shots=build/run/clientGameTest/screenshots
 mkdir -p docs/screenshots

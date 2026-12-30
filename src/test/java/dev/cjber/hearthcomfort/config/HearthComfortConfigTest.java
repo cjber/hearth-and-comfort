@@ -3,9 +3,26 @@ package dev.cjber.hearthcomfort.config;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 class HearthComfortConfigTest {
+  @Test
+  void eachLoaderSuppliesItsOwnConfigDirectory(@TempDir Path root) throws IOException {
+    Path directory = root.resolve("config");
+    Path file = directory.resolve("hearthcomfort.json");
+    assertEquals(8, HearthComfortConfig.load(directory).comfortRadius);
+    assertTrue(Files.isRegularFile(file));
+    Files.writeString(file, "{\"comfortRadius\":99}");
+    assertEquals(12, HearthComfortConfig.load(directory).comfortRadius);
+    Files.writeString(file, "{");
+    assertEquals(8, HearthComfortConfig.load(directory).comfortRadius);
+    assertEquals("{", Files.readString(file));
+  }
+
   @Test
   void defaultsAreUsableWithoutAConfigFile() {
     HearthComfortConfig config = new HearthComfortConfig();

@@ -3,15 +3,16 @@ package dev.cjber.hearthcomfort.config;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParseException;
-import dev.cjber.hearthcomfort.HearthComfort;
 import java.io.IOException;
 import java.io.Reader;
 import java.io.Writer;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import net.fabricmc.loader.api.FabricLoader;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public final class HearthComfortConfig {
+  private static final Logger LOGGER = LoggerFactory.getLogger("hearthcomfort");
   private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
   private static final double DEFAULT_SPEED_BONUS = 0.10;
   private static final double DEFAULT_REGEN_AMOUNT = 1.0;
@@ -27,8 +28,8 @@ public final class HearthComfortConfig {
   public int hearthLogSeconds = 300;
   public int mugBonusSeconds = 180;
 
-  public static HearthComfortConfig load() {
-    Path path = FabricLoader.getInstance().getConfigDir().resolve("hearthcomfort.json");
+  public static HearthComfortConfig load(Path configDir) {
+    Path path = configDir.resolve("hearthcomfort.json");
     if (!Files.exists(path)) {
       HearthComfortConfig config = new HearthComfortConfig();
       save(path, config);
@@ -41,7 +42,7 @@ public final class HearthComfortConfig {
       save(path, config);
       return config;
     } catch (IOException | JsonParseException e) {
-      HearthComfort.LOGGER.warn("Could not read {}, using defaults without overwriting", path, e);
+      LOGGER.warn("Could not read {}, using defaults without overwriting", path, e);
       return new HearthComfortConfig();
     }
   }
@@ -78,7 +79,7 @@ public final class HearthComfortConfig {
         GSON.toJson(config, writer);
       }
     } catch (IOException e) {
-      HearthComfort.LOGGER.warn("Could not write {}", path, e);
+      LOGGER.warn("Could not write {}", path, e);
     }
   }
 }

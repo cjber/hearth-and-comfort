@@ -1,6 +1,7 @@
 package dev.cjber.hearthcomfort.client;
 
 import dev.cjber.hearthcomfort.HearthComfort;
+import dev.cjber.hearthcomfort.logic.HudPosition;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -19,32 +20,26 @@ final class ComfortHud {
     Minecraft minecraft = Minecraft.getInstance();
     if (minecraft.options.hideGui || minecraft.player == null || minecraft.level == null) return;
     Font font = minecraft.font;
-    int y = graphics.guiHeight() - 22 + 7;
-    drawLine(
-        graphics,
-        font,
-        Component.translatable("hud.hearthcomfort.comfort", ClientComfortState.comfort()),
-        y);
-
+    Component comfort =
+        Component.translatable("hud.hearthcomfort.comfort", ClientComfortState.comfort());
     MobEffectInstance rested = HearthComfort.rested(minecraft.player);
+    Component timer = null;
     if (rested != null) {
       Component time = ClientEvents.duration(rested);
-      drawLine(graphics, font, Component.translatable("hud.hearthcomfort.rested", time), y - 10);
+      timer = Component.translatable("hud.hearthcomfort.rested", time);
     } else if (ClientComfortState.restSecondsLeft() > 0) {
-      drawLine(
-          graphics,
-          font,
-          Component.translatable("hud.hearthcomfort.resting", ClientComfortState.restSecondsLeft()),
-          y - 10);
+      timer =
+          Component.translatable("hud.hearthcomfort.resting", ClientComfortState.restSecondsLeft());
     }
-  }
-
-  private static void drawLine(GuiGraphics graphics, Font font, Component text, int y) {
-    int textWidth = font.width(text);
-    int x = graphics.guiWidth() / 2 + 91 + 30 + 4;
-    if (x + textWidth > graphics.guiWidth() - 2) {
-      x = graphics.guiWidth() - textWidth - 2;
+    HudPosition pos =
+        HudPosition.place(
+            graphics.guiWidth(),
+            graphics.guiHeight(),
+            font.width(comfort),
+            timer == null ? 0 : font.width(timer));
+    graphics.drawString(font, comfort, pos.x(), pos.y(), TEXT_COLOR, true);
+    if (timer != null) {
+      graphics.drawString(font, timer, pos.x(), pos.y() - 10, TEXT_COLOR, true);
     }
-    graphics.drawString(font, text, x, y, TEXT_COLOR, true);
   }
 }

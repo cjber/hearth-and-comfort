@@ -4,11 +4,13 @@ import com.mojang.authlib.GameProfile;
 import java.util.UUID;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 @PrefixGameTestTemplate(false)
@@ -49,9 +51,14 @@ public final class LoaderTests {
   }
 
   static ServerPlayer player(GameTestHelper helper) {
-    // Forge's login hook needs a network channel that vanilla GameTest players lack.
+    // Forge disables advancements for FakePlayer. Use a real inventory listener without logging in.
+    var level = helper.getLevel();
     var player =
-        new FakePlayer(helper.getLevel(), new GameProfile(UUID.randomUUID(), "HearthTest"));
+        new ServerPlayer(
+            level.getServer(), level, new GameProfile(UUID.randomUUID(), "HearthTest"));
+    player.connection =
+        new ServerGamePacketListenerImpl(
+            level.getServer(), new Connection(PacketFlow.SERVERBOUND), player);
     player.initInventoryMenu();
     return player;
   }

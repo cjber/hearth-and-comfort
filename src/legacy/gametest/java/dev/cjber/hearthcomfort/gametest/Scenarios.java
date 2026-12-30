@@ -30,16 +30,15 @@ final class Scenarios {
     this.helper = helper;
   }
 
-  @SuppressWarnings("removal")
   private void withPlayer(Consumer<ServerPlayer> test) {
-    ServerPlayer p = helper.makeMockServerPlayerInLevel();
+    ServerPlayer p = LoaderTests.player(helper);
     try {
       BlockPos center = helper.absolutePos(CENTER);
       p.setPos(center.getX() + 0.5, center.getY(), center.getZ() + 0.5);
       for (int i = 2; i <= 10; i++) helper.setBlock(CENTER.above(i), Blocks.AIR);
       test.accept(p);
     } finally {
-      helper.getLevel().getServer().getPlayerList().remove(p);
+      LoaderTests.release(p);
     }
     helper.succeed();
   }

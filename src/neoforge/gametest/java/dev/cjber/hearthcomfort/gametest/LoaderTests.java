@@ -45,6 +45,15 @@ public final class LoaderTests {
     new Scenarios(helper).burn();
   }
 
+  @SuppressWarnings("removal")
+  static ServerPlayer player(GameTestHelper helper) {
+    return helper.makeMockServerPlayerInLevel();
+  }
+
+  static void release(ServerPlayer player) {
+    player.serverLevel().getServer().getPlayerList().remove(player);
+  }
+
   static boolean handled(GameTestHelper helper, ServerPlayer player, BlockHitResult hit) {
     var level = helper.getLevel();
     var state = level.getBlockState(hit.getBlockPos());

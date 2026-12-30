@@ -1,11 +1,14 @@
 package dev.cjber.hearthcomfort.gametest;
 
+import com.mojang.authlib.GameProfile;
+import java.util.UUID;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 @PrefixGameTestTemplate(false)
@@ -43,6 +46,18 @@ public final class LoaderTests {
   @GameTest(template = "empty", timeoutTicks = 100)
   public void burn(GameTestHelper helper) {
     new Scenarios(helper).burn();
+  }
+
+  static ServerPlayer player(GameTestHelper helper) {
+    // Forge's login hook needs a network channel that vanilla GameTest players lack.
+    var player =
+        new FakePlayer(helper.getLevel(), new GameProfile(UUID.randomUUID(), "HearthTest"));
+    player.initInventoryMenu();
+    return player;
+  }
+
+  static void release(ServerPlayer player) {
+    player.getAdvancements().stopListening();
   }
 
   static boolean handled(GameTestHelper helper, ServerPlayer player, BlockHitResult hit) {

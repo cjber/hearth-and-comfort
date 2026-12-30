@@ -100,13 +100,6 @@ test {
 }
 tasks.withType(JavaExec).configureEach {
     javaLauncher = runtimeJava
-    if (name == 'runGametest') {
-        doFirst {
-            def eula = new File(workingDir, 'eula.txt')
-            eula.parentFile.mkdirs()
-            eula.text = 'eula=true\n'
-        }
-    }
 }
 
 jar {
@@ -120,8 +113,9 @@ spotless {
     }
 }
 
-if (!neo) {
-    processGametestResources {
+processGametestResources {
+    from(tasks.named('processResources')) { include 'pack.mcmeta' }
+    if (!neo) {
         eachFile { entry -> entry.path = entry.path.replace('/structure/', '/structures/') }
     }
 }

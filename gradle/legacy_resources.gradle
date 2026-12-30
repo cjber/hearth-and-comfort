@@ -1,0 +1,59 @@
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+
+def forge = project.minecraft_version == '1.20.1'
+def shared = file('src/main/resources/data')
+def legacyPath = { String path ->
+    if (!forge) return path
+    path.replace('/tags/block/', '/tags/blocks/')
+        .replace('/recipe/', '/recipes/')
+        .replace('/advancement/', '/advancements/')
+        .replace('/loot_table/', '/loot_tables/')
+}
+
+// Read the shared resources afresh. The two loaders can be built in either order.
+def convert = { String path, Map json ->
+    if (path.contains('/tags/block/')) {
+        json.values = json.values.collectMany { id ->
+            switch (id) {
+                case '#minecraft:lanterns': return ['minecraft:lantern', 'minecraft:soul_lantern']
+                case '#minecraft:wooden_shelves':
+                case '#minecraft:copper_chests': return []
+                default: return [id]
+            }
+        }
+    } else if (path.contains('/recipe/')) {
+        if (json.key) json.key.replaceAll { key, id -> [item: id] }
+        if (json.ingredients) json.ingredients = json.ingredients.collect { [item: it] }
+        if (forge) json.result.item = json.result.remove('id')
+    } else if (path.contains('/advancement/')) {
+        if (json.display?.background) {
+            json.display.background = 'minecraft:textures/gui/advancements/backgrounds/husbandry.png'
+        }
+        if (forge) {
+            if (json.display) json.display.icon.item = json.display.icon.remove('id')
+            json.criteria.values().each { criterion ->
+                criterion.conditions?.items?.each { predicate -> predicate.items = [predicate.items] }
+            }
+        }
+    }
+    json
+}
+
+tasks.named('processResources') {
+    inputs.property('minecraftVersion', project.minecraft_version)
+    exclude 'assets/hearthcomfort/items/**'
+    filesMatching('pack.mcmeta') { expand(format: forge ? 15 : 34) }
+    eachFile { entry ->
+        if (entry.path.startsWith('data/')) entry.path = legacyPath(entry.path)
+    }
+    doLast {
+        shared.eachFileRecurse { source ->
+            if (source.name.endsWith('.json')) {
+                def path = 'data/' + shared.toPath().relativize(source.toPath()).toString().replace('\\', '/')
+                def result = convert(path, new JsonSlurper().parse(source))
+                new File(destinationDir, legacyPath(path)).setText(JsonOutput.toJson(result), 'UTF-8')
+            }
+        }
+    }
+}

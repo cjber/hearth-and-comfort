@@ -1,0 +1,26 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+issueTrackerURL = "https://github.com/cjber/hearth-and-comfort/issues"
+
+[[mods]]
+modId = "hearthcomfort"
+version = "${version}"
+displayName = "Hearth & Comfort"
+authors = "cjber"
+description = "Decorate a warm home to earn Rested, build a hearth and drink cocoa."
+logoFile = "assets/hearthcomfort/icon.png"
+
+[[dependencies.hearthcomfort]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${loader_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.hearthcomfort]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${minecraft_version}]"
+ordering = "NONE"
+side = "BOTH"

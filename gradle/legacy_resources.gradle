@@ -43,7 +43,7 @@ def convert = { String path, Map json ->
 tasks.named('processResources') {
     inputs.property('minecraftVersion', project.minecraft_version)
     exclude 'assets/hearthcomfort/items/**'
-    filesMatching('pack.mcmeta') { expand(format: forge ? 15 : 34) }
+    filesMatching('pack.mcmeta') { expand(format: forge ? 15 : 34, dataFormat: forge ? 15 : 48) }
     eachFile { entry ->
         if (entry.path.startsWith('data/')) entry.path = legacyPath(entry.path)
     }

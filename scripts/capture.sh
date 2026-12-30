@@ -21,7 +21,7 @@ cp "$shots/hearthcomfort-6-sleeping.png" docs/screenshots/sleeping.png
 cp "$shots/hearthcomfort-7-bare.png" docs/screenshots/comfort-bare.png
 cp "$shots/hearthcomfort-8-furnished-b.png" docs/screenshots/comfort-furnished.png
 
-python3 - <<'PY'
+uv run --no-project --with pillow==13.0.0 python - <<'PY'
 from pathlib import Path
 from PIL import Image, ImageStat
 import sys

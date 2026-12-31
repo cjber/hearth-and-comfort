@@ -7,6 +7,11 @@ def minecraftVersion = project.minecraft_version
 def versionProps = new Properties()
 file("versions/${minecraftVersion}.properties").withInputStream { versionProps.load(it) }
 version = "${project.version}+${minecraftVersion}"
+// -Pruntime_version compiles and tests the same sources against a later patch the jar also loads on.
+def runtimeVersion = findProperty("runtime_version") ?: minecraftVersion
+def fabricApiVersion = runtimeVersion == minecraftVersion
+		? versionProps.fabric_api_version
+		: versionProps.getProperty("fabric_api_version_${runtimeVersion}")
 
 loom {
 	splitEnvironmentSourceSets()
@@ -61,9 +66,9 @@ fabricApi {
 sourceSets.gametest.java.srcDir "src/mc/${minecraftVersion}/gametest/java"
 
 dependencies {
-	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	minecraft "com.mojang:minecraft:${runtimeVersion}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-	implementation "net.fabricmc.fabric-api:fabric-api:${versionProps.fabric_api_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${fabricApiVersion}"
 
 	testImplementation "net.fabricmc:fabric-loader-junit:${project.loader_version}"
 }

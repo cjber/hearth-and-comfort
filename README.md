@@ -106,7 +106,7 @@ Data packs add kinds as block tags under `hearthcomfort:comfort/<name>` and chan
 
 Install the matching file on the server and on every client. The server tracks comfort and the client draws the readout.
 
-- Minecraft 26.4 and 26.1.2 use [Fabric Loader](https://fabricmc.net/use/) 0.20.1 or later, Fabric API and Java 25.
+- Minecraft 26.4.1, 26.4 and 26.1.2 use [Fabric Loader](https://fabricmc.net/use/) 0.20.1 or later, Fabric API and Java 25.
 - Minecraft 1.21.1 uses NeoForge and Java 21.
 - Minecraft 1.20.1 uses Forge and Java 17.
 

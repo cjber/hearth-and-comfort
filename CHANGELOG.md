@@ -7,6 +7,7 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 ### Added
 
 - Build a Hearth and earn Rested on NeoForge 1.21.1 and Forge 1.20.1.
+- The Fabric 26.4 file is listed and tested for Minecraft 26.4.1 too.
 
 ## [1.1.0] - 2026-12-25
 

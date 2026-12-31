@@ -21,7 +21,8 @@ python3 scripts/make_art.py                # rebuild the Hearth and Mug textures
 
 Use JDK 25 to run Gradle. The default is Fabric 26.4. Each Fabric version has its API pin in
 `versions/<mc>.properties` and adapters in `src/mc/<mc>`. The Fabric jars are named
-`hearth-and-comfort-<version>+<mc>.jar`.
+`hearth-and-comfort-<version>+<mc>.jar`. The 26.4 jar also loads on 26.4.1:
+`-Pruntime_version=26.4.1` compiles and tests the same sources there.
 
 For Forge 1.20.1 and NeoForge 1.21.1, `settings.gradle` selects `build.legacy.gradle`. JDK 21 runs their
 tests. Forge targets Java 17 and NeoForge targets Java 21. Shared adapters live in `src/legacy` and each
@@ -33,8 +34,9 @@ loader has its own entry points in `src/forge` or `src/neoforge`. Edit the sourc
 
 Set `version` in `gradle.properties`, move the `## [Unreleased]` notes under a dated `## [x.y.z]`
 heading in CHANGELOG.md, merge, then push a signed tag: `git tag -s vx.y.z -m vx.y.z && git push origin vx.y.z`.
-`release.yml` checks the tag against `version`, refuses a version CurseForge already lists, builds every version, publishes the
-GitHub release with the changelog section and attaches the jars, and uploads each to CurseForge project
+`release.yml` checks the tag against `version`, then `scripts/release.py` (the list of targets and shipped
+files, also used by CI) builds and tests every target and checks every jar, CurseForge game version and already
+listed file before the GitHub release is published and each jar is uploaded to CurseForge project
 1877397 (secret `CF_API_KEY`). The store text is `docs/store.md`, pasted by hand in Markdown mode after
 it changes; `docs/store.json` holds the listing fields. `store-drift.yml` compares this copy with the live store pages and reports any difference in the `store-drift` issue.
 

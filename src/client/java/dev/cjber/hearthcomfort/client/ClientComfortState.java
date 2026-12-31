@@ -20,13 +20,13 @@ public final class ClientComfortState {
     return restSecondsLeft;
   }
 
-  static void update(int comfort, boolean atHome, int restSecondsLeft) {
+  public static void update(int comfort, boolean atHome, int restSecondsLeft) {
     ClientComfortState.comfort = comfort;
     ClientComfortState.atHome = atHome;
     ClientComfortState.restSecondsLeft = restSecondsLeft;
   }
 
-  static void reset() {
+  public static void reset() {
     comfort = 0;
     atHome = false;
     restSecondsLeft = 0;

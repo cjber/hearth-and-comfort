@@ -104,14 +104,21 @@ Data packs add kinds as block tags under `hearthcomfort:comfort/<name>` and chan
 
 ## Compatibility
 
-Minecraft 26.4 or 26.1.2, [Fabric Loader](https://fabricmc.net/use/) 0.20.1 or later, Fabric API and Java 25 or newer. Install it on the server and on every
-client: the server tracks comfort, the client draws the readout. No other mods are required and none are known to conflict.
+Install the matching file on the server and on every client. The server tracks comfort and the client draws the readout.
+
+- Minecraft 26.4.1, 26.4 and 26.1.2 use [Fabric Loader](https://fabricmc.net/use/) 0.20.1 or later, Fabric API and Java 25.
+- Minecraft 1.21.1 uses NeoForge and Java 21.
+- Minecraft 1.20.1 uses Forge and Java 17.
 
 ## Build from source
+
+Run Gradle with JDK 25. The Forge and NeoForge test runs also need JDK 21.
 
 ```sh
 ./gradlew build runGametest                              # Minecraft 26.4: jar in build/libs, unit and server gametests
 ./gradlew -Pminecraft_version=26.1.2 build runGametest   # Minecraft 26.1.2
+./gradlew --no-configuration-cache -Pminecraft_version=1.21.1 -Ploom.platform=neoforge build runGametest
+./gradlew --no-configuration-cache -Pminecraft_version=1.20.1 -Ploom.platform=forge build runGametest
 scripts/capture.sh                                       # remake docs/screenshots on Xvfb
 ```
 

@@ -1,26 +1,27 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "ffe92b8e62a53a5b21b3cae124fb4e63491833077b1f9dcd0d25455fd5fb23f5",
-  "source_commit": "98447f3acbad9aa82cc406f6006a247956435eee",
+  "input_digest": "29c540787db4668906ac6d40fc75a6a1b7ae7d5583249fc52939ae14d43a6262",
+  "digest_scheme": 4,
+  "source_commit": "569f61796269038eec8328e8696b10704cc1001b",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-22T23:13:04Z"
+    "finished_at": "2026-12-31T02:23:26Z"
   },
   "review": {
     "reviewer": "model:claude-sonnet-5-6",
-    "reviewed_at": "2026-12-22T23:13:24Z",
+    "reviewed_at": "2026-12-31T02:23:38Z",
     "coverage": {
       "verdict": "pass",
-      "note": "The gallery compares basic and full shelter, shows the Hearth and cocoa, sleep, the advancement toast and matching Rested timers."
+      "note": "The seven scenes compare room scores and show the command, Hearth, cocoa, sleep, Rested timer, effect and advancement."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/cocoa-mug.png",
       "kind": "capture",
-      "sha256": "e0a5e0b280a1e4320d58a8fc4296afc044e743bc74ffd3f96b9c0be3a862f92b",
+      "sha256": "d5d614f35430df99d0adce08536f90634cc7564174f1e7767065e8a155ed421a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -32,12 +33,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "The raised cup, handle and steam stand out against the stone chimney."
+      "note": "The raised mug with steam is the focal point by the fireplace; its icon and count show in the first slot, and the HUD reads Resting and Comfort."
     },
     {
       "path": "docs/screenshots/comfort-bare.png",
       "kind": "capture",
-      "sha256": "a1b29b479ff5842ae16fc8e47ceb0309e04ddf4f00454e94d535a2441ff7c311",
+      "sha256": "f46f6b24be19dc6c003046756efa548f62ad2988f1c5b17b24893afa2caa2b4f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -49,12 +50,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Bed, fire and window are visible beside the four point breakdown and countdown."
+      "note": "The bare hut shows its roof, campfire and bed, with the /comfort reply listing what counts and what is missing."
     },
     {
       "path": "docs/screenshots/comfort-furnished.png",
       "kind": "capture",
-      "sha256": "70688c2c00575efe5c8511569d55ab18bef2a5592ebfd508f337a7ee05af1545",
+      "sha256": "809ab46a7cebb09a2d24ea959784f653f45b81689574962df752c39e1c0a36db",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -66,12 +67,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "The lit room shows all 13 points, the counted kinds and the countdown."
+      "note": "The furnished room is lit and composed; the /comfort reply reads 13 of 13 and the fireplace stays visible above it."
     },
     {
       "path": "docs/screenshots/hearth-fireplace.png",
       "kind": "capture",
-      "sha256": "5dfc740099da0a4012e301811f8463066d579d2d01a8d4947a6afd29678cd669",
+      "sha256": "733f86ead3c14e745ee467d1355fdb78f66d52377eb016c604877b87daa215e5",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -83,12 +84,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "The lit Hearth in its chimney breast is the clear subject of a furnished room at dusk."
+      "note": "The lit Hearth and its chimney fill the centre of the room, unobstructed, with the Rested timer and comfort score."
     },
     {
       "path": "docs/screenshots/rested-effect.png",
       "kind": "capture",
-      "sha256": "43b15d50c37ba8094f2957edcff683f63b952bba758f3af1e3393e1995cdf4f5",
+      "sha256": "f422cc1cb955833751454a391ff324ef467a5b8b182e5548bcf089444da6a070",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -100,12 +101,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "The inventory effect and HUD Rested timers match."
+      "note": "The inventory shows the Rested effect with its time left."
     },
     {
       "path": "docs/screenshots/sleeping.png",
       "kind": "capture",
-      "sha256": "ef84ebb15f59f9e7ce668db3eea1fa161d9ec0a974157cf1ade135abc946e306",
+      "sha256": "d121e4de4375889ad6411169592df6e18def7f9c5348c3102b64cdff929b7cf2",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -117,12 +118,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "The vanilla in-bed view with the comfort readout; dark but every object reads."
+      "note": "The player lies in bed in the lit room; the bed, plant, books and lanterns read clearly and the vanilla Leave Bed button is shown."
     },
     {
       "path": "docs/screenshots/well-rested-toast.png",
       "kind": "capture",
-      "sha256": "6dca82a916756c5df547219d55c36890618df4e49ec8877359353dcad9e5188b",
+      "sha256": "ba68b287ab05701d76b5597e4eeec05b002cc08c30b4a53fd315cd60a1653c67",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -134,7 +135,7 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Toast, overlay message, Rested timer and Hearth are all visible."
+      "note": "The Well Rested toast, the rested message and the timer are readable over the centred fireplace."
     },
     {
       "path": "media/icon-400.png",
@@ -143,8 +144,7 @@
       "checks": {
         "LOOK-10": "pass"
       },
-      "note": "Isometric render of the lit Hearth with clear margins on a plain background."
+      "note": "The stepped stone frame and bright fire keep distinct outlines at 64 pixels."
     }
-  ],
-  "digest_scheme": 4
+  ]
 }

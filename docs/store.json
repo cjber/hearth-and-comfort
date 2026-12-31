@@ -10,20 +10,29 @@
     "decoration"
   ],
   "loaders": [
-    "fabric"
+    "fabric",
+    "neoforge",
+    "forge"
   ],
   "game_versions": [
+    "26.4.1",
     "26.4",
-    "26.1.2"
+    "26.1.2",
+    "1.21.1",
+    "1.20.1"
   ],
   "license": "MIT",
   "client_side": "required",
   "server_side": "required",
-  "dependencies": {
-    "required": [
-      "fabric-api"
-    ]
-  },
+  "dependencies": [
+    {
+      "project": "fabric-api",
+      "type": "required",
+      "loaders": [
+        "fabric"
+      ]
+    }
+  ],
   "gallery": [
     {
       "file": "docs/screenshots/comfort-furnished.png",

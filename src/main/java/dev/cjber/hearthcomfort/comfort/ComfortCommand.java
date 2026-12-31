@@ -6,7 +6,6 @@ import dev.cjber.hearthcomfort.HearthComfort;
 import dev.cjber.hearthcomfort.config.HearthComfortConfig;
 import java.util.ArrayList;
 import java.util.List;
-import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
@@ -16,12 +15,7 @@ import net.minecraft.server.level.ServerPlayer;
 public final class ComfortCommand {
   private ComfortCommand() {}
 
-  public static void register(HearthComfortConfig config) {
-    CommandRegistrationCallback.EVENT.register(
-        (dispatcher, registryAccess, environment) -> register(dispatcher, config));
-  }
-
-  private static void register(
+  public static void register(
       CommandDispatcher<CommandSourceStack> dispatcher, HearthComfortConfig config) {
     dispatcher.register(Commands.literal("comfort").executes(ctx -> run(ctx, config)));
   }

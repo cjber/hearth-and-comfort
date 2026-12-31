@@ -97,8 +97,11 @@ Data packs add kinds as block tags under `hearthcomfort:comfort/<name>` and chan
 
 ## Compatibility
 
-Minecraft 26.4 or 26.1.2, [Fabric Loader](https://fabricmc.net/use/) 0.20.1 or later, Fabric API and Java 25 or newer. Install it on the server and on every
-client: the server tracks comfort, the client draws the readout. No other mods are required and none are known to conflict.
+Install the matching file on the server and on every client. The server tracks comfort and the client draws the readout.
+
+- Minecraft 26.4.1, 26.4 and 26.1.2 use [Fabric Loader](https://fabricmc.net/use/) 0.20.1 or later, Fabric API and Java 25.
+- Minecraft 1.21.1 uses NeoForge and Java 21.
+- Minecraft 1.20.1 uses Forge and Java 17.
 
 The source is on [GitHub](https://github.com/cjber/hearth-and-comfort), and the mod was requested on
 [peon.gg](https://peon.gg/requests/20). It was written with help from AI coding agents.

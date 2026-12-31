@@ -1,20 +1,16 @@
 package dev.cjber.hearthcomfort.client;
 
 import dev.cjber.hearthcomfort.HearthComfort;
+import dev.cjber.hearthcomfort.logic.HudPosition;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffectUtil;
 
 /** Shows comfort, rest progress and the Rested timer beside the hotbar while at home. */
 final class ComfortHud {
-  private static final Identifier RESTED_ID =
-      Identifier.fromNamespaceAndPath(HearthComfort.MOD_ID, "rested");
   private static final int TEXT_COLOR = 0xFFFFFFFF;
 
   void draw(GuiGraphicsExtractor graphics) {
@@ -23,41 +19,29 @@ final class ComfortHud {
     }
 
     Minecraft minecraft = Minecraft.getInstance();
+    if (minecraft.player == null || minecraft.level == null) return;
     Font font = minecraft.font;
-    int y = graphics.guiHeight() - 22 + 7;
-    drawLine(
-        graphics,
-        font,
-        Component.translatable("hud.hearthcomfort.comfort", ClientComfortState.comfort()),
-        y);
-
-    MobEffectInstance rested = restedInstance(minecraft.player);
+    Component comfort =
+        Component.translatable("hud.hearthcomfort.comfort", ClientComfortState.comfort());
+    MobEffectInstance rested = HearthComfort.rested(minecraft.player);
+    Component timer = null;
     if (rested != null) {
       Component time =
           MobEffectUtil.formatDuration(rested, 1.0F, minecraft.level.tickRateManager().tickrate());
-      drawLine(graphics, font, Component.translatable("hud.hearthcomfort.rested", time), y - 10);
+      timer = Component.translatable("hud.hearthcomfort.rested", time);
     } else if (ClientComfortState.restSecondsLeft() > 0) {
-      drawLine(
-          graphics,
-          font,
-          Component.translatable("hud.hearthcomfort.resting", ClientComfortState.restSecondsLeft()),
-          y - 10);
+      timer =
+          Component.translatable("hud.hearthcomfort.resting", ClientComfortState.restSecondsLeft());
     }
-  }
-
-  private static void drawLine(GuiGraphicsExtractor graphics, Font font, Component text, int y) {
-    int textWidth = font.width(text);
-    int x = graphics.guiWidth() / 2 + 91 + 30 + 4;
-    if (x + textWidth > graphics.guiWidth() - 2) {
-      x = graphics.guiWidth() - textWidth - 2;
+    HudPosition pos =
+        HudPosition.place(
+            graphics.guiWidth(),
+            graphics.guiHeight(),
+            font.width(comfort),
+            timer == null ? 0 : font.width(timer));
+    graphics.text(font, comfort, pos.x(), pos.y(), TEXT_COLOR, true);
+    if (timer != null) {
+      graphics.text(font, timer, pos.x(), pos.y() - 10, TEXT_COLOR, true);
     }
-    graphics.text(font, text, x, y, TEXT_COLOR, true);
-  }
-
-  private static MobEffectInstance restedInstance(LocalPlayer player) {
-    if (player == null) {
-      return null;
-    }
-    return BuiltInRegistries.MOB_EFFECT.get(RESTED_ID).map(player::getEffect).orElse(null);
   }
 }

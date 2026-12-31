@@ -1,0 +1,121 @@
+plugins {
+    id 'dev.architectury.loom' version '1.17.495' apply false
+    id 'com.diffplug.spotless' version '8.12.0'
+}
+
+def mc = project.minecraft_version
+def neo = mc == '1.21.1'
+def loader = neo ? 'neoforge' : 'forge'
+def loaderVersion = neo ? '21.1.268' : '47.4.29'
+def javaTarget = neo ? 21 : 17
+ext['loom.platform'] = loader
+apply plugin: 'dev.architectury.loom'
+
+version = "${project.version}+${mc}"
+base.archivesName = "hearth-and-comfort-${loader}"
+
+repositories {
+    maven { url = neo ? 'https://maven.neoforged.net/releases/' : 'https://maven.minecraftforge.net/' }
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${mc}"
+    mappings loom.officialMojangMappings()
+    if (neo) {
+        neoForge "net.neoforged:neoforge:${loaderVersion}"
+    } else {
+        forge "net.minecraftforge:forge:${mc}-${loaderVersion}"
+    }
+    testImplementation 'org.junit.jupiter:junit-jupiter:6.1.3'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:6.1.3'
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src/main/java', 'src/client/java', 'src/legacy/java', "src/${loader}/java"]
+            // Keep Fabric entrypoints out of the older loaders while compiling the same gameplay.
+            exclude { details ->
+                def path = project.relativePath(details.file)
+                if (details.directory) return false
+                if (path.startsWith('src/client/')) return details.name != 'ClientComfortState.java'
+                if (!path.startsWith('src/main/')) return false
+                return details.name in ['HearthComfort.java', 'HearthBlock.java', 'ModBlocks.java',
+                    'ModEffects.java', 'RestedEffect.java', 'ComfortPayload.java']
+            }
+        }
+        resources {
+            srcDirs = ['src/main/resources', 'src/legacy/resources', "src/${loader}/resources"]
+            exclude 'fabric.mod.json'
+        }
+    }
+    gametest {
+        java.srcDirs = ['src/legacy/gametest/java', "src/${loader}/gametest/java"]
+        resources.srcDirs = ['src/legacy/gametest/resources', "src/${loader}/gametest/resources"]
+        compileClasspath += sourceSets.main.output + configurations.compileClasspath
+        runtimeClasspath += output + compileClasspath + configurations.runtimeClasspath
+    }
+}
+
+apply from: 'gradle/legacy_resources.gradle'
+
+processResources {
+    inputs.property 'version', project.version
+    inputs.property 'loader_version', loaderVersion
+    filesMatching('META-INF/*mods.toml') {
+        expand version: project.version, loader_version: loaderVersion, minecraft_version: mc
+    }
+}
+
+loom {
+    mods {
+        hearthcomfort { sourceSet sourceSets.main }
+        hearthcomfort_test { sourceSet sourceSets.gametest }
+    }
+    runs {
+        gametest {
+            forgeTemplate 'gameTestServer'
+            environment 'gametestserver'
+            source sourceSets.gametest
+            runDir layout.buildDirectory.dir("run/${loader}/gametest").get().asFile.absolutePath
+        }
+    }
+}
+
+java {
+    sourceCompatibility = JavaVersion.toVersion(javaTarget)
+    targetCompatibility = JavaVersion.toVersion(javaTarget)
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = javaTarget
+    options.compilerArgs += ['-Xlint:all,-classfile,-processing', '-Werror']
+}
+
+def runtimeJava = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+test {
+    useJUnitPlatform()
+    javaLauncher = runtimeJava
+}
+tasks.withType(JavaExec).configureEach {
+    javaLauncher = runtimeJava
+}
+
+jar {
+    from('LICENSE') { rename { 'LICENSE_hearth-and-comfort' } }
+}
+
+spotless {
+    java {
+        target 'src/*/java/**/*.java', 'src/*/gametest/java/**/*.java'
+        googleJavaFormat('2.0.0')
+    }
+}
+
+processGametestResources {
+    from(tasks.named('processResources')) { include 'pack.mcmeta' }
+    if (!neo) {
+        eachFile { entry -> entry.path = entry.path.replace('/structure/', '/structures/') }
+    }
+}
